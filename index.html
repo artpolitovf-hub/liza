@@ -342,6 +342,25 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media (max-width:1100px){.rzm{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:760px){.rzh{grid-template-columns:1fr}.rzp{grid-template-columns:1fr}.rzp-g{display:none}.rzp-t{font-size:19px}.rzm{grid-template-columns:1fr 1fr}.rzc{min-height:140px}.rzsus span{font-size:34px}}
+.stabs{display:flex;gap:8px;margin-bottom:14px}.stabs button{height:44px;padding:0 18px;border:0;border-radius:14px;background:#fff;font:800 15px "Manrope",sans-serif;cursor:pointer;box-shadow:var(--sh)}.stabs button.on{background:linear-gradient(135deg,#ff2e6e,#9b5cff);color:#fff}
+.mult{display:flex;flex-direction:column;gap:12px}
+.mtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mtitle{font:800 22px "Unbounded","Manrope",sans-serif;border:0;border-bottom:2px dashed #e0b8c8;background:transparent;padding:4px 2px;min-width:200px;max-width:100%}.mtitle:focus{outline:none;border-color:var(--pink)}.mmsg{font-weight:800;color:#0b6b3a;background:#d9f7e6;padding:6px 12px;border-radius:10px}
+.mstories{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;align-items:center;scrollbar-width:thin}.mstories b{flex:none;font-size:14px;color:var(--mute)}.mstories button{flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 8px;border:0;border-radius:14px;background:linear-gradient(135deg,#fff,#fff3f8);box-shadow:var(--sh);font:800 14px "Manrope",sans-serif;cursor:pointer}.mstories button span{font-size:24px}
+.mwrap{display:grid;grid-template-columns:1fr 330px;gap:14px;align-items:start}
+.mcvw{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(60,20,80,.18);background:#222}.mcvw canvas{display:block;width:100%;height:auto;touch-action:none;cursor:pointer}
+.mprogw{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.3)}.mprogw i{display:block;height:100%;width:0;background:#ffd84d}
+.mctrl{display:flex;gap:10px;align-items:center;margin:12px 0}
+.mscenes{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.msc{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:96px;padding:8px 10px;border:2px solid var(--line);border-radius:14px;background:#fff;font-weight:800;font-size:13px;cursor:pointer}.msc span{font-size:22px}.msc small{font-size:14px;min-height:18px}.msc.on{border-color:var(--pink);background:#fff0f5}.msc.add{border-style:dashed;color:var(--mute);justify-content:center}
+.mpanel{background:#fff;border-radius:20px;padding:14px;box-shadow:var(--sh);max-height:640px;overflow:auto}.mpanel h4{margin:14px 0 8px;font-size:14px;color:var(--mute)}
+.mtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#f3eff5;border-radius:12px;padding:4px}.mtabs button{height:36px;border:0;border-radius:9px;background:transparent;font:800 13px "Manrope",sans-serif;cursor:pointer;color:var(--mute)}.mtabs button.on{background:#fff;color:var(--pink);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.mgrid.sm{grid-template-columns:repeat(3,1fr)}.mopt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:2px solid transparent;border-radius:12px;background:#f8f5fa;font:700 12px "Manrope",sans-serif;cursor:pointer}.mopt span{font-size:24px}.mopt.on{border-color:var(--pink);background:#fff0f5}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip.warn{color:#c2185b}
+.mhero{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}.mhero button{aspect-ratio:1;border:0;border-radius:12px;background:#f8f5fa;font-size:30px;cursor:pointer;transition:transform .12s}.mhero button:hover{transform:scale(1.12)}.mhero img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.mselh{display:flex;align-items:center;gap:10px;margin:10px 0}.mselh span{font-size:34px}.mrange{width:100%}
+.go.wide{width:100%;justify-content:center;margin-top:10px}.go.recon{background:#c2185b;animation:gpulse 1s infinite}
+.mlib{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.mli{position:relative}.mli>button:first-child{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;border:0;border-radius:16px;background:#fff;box-shadow:var(--sh);cursor:pointer;text-align:left}.mli span{font-size:28px}.mli small{color:var(--mute);font-weight:700}.mlx{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;border-radius:8px;background:#f3eff5;cursor:pointer}
+@media (max-width:1000px){.mwrap{grid-template-columns:1fr}.mpanel{max-height:none}}
+@media (max-width:760px){.mhero{grid-template-columns:repeat(5,1fr)}.mtitle{font-size:18px;min-width:0;width:100%}.mtop .sp{display:none}}
 .home2{display:flex;flex-direction:column;gap:18px}
 .hg{position:relative;display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;padding:18px 26px 18px 10px;border-radius:26px;background:radial-gradient(120% 140% at 0% 0%,#ffe3ee 0%,#f3e9ff 45%,#e9ecff 100%);overflow:hidden}
 .hg:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,216,77,.45),transparent 70%)}
@@ -773,8 +792,9 @@ const STK=['⭐','💖','🌸','🦋','🌈','🎀','👑','✨','🍓','🐱','
 let ST={tool:'pen',color:'#ff2e6e',size:10,sym:0,stk:'⭐',frames:[null],cur:0,undo:[],onion:1,play:0,hue:0};
 try{ST.gal=JSON.parse(localStorage.getItem('liza-gal')||'[]')}catch(e){ST.gal=[]}
 const TOOLS=[['pen','Кисть'],['neon','Неон'],['rainbow','Радуга'],['glitter','Блёстки'],['stamp','Наклейки'],['eraser','Ластик']];
-function studioView(){return shell(`<div class="studio">
- <div class="sbar"><div class="sh"><h1>Студия</h1><small>Рисуй, добавляй кадры и смотри мультик</small></div><span class="sp"></span><button class="chip" data-st="undo">↶ Назад</button><button class="chip" data-st="clear">Очистить</button><button class="chip pri" data-st="save">В галерею</button></div>
+const STABS=()=>`<div class="stabs"><button class="${MV.tab==='mult'?'on':''}" data-stab="mult">🎬 Мультстудия</button><button class="${MV.tab==='draw'?'on':''}" data-stab="draw">🎨 Рисовалка</button></div>`;
+function studioView(){if(MV.tab==='mult')return shell(`${STABS()}${multView()}`,'studio');return shell(`${STABS()}<div class="studio">
+ <div class="sbar"><div class="sh"><h1>Рисовалка</h1><small>Рисуй неоном, радугой и блёстками. Рисунки из галереи можно оживить в Мультстудии</small></div><span class="sp"></span><button class="chip" data-st="undo">↶ Назад</button><button class="chip" data-st="clear">Очистить</button><button class="chip pri" data-st="save">В галерею</button></div>
  <div class="swrap"><aside class="tools">
   <div class="tg">${TOOLS.map(([k,n])=>`<button class="tl ${ST.tool===k?'on':''}" data-tool="${k}">${n}</button>`).join('')}</div>
   ${ST.tool==='stamp'?`<div class="stk">${[...STK,...rzStk()].map(s=>`<button class="${ST.stk===s?'on':''}" data-stk="${s}">${s}</button>`).join('')}</div>`:`<div class="pal">${STC.map(c=>`<button class="${ST.color===c?'on':''}" data-col="${c}" style="--c:${c}" aria-label="Цвет ${c}"></button>`).join('')}</div>`}
@@ -782,7 +802,7 @@ function studioView(){return shell(`<div class="studio">
   <div class="tg t3"><button class="tl ${ST.sym===0?'on':''}" data-sym="0">Обычно</button><button class="tl ${ST.sym===2?'on':''}" data-sym="2">Зеркало</button><button class="tl ${ST.sym===6?'on':''}" data-sym="6">Калейдоскоп</button></div>
  </aside>
  <div class="board"><canvas id="under" width="960" height="600"></canvas><canvas id="cv" width="960" height="600"></canvas><canvas id="pv" width="960" height="600" style="display:${ST.play?'block':'none'}"></canvas></div></div>
- <div class="frames"><b>Кадры мультика</b>${ST.frames.map((f,i)=>`<button class="fr ${i===ST.cur?'on':''}" data-fr="${i}">${f?`<img src="${f}" alt="">`:''}<i>${i+1}</i></button>`).join('')}<button class="fr add" data-st="add">+ кадр</button><button class="fr add" data-st="dup">Копия</button><span class="sp"></span><label class="onion"><input type="checkbox" data-onion ${ST.onion?'checked':''}> Призрак кадра</label><button class="act ${ST.play?'c':'bl'}" data-st="play">${ST.play?'■ Стоп':'▶ Мультик'}</button></div>
+
  ${ST.gal.length?`<div class="gal"><b>Галерея</b>${ST.gal.map((g,i)=>`<span><img src="${g}" alt="Рисунок ${i+1}"><button data-gdel="${i}" aria-label="Удалить">✕</button></span>`).join('')}</div>`:''}
  </div>`,'studio')}
 function stSave(){const cv=document.getElementById('cv');if(cv)ST.frames[ST.cur]=cv.toDataURL('image/png')}
@@ -1088,6 +1108,184 @@ function rzParentCard(){const list=(ONLINE?(MYRID||[]):S.rz.dad.map((x,i)=>({...
  ${done.length?`<h3 style="margin-top:14px">Отгаданные</h3>${done.slice(-6).reverse().map(x=>`<div class="lg2"><span>${x.status==='отгадал'?'✅':'🏆'} ${esc(x.q)}</span><b>${esc(x.ans)}</b></div>`).join('')}`:''}
  <small class="xpt">Лиза: отгадала ${rzSolvedN()} из ${RB.length} загадок, раскрыла ${Object.keys(S.rz.cases).length} из ${CASES.length} дел.</small></div>`}
 
+/* ---------- мультстудия ---------- */
+const MW=960,MH=540;
+const MBG=[['stage','Сцена','🎤'],['beach','Пляж','🏝️'],['meadow','Луг','🌼'],['forest','Лес','🌲'],['sea','Под водой','🐠'],['space','Космос','🚀'],['city','Город','🌃'],['castle','Замок','🏰']];
+const MFX=[['none','Без эффекта','✖'],['stars','Звёздочки','✨'],['hearts','Сердечки','💖'],['snow','Снег','❄️'],['confetti','Конфетти','🎉'],['bubbles','Пузырьки','🫧'],['rain','Дождик','🌧️']];
+const MMUS=[['none','Тишина'],['fun','Весёлая'],['magic','Волшебная'],['calm','Спокойная'],['march','Марш']];
+const MANIM=[['none','Стоит','🧍'],['jump','Прыгает','⤴️'],['walk','Идёт','🚶'],['run','Бежит туда-сюда','↔️'],['fly','Летает кругом','🌀'],['float','Парит','🎈'],['dance','Танцует','💃'],['spin','Крутится','🔄'],['grow','Дышит','🫧'],['swing','Качается','🎐'],['pop','Появляется','✨'],['path','Мой путь','✍️']];
+const MHERO={'Звери':['🐱','🐶','🐰','🦊','🐻','🐼','🐯','🦁','🐸','🐵','🐘','🦒','🦄','🐴','🐷','🐮','🐔','🐧','🦉','🐢'],'Море':['🐠','🐟','🐙','🐬','🐳','🦀','🐚','🦈','🪼','🐡'],'Люди':['👧','👦','👩','👨','👵','👸','🧚','🧜‍♀️','🦸‍♀️','🧞'],'Вещи':['🚀','🛸','🎈','🌟','⭐','🌈','🦋','🌸','🎵','🎂','🎁','👑','⚽','🚗','✈️','🏠','🌙','☀️','☁️','🍦','🌴','🌺','🍄','💎']};
+const MSTORY=[
+ {n:'Ракета к звёздам',e:'🚀',sc:[{bg:'space',fx:'stars',dur:6,a:[{e:'🚀',x:150,y:420,s:1.3,anim:'path',path:[[0,150,420],[1.5,330,300],[3,560,230],[4.5,760,140],[6,900,70]],say:'Летим на Луну!',sayAt:.5},{e:'🌙',x:820,y:110,s:1.4,anim:'grow'},{e:'👽',x:300,y:150,s:.9,anim:'float',say:'Привет, Земля!',sayAt:3.2}]},{bg:'space',fx:'stars',dur:5,a:[{e:'🌙',x:480,y:330,s:3,anim:'none'},{e:'👧',x:480,y:190,s:1.2,anim:'jump',say:'Ура! Я на Луне!',sayAt:.6},{e:'⭐',x:200,y:120,s:.8,anim:'spin'},{e:'⭐',x:760,y:140,s:.8,anim:'spin'}]}]},
+ {n:'Котик на сцене',e:'🐱',sc:[{bg:'stage',fx:'none',dur:6,a:[{e:'🐱',x:-60,y:390,s:1.6,anim:'walk',say:'Мяу! Сейчас я спою!',sayAt:2.5}]},{bg:'stage',fx:'hearts',dur:6,mus:'fun',a:[{e:'🐱',x:480,y:390,s:1.8,anim:'dance',say:'Ля-ля-ля, мур-мур-мур!',sayAt:.5},{e:'🎵',x:330,y:220,s:.9,anim:'float'},{e:'🎵',x:640,y:200,s:.9,anim:'float'},{e:'🐶',x:120,y:440,s:1,anim:'jump',say:'Браво!',sayAt:4}]}]},
+ {n:'Рыбка в море',e:'🐠',sc:[{bg:'sea',fx:'bubbles',dur:7,a:[{e:'🐠',x:-40,y:260,s:1.4,anim:'walk',say:'Буль-буль! Я ищу друзей.',sayAt:1},{e:'🐙',x:760,y:400,s:1.3,anim:'swing',say:'Я здесь!',sayAt:4.2},{e:'🐚',x:250,y:470,s:.8,anim:'none'}]},{bg:'sea',fx:'bubbles',dur:6,a:[{e:'🐠',x:380,y:280,s:1.4,anim:'dance'},{e:'🐙',x:580,y:300,s:1.4,anim:'dance',say:'Давай дружить!',sayAt:1},{e:'🐬',x:-80,y:140,s:1.3,anim:'walk',say:'И я с вами!',sayAt:3.5}]}]},
+ {n:'Пикник на пляже',e:'🏝️',sc:[{bg:'beach',fx:'none',dur:6,a:[{e:'👧',x:200,y:420,s:1.4,anim:'jump',say:'Какое море!',sayAt:.6},{e:'🐶',x:380,y:440,s:1.1,anim:'run'},{e:'⚽',x:600,y:450,s:.8,anim:'jump'},{e:'🦀',x:820,y:470,s:.9,anim:'run',say:'Щёлк-щёлк!',sayAt:3.6}]}]},
+ {n:'Сказка в замке',e:'🏰',sc:[{bg:'castle',fx:'stars',dur:6,a:[{e:'👸',x:320,y:400,s:1.5,anim:'swing',say:'Где же мой единорог?',sayAt:.6},{e:'🦄',x:1020,y:380,s:1.5,anim:'walk',say:'Я здесь, принцесса!',sayAt:3.4}]},{bg:'meadow',fx:'hearts',dur:6,mus:'magic',a:[{e:'👸',x:380,y:400,s:1.4,anim:'dance'},{e:'🦄',x:580,y:390,s:1.5,anim:'dance',say:'Полетели!',sayAt:1},{e:'🌈',x:480,y:150,s:2.4,anim:'pop'},{e:'🦋',x:200,y:200,s:.8,anim:'fly'}]}]},
+ {n:'Лесная прогулка',e:'🌲',sc:[{bg:'forest',fx:'none',dur:7,a:[{e:'🦊',x:-60,y:420,s:1.3,anim:'walk',say:'Кто тут прячется?',sayAt:2},{e:'🦔',x:640,y:450,s:1,anim:'grow'},{e:'🍄',x:820,y:460,s:.9,anim:'none'},{e:'🦉',x:760,y:170,s:1,anim:'swing',say:'Угу-угу!',sayAt:4.5}]}]}];
+
+let MV={tab:'mult',cur:0,sel:null,play:0,rec:0,t:0,title:'Мой мультик',mus:'fun',sc:[{bg:'meadow',fx:'none',dur:6,a:[]}],cat:'Звери',panel:'bg',vid:0};
+let MV_RAF=0,MV_T0=0,MV_PREV=0,MV_SPOKE={},MV_MUS=null,MV_DRAG=null,MV_RECPATH=null,MV_REC=null;
+const MSAVED=()=>S.movies=S.movies||[];
+const mClone=o=>JSON.parse(JSON.stringify(o));
+const mSc=()=>MV.sc[MV.cur];
+const mEmoFont=px=>`${px}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+
+/* фоны */
+function mBg(x,bg,t){const g=(y0,y1,c)=>{const gr=x.createLinearGradient(0,y0,0,y1);c.forEach((cc,i)=>gr.addColorStop(i/(c.length-1),cc));return gr};
+ const cloud=(cx,cy,s)=>{x.fillStyle='rgba(255,255,255,.92)';[[0,0,40],[35,-15,32],[70,0,38],[35,10,36]].forEach(([dx,dy,r])=>{x.beginPath();x.arc(cx+dx*s,cy+dy*s,r*s,0,7);x.fill()})};
+ if(bg==='stage'){x.fillStyle=g(0,MH,['#3a0a1d','#6d0f2f']);x.fillRect(0,0,MW,MH);
+  const sp=x.createRadialGradient(MW/2,380,10,MW/2,380,330);sp.addColorStop(0,'rgba(255,240,200,.55)');sp.addColorStop(1,'rgba(255,240,200,0)');x.fillStyle=sp;x.fillRect(0,0,MW,MH);
+  x.fillStyle=g(430,MH,['#c9863f','#8a5222']);x.fillRect(0,430,MW,110);x.fillStyle='rgba(255,255,255,.08)';for(let i=0;i<12;i++)x.fillRect(i*80,430,3,110);
+  for(const side of [0,1]){x.fillStyle=g(0,MH,['#b0123f','#7a0b2b']);x.beginPath();const X=side?MW:0,d=side?-1:1;x.moveTo(X,0);x.lineTo(X+d*150,0);x.quadraticCurveTo(X+d*(110+Math.sin(t*1.3)*6),260,X+d*170,MH);x.lineTo(X,MH);x.fill();x.strokeStyle='rgba(0,0,0,.15)';x.lineWidth=4;for(let k=1;k<4;k++){x.beginPath();x.moveTo(X+d*k*36,0);x.quadraticCurveTo(X+d*(k*30+Math.sin(t+k)*4),260,X+d*k*42,MH);x.stroke()}}
+  x.fillStyle='#9e1035';x.fillRect(0,0,MW,46);x.fillStyle='#ffd84d';for(let i=0;i<24;i++){x.beginPath();x.arc(20+i*40,46,9,0,Math.PI);x.fill()}}
+ else if(bg==='beach'){x.fillStyle=g(0,300,['#7cc7ff','#d9f1ff']);x.fillRect(0,0,MW,300);x.fillStyle='#ffd84d';x.beginPath();x.arc(790,95,52,0,7);x.fill();cloud(140+((t*12)%1100)-100,90,1);cloud(520+((t*8)%1100)-100,60,.7);
+  x.fillStyle=g(260,400,['#1aa7d8','#0f7fb4']);x.fillRect(0,260,MW,150);x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=3;for(let r=0;r<3;r++){x.beginPath();for(let i=0;i<=MW;i+=10)x.lineTo(i,300+r*35+Math.sin(i/40+t*2+r)*5);x.stroke()}
+  x.fillStyle=g(380,MH,['#ffe3a3','#f3c46b']);x.beginPath();x.moveTo(0,400);for(let i=0;i<=MW;i+=20)x.lineTo(i,390+Math.sin(i/90+t*1.5)*6);x.lineTo(MW,MH);x.lineTo(0,MH);x.fill();
+  x.font=mEmoFont(170);x.textAlign='center';x.textBaseline='bottom';x.fillText('🌴',90,470);x.font=mEmoFont(110);x.fillText('🌴',900,460)}
+ else if(bg==='meadow'){x.fillStyle=g(0,MH,['#8fd3ff','#e6f7ff']);x.fillRect(0,0,MW,MH);x.fillStyle='#ffe066';x.beginPath();x.arc(120,90,46,0,7);x.fill();cloud(300+((t*10)%1200)-150,80,.9);cloud(760+((t*6)%1200)-300,120,.7);
+  x.fillStyle='#7bd389';x.beginPath();x.ellipse(250,520,420,170,0,0,7);x.fill();x.fillStyle='#56c271';x.beginPath();x.ellipse(780,540,420,180,0,0,7);x.fill();x.fillStyle='#43b061';x.fillRect(0,470,MW,70);
+  ['🌼','🌷','🌸','🌼','🌻','🌷','🌼','🌸'].forEach((f,i)=>{x.font=mEmoFont(38);x.textAlign='center';x.textBaseline='bottom';x.save();x.translate(60+i*120,520);x.rotate(Math.sin(t*2+i)*.08);x.fillText(f,0,0);x.restore()})}
+ else if(bg==='forest'){x.fillStyle=g(0,MH,['#b8e6c9','#e9f8ee']);x.fillRect(0,0,MW,MH);
+  const tree=(tx,ty,s,c)=>{x.fillStyle='#7a4a2a';x.fillRect(tx-8*s,ty-10*s,16*s,60*s);x.fillStyle=c;for(let k=0;k<3;k++){x.beginPath();x.moveTo(tx,ty-150*s+k*45*s);x.lineTo(tx-70*s+k*8*s,ty-40*s+k*30*s);x.lineTo(tx+70*s-k*8*s,ty-40*s+k*30*s);x.fill()}};
+  [[80,300,1.1,'#2f8a55'],[260,280,.9,'#3c9d63'],[700,290,1,'#2f8a55'],[880,300,1.2,'#26774a'],[500,260,.7,'#4aae71']].forEach(a=>tree(...a));
+  x.fillStyle='#5cb85c';x.fillRect(0,440,MW,100);x.fillStyle='#4aa34a';for(let i=0;i<MW;i+=14){x.beginPath();x.moveTo(i,445);x.lineTo(i+6+Math.sin(t*3+i)*3,425);x.lineTo(i+12,445);x.fill()}}
+ else if(bg==='sea'){x.fillStyle=g(0,MH,['#4fc3f7','#0d47a1']);x.fillRect(0,0,MW,MH);for(let i=0;i<5;i++){x.fillStyle='rgba(255,255,255,.07)';x.beginPath();x.moveTo(150+i*170,0);x.lineTo(220+i*170+Math.sin(t+i)*20,MH);x.lineTo(180+i*170,MH);x.fill()}
+  x.fillStyle='#f3d9a4';x.beginPath();x.moveTo(0,490);for(let i=0;i<=MW;i+=30)x.lineTo(i,485+Math.sin(i/70)*10);x.lineTo(MW,MH);x.lineTo(0,MH);x.fill();
+  [[90,'#2e7d32'],[180,'#43a047'],[820,'#2e7d32'],[900,'#66bb6a']].forEach(([sx,c],i)=>{x.strokeStyle=c;x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(sx,500);for(let k=1;k<=6;k++)x.lineTo(sx+Math.sin(t*1.6+k*.8+i)*14,500-k*32);x.stroke()})}
+ else if(bg==='space'){x.fillStyle=g(0,MH,['#0b0630','#2a1060']);x.fillRect(0,0,MW,MH);for(let i=0;i<90;i++){const sx=(i*97)%MW,sy=(i*53)%MH,a=.4+.6*Math.abs(Math.sin(t*1.5+i));x.fillStyle=`rgba(255,255,255,${a})`;x.fillRect(sx,sy,i%7?2:3,i%7?2:3)}
+  const pl=x.createRadialGradient(780,400,20,800,420,160);pl.addColorStop(0,'#ffb3c7');pl.addColorStop(1,'#9b5cff');x.fillStyle=pl;x.beginPath();x.arc(800,430,150,0,7);x.fill();x.strokeStyle='rgba(255,216,77,.8)';x.lineWidth=8;x.beginPath();x.ellipse(800,430,230,40,-.2,0,7);x.stroke()}
+ else if(bg==='city'){x.fillStyle=g(0,MH,['#1a1446','#6b3fa0','#ff8fb1']);x.fillRect(0,0,MW,MH);x.fillStyle='#fff6c2';x.beginPath();x.arc(820,90,40,0,7);x.fill();
+  [[0,180,130],[120,250,110],[220,150,150],[360,280,120],[470,200,140],[600,300,110],[700,170,130],[820,240,140]].forEach(([bx,bh,bw],i)=>{x.fillStyle=i%2?'#2b2160':'#352a75';x.fillRect(bx,MH-bh-60,bw,bh+60);for(let wy=MH-bh-40;wy<MH-80;wy+=34)for(let wx=bx+14;wx<bx+bw-20;wx+=30){const on=((wx*7+wy*3+i)%5)>1&&Math.sin(t*.7+wx+wy)>-.8;x.fillStyle=on?'#ffd84d':'#1c1747';x.fillRect(wx,wy,14,18)}});x.fillStyle='#14102e';x.fillRect(0,MH-60,MW,60)}
+ else if(bg==='castle'){x.fillStyle=g(0,MH,['#ffd1e8','#e9d7ff']);x.fillRect(0,0,MW,MH);cloud(150+((t*9)%1200)-150,90,.8);
+  x.fillStyle='#c9b3ff';x.fillRect(330,180,300,280);[[300,120],[600,120],[450,80]].forEach(([tx,ty])=>{x.fillStyle='#b39ddb';x.fillRect(tx,ty+40,60,300);x.fillStyle='#ff6fae';x.beginPath();x.moveTo(tx-10,ty+42);x.lineTo(tx+30,ty-30);x.lineTo(tx+70,ty+42);x.fill();x.fillStyle='#ffd84d';x.fillRect(tx+28,ty-60,3,30);x.beginPath();x.moveTo(tx+31,ty-60);x.lineTo(tx+31+16+Math.sin(t*4)*4,ty-52);x.lineTo(tx+31,ty-44);x.fill()});
+  x.fillStyle='#7e57c2';x.beginPath();x.moveTo(445,460);x.lineTo(445,390);x.arc(480,390,35,Math.PI,0);x.lineTo(515,460);x.fill();x.fillStyle='#8ee08e';x.fillRect(0,455,MW,85)}}
+
+/* эффекты */
+function mFx(x,fx,t){if(fx==='none')return;const N=fx==='rain'?70:36;for(let i=0;i<N;i++){const sp=fx==='rain'?420:fx==='bubbles'?-60:fx==='snow'?40:70;const px=(i*137%MW)+Math.sin(t*1.3+i)*(fx==='rain'?0:18);let py=((i*89)+t*sp)%(MH+60);if(py<0)py+=MH+60;py-=30;
+ if(fx==='rain'){x.strokeStyle='rgba(180,210,255,.8)';x.lineWidth=2;x.beginPath();x.moveTo(px,py);x.lineTo(px-4,py+16);x.stroke();continue}
+ if(fx==='snow'){x.fillStyle='rgba(255,255,255,.95)';x.beginPath();x.arc(px,py,2+i%4,0,7);x.fill();continue}
+ if(fx==='confetti'){x.save();x.translate(px,py);x.rotate(t*3+i);x.fillStyle=['#ff2e6e','#ffd84d','#3d5afe','#1fb36b','#9b5cff'][i%5];x.fillRect(-5,-3,10,6);x.restore();continue}
+ x.font=mEmoFont(14+i%3*6);x.textAlign='center';x.globalAlpha=.85;x.fillText(fx==='stars'?'✨':fx==='hearts'?'💖':'🫧',px,py);x.globalAlpha=1}}
+
+/* герой в момент t */
+function mPose(a,t,dur){let X=a.x,Y=a.y,r=0,s=a.s||1,al=1;const k=t;
+ switch(a.anim){case 'jump':Y-=Math.abs(Math.sin(k*Math.PI*1.4))*70;s*=1+Math.abs(Math.sin(k*Math.PI*1.4))*.05;break;
+ case 'walk':{const sp=(MW+160)/Math.max(3,dur);X=a.x+k*sp;if(X>MW+80)X-=(MW+160);Y-=Math.abs(Math.sin(k*8))*10;r=Math.sin(k*8)*.06;break}
+ case 'run':{const p=(Math.sin(k*1.2)+1)/2;X=120+p*(MW-240);Y-=Math.abs(Math.sin(k*10))*12;a._fl=Math.cos(k*1.2)<0;break}
+ case 'fly':X=a.x+Math.cos(k*1.6)*110;Y=a.y+Math.sin(k*1.6)*60;r=Math.cos(k*1.6)*.15;break;
+ case 'float':Y-=Math.sin(k*2)*22;X+=Math.sin(k*1.1)*12;break;
+ case 'dance':r=Math.sin(k*7)*.3;Y-=Math.abs(Math.sin(k*7))*18;s*=1+Math.sin(k*14)*.04;break;
+ case 'spin':r=k*Math.PI*1.4;break;
+ case 'grow':s*=1+Math.sin(k*2.6)*.14;break;
+ case 'swing':r=Math.sin(k*2.4)*.32;break;
+ case 'pop':{const p=Math.min(1,k/.8);s*=p<1?ease(p)*1.15:1+Math.sin((k-.8)*3)*.03;al=Math.min(1,k*2);break}
+ case 'path':{const P=a.path||[];if(P.length>1){const T=P[P.length-1][0]||1,tt=k%Math.max(T,.01);let i=1;while(i<P.length-1&&P[i][0]<tt)i++;const p0=P[i-1],p1=P[i],f=Math.min(1,Math.max(0,(tt-p0[0])/Math.max(.001,p1[0]-p0[0])));X=p0[1]+(p1[1]-p0[1])*f;Y=p0[2]+(p1[2]-p0[2])*f;a._fl=p1[1]<p0[1]-2?true:p1[1]>p0[1]+2?false:a._fl}break}}
+ return {X,Y,r,s,al}}
+function mBubble(x,txt,X,Y){x.font='800 22px Manrope,sans-serif';const w=Math.min(380,x.measureText(txt).width+34),lines=[];let cur='';txt.split(' ').forEach(wd=>{const tr=cur?cur+' '+wd:wd;if(x.measureText(tr).width>w-30&&cur){lines.push(cur);cur=wd}else cur=tr});lines.push(cur);
+ const h=lines.length*28+20,bx=Math.max(10,Math.min(MW-w-10,X-w/2)),by=Math.max(8,Y-h-18);x.fillStyle='#fff';x.strokeStyle='#121212';x.lineWidth=3;x.beginPath();if(x.roundRect)x.roundRect(bx,by,w,h,18);else x.rect(bx,by,w,h);x.fill();x.stroke();
+ x.beginPath();x.moveTo(X-10,by+h-1);x.lineTo(X,by+h+16);x.lineTo(X+12,by+h-1);x.fill();x.stroke();x.fillStyle='#fff';x.fillRect(X-8,by+h-4,18,5);x.fillStyle='#121212';x.textAlign='center';x.textBaseline='top';lines.forEach((l,i)=>x.fillText(l,bx+w/2,by+12+i*28))}
+function mDrawActor(x,a,t,dur,sel,edit){const p=edit?{X:a.x,Y:a.y,r:0,s:a.s||1,al:1}:mPose(a,t,dur);const sz=96*p.s;x.save();x.globalAlpha=p.al;x.translate(p.X,p.Y);x.rotate(p.r);if(a.flip!==!!a._fl&&(a._fl||a.flip))x.scale(-1,1);
+ if(a.img!==undefined&&ST.gal&&ST.gal[a.img]){const im=mImg(ST.gal[a.img]);if(im.complete){const w=sz*1.6,h=w*600/960;x.drawImage(im,-w/2,-h,w,h)}}else{x.font=mEmoFont(sz);x.textAlign='center';x.textBaseline='bottom';x.fillText(a.e,0,0)}x.restore();
+ if(sel){x.save();x.strokeStyle='#ff2e6e';x.lineWidth=3;x.setLineDash([8,6]);x.strokeRect(p.X-sz*.62,p.Y-sz*1.08,sz*1.24,sz*1.14);x.restore()}
+ if(a.say&&((MV.play&&t>=(a.sayAt||0)&&t<(a.sayAt||0)+2.8)||(!MV.play&&sel)))mBubble(x,a.say,p.X,p.Y-sz*1.02)}
+const MIMG={};function mImg(src){if(!MIMG[src]){const i=new Image();i.src=src;MIMG[src]=i}return MIMG[src]}
+function mDrawScene(x,sc,t,opt={}){x.clearRect(0,0,MW,MH);mBg(x,sc.bg,opt.bgt!=null?opt.bgt:t);const dur=sc.dur||6;sc.a.forEach((a,i)=>mDrawActor(x,a,t,dur,opt.sel===i,opt.edit));mFx(x,sc.fx,t);
+ if(opt.title){const al=opt.title[1];x.fillStyle=`rgba(18,6,40,${.75*al})`;x.fillRect(0,0,MW,MH);x.globalAlpha=al;x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='800 64px Unbounded,Manrope,sans-serif';x.fillText(opt.title[0],MW/2,MH/2-10);x.font='700 24px Manrope,sans-serif';x.fillStyle='#ffd84d';x.fillText(opt.title[2]||'',MW/2,MH/2+52);x.globalAlpha=1}}
+
+/* музыка */
+const MTUNES={fun:[[523,659,784,659],[587,698,880,698],[523,659,784,1047],[784,659,587,523]],magic:[[659,784,988,1319],[587,740,880,1175],[523,659,784,1047],[494,587,740,988]],calm:[[392,494,587,494],[349,440,523,440],[330,392,494,392],[294,370,440,370]],march:[[392,392,523,392],[440,440,587,440],[494,523,587,659],[523,392,330,262]]};
+function mMusicStart(kind,dest){mMusicStop();if(!kind||kind==='none'||!S.voice.sfx)return;const a=ac();if(!a)return;const tune=MTUNES[kind];let bar=0,step=0;const bpm=kind==='calm'?84:kind==='march'?112:124,stepT=60/bpm/2;
+ MV_MUS=setInterval(()=>{const f=tune[bar%4][step%4];const o=a.createOscillator(),g=a.createGain();o.type=kind==='magic'?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,a.currentTime);g.gain.exponentialRampToValueAtTime(.07,a.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+stepT*1.6);o.connect(g);g.connect(a.destination);if(dest)g.connect(dest);o.start();o.stop(a.currentTime+stepT*1.8);
+  if(step%2===0){const b=a.createOscillator(),bg=a.createGain();b.type='sine';b.frequency.value=tune[bar%4][0]/2;bg.gain.setValueAtTime(.0001,a.currentTime);bg.gain.exponentialRampToValueAtTime(.05,a.currentTime+.02);bg.gain.exponentialRampToValueAtTime(.0001,a.currentTime+stepT*1.8);b.connect(bg);bg.connect(a.destination);if(dest)bg.connect(dest);b.start();b.stop(a.currentTime+stepT*2)}
+  step++;if(step%4===0)bar++},stepT*1000)}
+function mMusicStop(){clearInterval(MV_MUS);MV_MUS=null}
+
+/* проигрывание */
+function mTimeline(){const L=[{k:'title',d:2}];MV.sc.forEach((s,i)=>L.push({k:'sc',i,d:s.dur||6}));L.push({k:'end',d:2});return L}
+function mLoop(ts){const cv=document.getElementById('mcv');if(!cv){cancelAnimationFrame(MV_RAF);MV_RAF=0;mMusicStop();return}const x=cv.getContext('2d');
+ if(!MV_T0)MV_T0=ts;const el=(ts-MV_T0)/1000;
+ if(MV.play===2){const L=mTimeline();let acc=0,seg=null;for(const g of L){if(el<acc+g.d){seg=g;break}acc+=g.d}
+  if(!seg){mStop(true);return}const lt=el-acc;
+  if(seg.k==='title'){mDrawScene(x,MV.sc[0],0,{title:[MV.title||'Мой мультик',Math.min(1,lt*2,(seg.d-lt)*2+.3),'студия Лизы']})}
+  else if(seg.k==='end'){const last=MV.sc[MV.sc.length-1];mDrawScene(x,last,last.dur||6,{title:['Конец',Math.min(1,lt*2),'Автор: Лиза ✨']})}
+  else{const sc=MV.sc[seg.i];mDrawScene(x,sc,lt);if(lt<.4){x.fillStyle=`rgba(0,0,0,${1-lt/.4})`;x.fillRect(0,0,MW,MH)}
+   sc.a.forEach((a,j)=>{const key=seg.i+':'+j;if(a.say&&lt>=(a.sayAt||0)&&!MV_SPOKE[key]){MV_SPOKE[key]=1;if(MV.voice!==false)speak(a.say,{kind:'genie',queue:1})}});
+   const pb=document.getElementById('mprog');if(pb)pb.style.width=Math.min(100,el/L.reduce((s,g)=>s+g.d,0)*100)+'%'}}
+ else if(MV.play===1){const sc=mSc(),d=sc.dur||6;const lt=el%d;if(el>=d&&!MV.loop){mStop(false);return}mDrawScene(x,sc,lt);sc.a.forEach((a,j)=>{const key=MV.cur+':'+j+':'+Math.floor(el/d);if(a.say&&lt>=(a.sayAt||0)&&!MV_SPOKE[key]){MV_SPOKE[key]=1;speak(a.say,{kind:'genie',queue:1})}})}
+ else{const sc=mSc();mDrawScene(x,sc,0,{sel:MV.sel,edit:1,bgt:ts/1000});if(MV.rec){x.fillStyle='#ff2e6e';x.beginPath();x.arc(30,30,10,0,7);x.fill();x.font='800 18px Manrope';x.textAlign='left';x.textBaseline='middle';x.fillText('Запись пути: двигай героя',48,30)}}
+ MV_RAF=requestAnimationFrame(mLoop)}
+function mStart(){if(!MV_RAF){MV_T0=0;MV_RAF=requestAnimationFrame(mLoop)}}
+function mPlay(mode){ttsStop();MV_SPOKE={};MV.play=mode;MV.sel=mode?null:MV.sel;MV_T0=0;if(mode===2)mMusicStart(MV.mus,MV.vidDest);else if(mode===1)mMusicStart(mSc().mus||MV.mus);render()}
+function mStop(done){MV.play=0;mMusicStop();MV_T0=0;if(MV.vidRec){try{MV.vidRec.stop()}catch(e){}}if(done&&!MV.vidRec){addStar(1,'mult')}render()}
+
+/* видео */
+function mVideo(){const cv=document.getElementById('mcv');if(!cv||!cv.captureStream||!window.MediaRecorder){alert('Этот браузер не умеет записывать видео. Попробуй Chrome на компьютере.');return}
+ const a=ac();let dest=null;try{dest=a.createMediaStreamDestination()}catch(e){}MV.vidDest=dest;const st=cv.captureStream(30);if(dest)dest.stream.getAudioTracks().forEach(tr=>st.addTrack(tr));
+ const mime=['video/mp4;codecs=avc1','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||'video/webm';const rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:4e6}),parts=[];
+ rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};rec.onstop=()=>{MV.vidRec=null;MV.vidDest=null;const blob=new Blob(parts,{type:mime});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download=(MV.title||'мультик').replace(/[^\wа-яё -]/gi,'')+(mime.includes('mp4')?'.mp4':'.webm');document.body.appendChild(l);l.click();l.remove();addStar(2,'mult');render()};
+ MV.vidRec=rec;rec.start();mPlay(2)}
+
+/* сохранение */
+function mSave(){const L=MSAVED();const it={id:MV.id||Date.now(),title:MV.title||'Мой мультик',mus:MV.mus,sc:mClone(MV.sc),d:today};const i=L.findIndex(m=>m.id===it.id);if(i>=0)L[i]=it;else{L.unshift(it);if(L.length>12)L.pop();addStar(2,'mult')}MV.id=it.id;save();sfx.great();MV.msg='Мультик сохранён!';render();setTimeout(()=>{MV.msg='';if(view==='studio'&&MV.tab==='mult')render()},2000)}
+
+/* интерфейс */
+function multView(){const sc=mSc(),a=MV.sel!=null?sc.a[MV.sel]:null;
+ const P=MV.panel;
+ const panel=P==='bg'?`<h4>Фон</h4><div class="mgrid">${MBG.map(([k,n,e])=>`<button class="mopt ${sc.bg===k?'on':''}" data-mbg="${k}"><span>${e}</span>${n}</button>`).join('')}</div>
+  <h4>Эффект</h4><div class="mgrid sm">${MFX.map(([k,n,e])=>`<button class="mopt ${sc.fx===k?'on':''}" data-mfx="${k}"><span>${e}</span>${n}</button>`).join('')}</div>
+  <h4>Музыка</h4><div class="mchips">${MMUS.map(([k,n])=>`<button class="chip ${MV.mus===k?'on':''}" data-mmus="${k}">${n}</button>`).join('')}</div>
+  <h4>Длина сцены</h4><div class="mchips">${[4,6,8,10].map(d=>`<button class="chip ${sc.dur===d?'on':''}" data-mdur="${d}">${d} сек</button>`).join('')}</div>`
+ :P==='hero'?`<div class="mchips">${Object.keys(MHERO).map(c=>`<button class="chip ${MV.cat===c?'on':''}" data-mcat="${c}">${c}</button>`).join('')}${rzStk().length?`<button class="chip ${MV.cat==='Наклейки'?'on':''}" data-mcat="Наклейки">Наклейки</button>`:''}${ST.gal&&ST.gal.length?`<button class="chip ${MV.cat==='Рисунки'?'on':''}" data-mcat="Рисунки">Мои рисунки</button>`:''}</div>
+  <div class="mhero">${MV.cat==='Рисунки'?(ST.gal||[]).map((g,i)=>`<button data-madd-img="${i}"><img src="${g}" alt=""></button>`).join(''):(MV.cat==='Наклейки'?rzStk():MHERO[MV.cat]||[]).map(e=>`<button data-madd="${e}">${e}</button>`).join('')}</div><p class="hint">Нажми на героя — он появится на сцене. Потом двигай его пальцем.</p>`
+ :P==='move'?(a?`<div class="mselh"><span>${a.e||'🖼️'}</span><b>Что делает герой?</b></div><div class="mgrid sm">${MANIM.map(([k,n,e])=>`<button class="mopt ${a.anim===k?'on':''}" data-manim="${k}"><span>${e}</span>${n}</button>`).join('')}</div>
+  <button class="go sm wide ${MV.rec?'recon':''}" data-mrec>${MV.rec?'⏺ Пишу… отпусти палец, чтобы закончить':'✍️ Показать путь пальцем'}</button>
+  <h4>Размер</h4><input type="range" min="0.4" max="3" step="0.1" value="${a.s||1}" data-msize class="mrange">
+  <div class="mchips"><button class="chip" data-mflip>↔ Повернуть</button><button class="chip" data-mfront>⬆ Вперёд</button><button class="chip" data-mcopy>⧉ Копия</button><button class="chip warn" data-mdel>🗑 Убрать</button></div>`:'<p class="hint">Нажми на героя на сцене, чтобы выбрать, что он делает.</p>')
+ :(a?`<div class="mselh"><span>${a.e||'🖼️'}</span><b>Что скажет герой?</b></div><div class="dadr"><input id="msay" maxlength="80" placeholder="Привет! Я…" value="${esc(a.say||'')}"><button class="chip" data-mdict>🎤</button></div><button class="act b" data-msayok>Сохранить реплику</button>
+  <h4>Когда скажет: на ${(a.sayAt||0).toFixed(1)} сек</h4><input type="range" min="0" max="${Math.max(1,(sc.dur||6)-1)}" step="0.5" value="${a.sayAt||0}" data-msayat class="mrange"><p class="hint">Реплику озвучит голос Джинна.</p>`:'<p class="hint">Выбери героя на сцене, и он что-нибудь скажет.</p>');
+ const saved=MSAVED();
+ return `<div class="mult">
+ <div class="mtop"><input id="mtitle" class="mtitle" maxlength="40" value="${esc(MV.title)}" aria-label="Название мультика"><span class="sp"></span>${MV.msg?`<span class="mmsg">${esc(MV.msg)}</span>`:''}<button class="chip" data-mnew>Новый</button><button class="chip pri" data-msave>💾 Сохранить</button><button class="chip" data-mvid>🎬 Скачать видео</button></div>
+ <div class="mstories"><b>Готовые истории:</b>${MSTORY.map((s,i)=>`<button data-mstory="${i}"><span>${s.e}</span>${s.n}</button>`).join('')}</div>
+ <div class="mwrap"><div class="mstage"><div class="mcvw"><canvas id="mcv" width="${MW}" height="${MH}"></canvas>${MV.play===2?`<div class="mprogw"><i id="mprog"></i></div>`:''}</div>
+  <div class="mctrl">${MV.play?`<button class="go" data-mstop>■ Стоп</button>`:`<button class="go" data-mplayall>▶ Смотреть мультик</button><button class="chip" data-mplay1>▶ Эту сцену</button>`}</div>
+  <div class="mscenes">${MV.sc.map((s,i)=>`<button class="msc ${i===MV.cur?'on':''}" data-msc="${i}"><span>${(MBG.find(b=>b[0]===s.bg)||['','',''])[2]}</span>Сцена ${i+1}<small>${s.a.map(q=>q.e||'🖼️').slice(0,4).join('')}</small></button>`).join('')}<button class="msc add" data-maddsc>＋ Сцена</button>${MV.sc.length>1?`<button class="msc add" data-mdelsc>🗑 Убрать сцену</button>`:''}</div></div>
+ <aside class="mpanel"><div class="mtabs">${[['bg','Фон'],['hero','Герои'],['move','Движение'],['say','Слова']].map(([k,n])=>`<button class="${P===k?'on':''}" data-mpanel="${k}">${n}</button>`).join('')}</div>${panel}</aside></div>
+ ${saved.length?`<div class="sec"><h2>Мои мультики</h2><span>${saved.length}</span></div><div class="mlib">${saved.map((m,i)=>`<div class="mli"><button data-mopen="${i}"><span>${(MBG.find(b=>b[0]===m.sc[0].bg)||['','','🎬'])[2]}</span><b>${esc(m.title)}</b><small>${m.sc.length} ${plural(m.sc.length,'сцена','сцены','сцен')} · ${esc(m.d||'')}</small></button><button class="mlx" data-mrm="${i}" aria-label="Удалить">✕</button></div>`).join('')}</div>`:''}
+ </div>`}
+function mPt(e,cv){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*MW/r.width,(e.clientY-r.top)*MH/r.height]}
+function mHit(px,py){const sc=mSc();for(let i=sc.a.length-1;i>=0;i--){const a=sc.a[i],sz=96*(a.s||1);if(Math.abs(px-a.x)<sz*.6&&py<a.y+10&&py>a.y-sz*1.05)return i}return null}
+function bindMult(){const cv=document.getElementById('mcv');if(!cv)return;cancelAnimationFrame(MV_RAF);MV_RAF=0;MV_T0=0;mStart();
+ const ti=document.getElementById('mtitle');if(ti)ti.oninput=()=>{MV.title=ti.value};
+ cv.onpointerdown=e=>{if(MV.play)return;e.preventDefault();cv.setPointerCapture(e.pointerId);const [px,py]=mPt(e,cv);
+  if(MV.rec&&MV.sel!=null){const a=mSc().a[MV.sel];MV_RECPATH=[[0,px,py]];MV_REC=performance.now();a.x=px;a.y=py;MV_DRAG={i:MV.sel,dx:0,dy:0};return}
+  const h=mHit(px,py);MV_DRAG=h!=null?{i:h,dx:mSc().a[h].x-px,dy:mSc().a[h].y-py,ch:h!==MV.sel}:{ch:h!==MV.sel};MV.sel=h};
+ cv.onpointermove=e=>{if(!MV_DRAG||MV_DRAG.i==null)return;const c=document.getElementById('mcv');const [px,py]=mPt(e,c);const a=mSc().a[MV_DRAG.i];if(!a)return;a.x=Math.round(px+MV_DRAG.dx);a.y=Math.round(py+MV_DRAG.dy);if(MV_RECPATH){const t=(performance.now()-MV_REC)/1000;const L=MV_RECPATH[MV_RECPATH.length-1];if(t-L[0]>.06)MV_RECPATH.push([+t.toFixed(2),a.x,a.y])}};
+ cv.onpointerup=cv.onpointercancel=()=>{if(MV_RECPATH&&MV_DRAG){const a=mSc().a[MV_DRAG.i];if(MV_RECPATH.length>3){a.path=MV_RECPATH;a.anim='path';a.x=MV_RECPATH[0][1];a.y=MV_RECPATH[0][2];const T=MV_RECPATH[MV_RECPATH.length-1][0];if(T>(mSc().dur||6))mSc().dur=Math.min(12,Math.ceil(T));sfx.great();MV.msg='Путь записан! Нажми «Эту сцену».'}MV.rec=0;MV_RECPATH=null;MV_DRAG=null;render();return}const ch=MV_DRAG&&MV_DRAG.ch;MV_DRAG=null;if(ch){if(MV.sel!=null&&(MV.panel==='hero'||MV.panel==='bg'))MV.panel='move';render()}}}
+function multClick(d){if(view!=='studio'||MV.tab!=='mult')return false;const sc=mSc(),a=MV.sel!=null?sc.a[MV.sel]:null;
+ const upd=()=>{render();return true};
+ if(d.mpanel){MV.panel=d.mpanel;return upd()}
+ if(d.mbg){sc.bg=d.mbg;return upd()} if(d.mfx){sc.fx=d.mfx;return upd()} if(d.mmus){MV.mus=d.mmus;if(d.mmus!=='none'){mMusicStart(d.mmus);setTimeout(mMusicStop,2500)}return upd()} if(d.mdur){sc.dur=+d.mdur;return upd()}
+ if(d.mcat){MV.cat=d.mcat;return upd()}
+ if(d.madd!==undefined||d.maddImg!==undefined){const n=sc.a.length;const it=d.maddImg!==undefined?{img:+d.maddImg,e:'',x:300+(n*90)%420,y:420,s:1,anim:'pop'}:{e:d.madd,x:220+(n*110)%560,y:400-(n%3)*40,s:1,anim:'pop'};sc.a.push(it);MV.sel=sc.a.length-1;sfx.tap&&sfx.tap();return upd()}
+ if(d.manim&&a){a.anim=d.manim;if(d.manim==='path'&&!(a.path&&a.path.length>3)){MV.rec=1;MV.msg='Тяни героя пальцем — я запомню путь'}else MV.rec=0;if(d.manim==='walk'&&a.x>MW/2)a.x=-60;if(!MV.rec){MV.loop=0;mPlay(1);return true}return upd()}
+ if(d.mrec!==undefined&&a){MV.rec=MV.rec?0:1;MV.msg=MV.rec?'Тяни героя пальцем — я запомню путь':'';return upd()}
+ if(d.mflip!==undefined&&a){a.flip=!a.flip;return upd()} if(d.mdel!==undefined&&a){sc.a.splice(MV.sel,1);MV.sel=null;return upd()} if(d.mcopy!==undefined&&a){const c=mClone(a);c.x+=60;sc.a.push(c);MV.sel=sc.a.length-1;return upd()} if(d.mfront!==undefined&&a){sc.a.splice(MV.sel,1);sc.a.push(a);MV.sel=sc.a.length-1;return upd()}
+ if(d.msayok!==undefined&&a){a.say=(document.getElementById('msay').value||'').trim();if(a.say)speak(a.say,{kind:'genie'});return upd()}
+ if(d.mdict!==undefined&&a){rzListen(alts=>{a.say=alts[0];render()});return true}
+ if(d.msc!==undefined){MV.cur=+d.msc;MV.sel=null;return upd()} if(d.maddsc!==undefined){const prev=mClone(sc);MV.sc.push({bg:prev.bg,fx:prev.fx,dur:prev.dur,a:prev.a.map(q=>({...q,anim:'none',say:'',path:q.path}))});MV.cur=MV.sc.length-1;MV.sel=null;return upd()}
+ if(d.mdelsc!==undefined){MV.sc.splice(MV.cur,1);MV.cur=Math.max(0,MV.cur-1);MV.sel=null;return upd()}
+ if(d.mstory!==undefined){const s=MSTORY[+d.mstory];MV.sc=mClone(s.sc).map(q=>({bg:q.bg,fx:q.fx,dur:q.dur,mus:q.mus,a:q.a}));MV.title=s.n;MV.cur=0;MV.sel=null;MV.id=null;mPlay(2);return true}
+ if(d.mplayall!==undefined){mPlay(2);return true} if(d.mplay1!==undefined){MV.loop=0;mPlay(1);return true} if(d.mstop!==undefined){mStop(false);return true}
+ if(d.msave!==undefined){mSave();return true} if(d.mvid!==undefined){mVideo();return true}
+ if(d.mnew!==undefined){MV.sc=[{bg:'meadow',fx:'none',dur:6,a:[]}];MV.cur=0;MV.sel=null;MV.id=null;MV.title='Мой мультик';MV.panel='bg';return upd()}
+ if(d.mopen!==undefined){const m=MSAVED()[+d.mopen];MV.sc=mClone(m.sc);MV.title=m.title;MV.mus=m.mus||'fun';MV.id=m.id;MV.cur=0;MV.sel=null;mPlay(2);return true}
+ if(d.mrm!==undefined){if(confirm('Удалить этот мультик?')){MSAVED().splice(+d.mrm,1);save()}return upd()}
+ return false}
+document.addEventListener('input',e=>{const t=e.target;if(view!=='studio'||MV.tab!=='mult')return;const a=MV.sel!=null?mSc().a[MV.sel]:null;if(!a)return;if(t.dataset.msize!==undefined)a.s=+t.value;if(t.dataset.msayat!==undefined){a.sayAt=+t.value;const h=t.previousElementSibling;if(h)h.textContent='Когда скажет: на '+(+t.value).toFixed(1)+' сек'}});
+window.__mv={get MV(){return MV},mPose,go(){view='studio';MV.tab='mult';render()}};
+
 /* ---------- тренировка ---------- */
 function makeItems(mode){
  const W=Object.entries(WORDS);
@@ -1150,7 +1348,7 @@ function render(){
  root.innerHTML=view==='pin'?pinView():view==='home'?homeView():view==='r'?rView():view==='prog'?progView():view==='en'?enView():view==='studio'?studioView():view==='subj'?subjView():view==='genie'?genieView():view==='riddles'?riddlesView():view==='pgate'?pGateView():view==='setup'?setupView():view==='loading'?loadingView():view==='parent'?pView():trainView();
  if(view==='train')bindTrain();
  if(view==='parent'&&ONLINE&&MYRID===null){MYRID=[];rzSync()}
- if(view==='studio')bindStudio();else clearInterval(stTimer);
+ if(view==='studio'){if(MV.tab==='mult')bindMult();else bindStudio()}else{clearInterval(stTimer);if(MV_RAF){cancelAnimationFrame(MV_RAF);MV_RAF=0;mMusicStop();MV.play=0}}
  if(view==='genie'){const c=document.getElementById('gchat');if(c)c.scrollTop=c.scrollHeight;const i=document.getElementById('gq');if(i&&!GN.busy&&matchMedia('(hover:hover)').matches)i.focus()}
 }
 function bindTrain(){
@@ -1178,6 +1376,8 @@ root.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
 root.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(rzClick(d))return;
+ if(d.stab){MV.tab=d.stab;MV.play=0;mMusicStop();render();return}
+ if(multClick(d))return;
  if(d.vtest){d.vtest==='en'?sayEn('Hello Liza! Let\u2019s learn new words. Cat, dog, apple.'):say('Привет, Лиза! Сегодня репетиция: ра-ра-ра, начинается игра!');return}
  if(d.vtog){S.voice[d.vtog]=S.voice[d.vtog]?0:1;save();render();return}
  if(d.gtip!==undefined){const it=T.items[T.i];if(it&&GUIDE[it.k])genieSay(GUIDE[it.k]);return}
