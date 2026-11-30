@@ -425,6 +425,11 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #gcv{display:block;width:100%;height:auto;touch-action:none;cursor:none}
 .stabs{flex-wrap:wrap}
 @media (min-width:761px){.rail .nav{white-space:nowrap;letter-spacing:-.01em}}
+.gtypes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.gtypes button{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border:2px solid transparent;border-radius:16px;background:#fff;font:800 16px "Manrope",sans-serif;cursor:pointer;box-shadow:var(--sh)}.gtypes button span{font-size:26px}.gtypes button.on{border-color:var(--pink);background:linear-gradient(135deg,#fff0f5,#f3ebff)}
+.gpad{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0}.gpad>div{display:flex;gap:6px}.gpad button{width:60px;height:56px;border:0;border-radius:14px;background:#fff;box-shadow:var(--sh);font-size:24px;cursor:pointer}
+.gql{display:flex;flex-direction:column;gap:6px;max-height:200px;overflow:auto}.gqi{display:flex;align-items:center;gap:8px;background:#f8f5fa;border-radius:10px;padding:6px 8px}.gqi b{flex:1;font-size:13px}
+.gqf{display:flex;flex-direction:column;gap:6px;margin-top:8px}.gqf input[type=text],.gqf>input,.gqa input:not([type=radio]){width:100%;border-radius:10px;border:1.5px solid var(--line);padding:8px 10px;font:600 14px "Manrope",sans-serif}.gqa label{display:flex;gap:6px;align-items:center;margin-bottom:4px}
+@media (max-width:760px){.gtypes{grid-template-columns:repeat(2,1fr)}}
 .home2{display:flex;flex-direction:column;gap:18px}
 .hg{position:relative;display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;padding:18px 26px 18px 10px;border-radius:26px;background:radial-gradient(120% 140% at 0% 0%,#ffe3ee 0%,#f3e9ff 45%,#e9ecff 100%);overflow:hidden}
 .hg:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,216,77,.45),transparent 70%)}
@@ -1549,43 +1554,110 @@ function galClick(d){if(view!=='studio'||MV.tab!=='gal')return false;const it=GL
 /* ---------- конструктор игр (начало) ---------- */
 const GPRE=[{n:'Котик ловит рыбку',bg:'sea',hero:'🐱',good:'🐟',bad:'🦀',sp:1},{n:'Ракета и звёзды',bg:'space',hero:'🚀',good:'⭐',bad:'☄️',sp:1.2},{n:'Ёжик и яблоки',bg:'forest',hero:'🦔',good:'🍎',bad:'🍄',sp:.9},{n:'Единорог и радуга',bg:'castle',hero:'🦄',good:'🌈',bad:'⛈️',sp:1}];
 const GPICK={hero:['🐱','🐶','🐰','🦊','🦔','🦄','🐸','🐼','🚀','👧','🐢','🐧'],good:['⭐','🍎','🐟','🌈','💎','🍓','🎁','🍦','🥕','💖','🌸','🪙'],bad:['🦀','💣','☄️','🍄','⛈️','🌵','🐝','🧊']};
-let GM={cfg:{...GPRE[0]},play:0,score:0,life:3,t:0,items:[],hx:480,best:0,msg:''};let GM_RAF=0,GM_LAST=0;
+let GM={cfg:{...GPRE[0],type:'catch'},play:0,score:0,life:3,t:0,items:[],hx:480,best:0,msg:''};let GM_RAF=0,GM_LAST=0;
 S.games=S.games||[];
-function gmView(){const c=GM.cfg;const pick=(k,t)=>`<h4>${t}</h4><div class="gpick">${GPICK[k].map(e=>`<button class="${c[k]===e?'on':''}" data-gset="${k}:${e}">${e}</button>`).join('')}</div>`;
- return `<div class="gmw"><div class="gmh"><div><h1>🎮 Конструктор игр</h1><small>Собери свою игру: выбери героя, что ловить и от чего уворачиваться. Потом играй и делись с папой!</small></div></div>
- <div class="mstories"><b>Готовые игры:</b>${GPRE.map((g,i)=>`<button data-gpre="${i}"><span>${g.hero}</span>${g.n}</button>`).join('')}${S.games.map((g,i)=>`<button data-gmy="${i}"><span>${g.hero}</span>${esc(g.n)} ⭐</button>`).join('')}</div>
+
+/* --- конструктор игр: лабиринт, прыгалка, викторина --- */
+const GTYPES=[['catch','Ловилка','🧺'],['maze','Лабиринт','🌀'],['jump','Прыгалка','🦘'],['quiz','Викторина','❓']];
+const MZC=12,MZR=6,MZS=80,MZY=30;
+function mzGen(){const g=Array.from({length:MZR},()=>Array(MZC).fill(1));const st=[[0,0]];g[0][0]=0;const seen={'0,0':1};
+ while(st.length){const [r,c]=st[st.length-1];const nb=[[0,2],[2,0],[0,-2],[-2,0]].map(([dr,dc])=>[r+dr,c+dc,r+dr/2,c+dc/2]).filter(([a,b])=>a>=0&&b>=0&&a<MZR&&b<MZC&&!seen[a+','+b]);
+  if(!nb.length){st.pop();continue}const [a,b,mr,mc]=nb[Math.floor(Math.random()*nb.length)];g[mr][mc]=0;g[a][b]=0;seen[a+','+b]=1;st.push([a,b])}
+ for(let r=0;r<MZR;r++)for(let c=0;c<MZC;c++)if(g[r][c]&&Math.random()<.12)g[r][c]=0;g[MZR-1][MZC-1]=0;if(g[MZR-1][MZC-2]&&g[MZR-2][MZC-1])g[MZR-1][MZC-2]=0;return g.map(r=>r.join('')).join('|')}
+const mzGrid=c=>(c.maze||mzGen()).split('|').map(r=>r.split('').map(Number));
+const QPRE=[{q:'Сколько ног у паука?',a:['8','6','4'],k:0,e:'🕷️'},{q:'Как по-английски «кошка»?',a:['dog','cat','cow'],k:1,e:'🐱'},{q:'Какого цвета банан?',a:['жёлтый','синий','красный'],k:0,e:'🍌'},{q:'Сколько будет 5 + 3?',a:['7','9','8'],k:2,e:'➕'},{q:'Где живёт рыбка?',a:['в воде','на дереве','в норке'],k:0,e:'🐟'}];
+const GPRE2={maze:[{type:'maze',n:'Ёжик ищет яблоко',bg:'forest',hero:'🦔',good:'🍎',bad:'🐝',sp:1},{type:'maze',n:'Рыбка и сокровище',bg:'sea',hero:'🐠',good:'💎',bad:'🦀',sp:1}],
+ jump:[{type:'jump',n:'Котик-прыгун',bg:'meadow',hero:'🐱',good:'⭐',bad:'🌵',sp:1},{type:'jump',n:'Единорог в замке',bg:'castle',hero:'🦄',good:'💎',bad:'🧊',sp:1}],
+ quiz:[{type:'quiz',n:'Викторина Джинна',bg:'stage',hero:'🧞',good:'⭐',bad:'💣',sp:1,qs:QPRE}]};
+function gmPanelExtra(c){if(c.type==='maze')return `<h4>Лабиринт</h4><div class="mchips"><button class="chip ${GM.edit?'on':''}" data-gedit>${GM.edit?'✓ Готово':'🧱 Рисовать стены'}</button><button class="chip" data-gmaze>🎲 Новый лабиринт</button><button class="chip" data-gclear>Очистить</button></div><p class="hint" style="text-align:left">${GM.edit?'Нажимай на клетки: стена ⇄ проход. Нажми второй раз — поставишь '+c.bad+'. Старт слева вверху, '+c.good+' справа внизу.':'Дойди героем до '+c.good+' и не наступи на '+c.bad+'.'}</p>`;
+ if(c.type==='quiz'){const qs=c.qs||[];return `<h4>Вопросы (${qs.length})</h4><div class="gql">${qs.map((q,i)=>`<div class="gqi"><span>${q.e||'❓'}</span><b>${esc(q.q)}</b><button class="nbx" data-gqdel="${i}">✕</button></div>`).join('')}</div>
+  <div class="gqf"><input id="gq_q" maxlength="80" placeholder="Вопрос"><div class="gqa">${[0,1,2].map(i=>`<label><input type="radio" name="gqk" value="${i}" ${i===0?'checked':''}><input id="gq_a${i}" maxlength="30" placeholder="Ответ ${i+1}${i===0?' (верный — отметь кружок)':''}"></label>`).join('')}</div><button class="chip pri" data-gqadd>＋ Добавить вопрос</button></div>`}
+ return ''}
+function gmStart(){const c=GM.cfg;Object.assign(GM,{play:1,score:0,life:3,t:0,items:[],hx:MW/2,msg:'',edit:0});
+ if(c.type==='maze'){GM.g=mzGrid(c);GM.p=[0,0];GM.g[0][0]=0}
+ if(c.type==='jump'){GM.y=0;GM.vy=0;GM.obs=[];GM.dist=0}
+ if(c.type==='quiz'){GM.qi=0;GM.ans=null;const q=(c.qs||[])[0];if(q)speak(q.q,{kind:'genie'})}}
+function gmMazeMove(dr,dc){if(!GM.play||GM.cfg.type!=='maze')return;const [r,c]=GM.p,nr=r+dr,nc=c+dc;if(nr<0||nc<0||nr>=MZR||nc>=MZC)return;const v=GM.g[nr][nc];if(v===1)return;GM.p=[nr,nc];sfx.tap&&sfx.tap();
+ if(v===2){GM.life--;sfx.no();GM.flash=.35;GM.p=[0,0];const l=document.getElementById('glf');if(l)l.textContent='❤️'.repeat(Math.max(0,GM.life));if(GM.life<=0){GM.play=0;GM.msg='Ой! Попробуй ещё раз';render()}}
+ if(nr===MZR-1&&nc===MZC-1){GM.play=0;GM.msg=`Ура! Дошла за ${Math.round(GM.t)} сек! 🏆`;confetti();sfx.great();addStar(2,'games');render()}}
+function gmJump(){if(GM.play&&GM.cfg.type==='jump'&&GM.y<=0.5){GM.vy=820;sfx.tap&&sfx.tap()}}
+function gmDraw2(x,c,dt,ts){
+ if(c.type==='maze'){const g=GM.play||GM.edit?(GM.g||mzGrid(c)):mzGrid(c);if(!GM.g)GM.g=g;
+  for(let r=0;r<MZR;r++)for(let cc=0;cc<MZC;cc++){const X=cc*MZS,Y=MZY+r*MZS,v=g[r][cc];if(v===1){x.fillStyle='rgba(60,30,90,.82)';x.beginPath();x.roundRect?x.roundRect(X+3,Y+3,MZS-6,MZS-6,14):x.rect(X+3,Y+3,MZS-6,MZS-6);x.fill()}else{x.fillStyle='rgba(255,255,255,.62)';x.fillRect(X+1,Y+1,MZS-2,MZS-2)}
+   if(v===2){x.fillStyle='#000';x.font=mEmoFont(48);x.textAlign='center';x.textBaseline='middle';x.fillText(c.bad,X+MZS/2,Y+MZS/2+Math.sin(ts/300+cc)*4)}}
+  x.fillStyle='#000';x.font=mEmoFont(52);x.textAlign='center';x.textBaseline='middle';x.fillText(c.good,(MZC-.5)*MZS,MZY+(MZR-.5)*MZS+Math.sin(ts/250)*5);
+  const p=GM.play?GM.p:[0,0];x.font=mEmoFont(58);x.fillText(c.hero,(p[1]+.5)*MZS,MZY+(p[0]+.5)*MZS);if(GM.play)GM.t+=dt;return}
+ if(c.type==='jump'){const ground=MH-40;x.fillStyle='rgba(0,0,0,.12)';x.fillRect(0,ground,MW,40);
+  if(GM.play){GM.t+=dt;const sp=(330+GM.t*9)*c.sp;GM.dist+=sp*dt;GM.vy-=2300*dt;GM.y=Math.max(0,GM.y+GM.vy*dt);if(GM.y===0)GM.vy=0;
+   if(Math.random()<dt*(0.9+GM.t/30)&&(!GM.obs.length||GM.obs[GM.obs.length-1].x<MW-260)){const bad=Math.random()<.6;GM.obs.push({x:MW+40,bad,h:bad?0:140+Math.random()*120})}
+   GM.obs.forEach(o=>o.x-=sp*dt);
+   GM.obs=GM.obs.filter(o=>{const hx=180,hy=ground-GM.y-45;const oy=ground-o.h-35;if(Math.abs(o.x-hx)<48&&Math.abs(oy-hy)<55){if(o.bad){GM.life--;sfx.no();GM.flash=.3}else{GM.score++;sfx.tap&&sfx.tap();GM.pop={x:o.x,y:oy,t:.5}}const a=document.getElementById('gsc'),l=document.getElementById('glf');if(a)a.textContent=GM.score;if(l)l.textContent='❤️'.repeat(Math.max(0,GM.life));return false}return o.x>-60});
+   if(GM.life<=0||GM.t>=30){const win=GM.life>0;GM.play=0;GM.msg=win?`Ура! ${GM.score} очков! 🏆`:`Ой! ${GM.score} очков. Ещё раз?`;if(win){confetti();sfx.great();addStar(Math.min(3,1+Math.floor(GM.score/6)),'games')}render();return}}
+  x.fillStyle='#000';x.textAlign='center';x.textBaseline='bottom';x.font=mEmoFont(64);(GM.obs||[]).forEach(o=>x.fillText(o.bad?c.bad:c.good,o.x,ground-o.h));
+  if(GM.pop&&GM.pop.t>0){GM.pop.t-=dt;x.font='800 32px Unbounded,sans-serif';x.fillStyle='#ffd84d';x.fillText('+1',GM.pop.x,GM.pop.y-40*(1-GM.pop.t))}
+  x.fillStyle='#000';x.save();x.translate(180,ground-(GM.y||0));x.scale(-1,1);if(GM.play&&GM.y<=0)x.rotate(Math.sin(ts/80)*.06);x.font=mEmoFont(86);x.fillText(c.hero,0,0);x.restore();
+  if(GM.play){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,MW,8);x.fillStyle='#ffd84d';x.fillRect(0,0,MW*(1-GM.t/30),8)}return}
+ if(c.type==='quiz'){const qs=c.qs||[];x.textAlign='center';x.textBaseline='middle';
+  if(!GM.play){x.fillStyle='rgba(20,8,40,.45)';x.fillRect(0,0,MW,MH);x.fillStyle='#fff';x.font='800 44px Unbounded,Manrope,sans-serif';x.fillText(c.n,MW/2,MH/2-30);x.font='700 24px Manrope,sans-serif';x.fillText(GM.msg||`${qs.length} вопросов · нажми «Играть»`,MW/2,MH/2+30);return}
+  const q=qs[GM.qi];if(!q)return;x.fillStyle='rgba(255,255,255,.93)';x.beginPath();x.roundRect?x.roundRect(60,40,MW-120,150,26):x.rect(60,40,MW-120,150);x.fill();x.fillStyle='#000';x.font=mEmoFont(56);x.fillText(q.e||'❓',130,115);x.fillStyle='#121212';x.font='800 34px Manrope,sans-serif';x.fillText(q.q,MW/2+30,115);
+  GM.btn=q.a.map((a,i)=>[60+i*((MW-120)/3)+10,240,(MW-120)/3-20,180]);
+  GM.btn.forEach(([bx,by,bw,bh],i)=>{const st=GM.ans==null?'#fff':(i===q.k?'#d9f7e6':(i===GM.ans?'#ffe0e8':'#fff'));x.fillStyle=st;x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,24):x.rect(bx,by,bw,bh);x.fill();x.strokeStyle='#ff2e6e';x.lineWidth=GM.ans==null?3:0;if(GM.ans==null)x.stroke();x.fillStyle='#121212';x.font='800 34px Manrope,sans-serif';x.fillText(q.a[i],bx+bw/2,by+bh/2)});
+  x.font='700 22px Manrope,sans-serif';x.fillStyle='#fff';x.fillText(`Вопрос ${GM.qi+1} из ${qs.length} · ⭐ ${GM.score}`,MW/2,MH-40)}}
+function gmQuizTap(px,py){const c=GM.cfg,qs=c.qs||[],q=qs[GM.qi];if(!GM.play||!q||GM.ans!=null)return;const i=(GM.btn||[]).findIndex(([bx,by,bw,bh])=>px>bx&&px<bx+bw&&py>by&&py<by+bh);if(i<0)return;GM.ans=i;
+ if(i===q.k){GM.score++;sfx.great();speak('Правильно!',{kind:'genie'})}else{sfx.no();speak('Правильный ответ: '+q.a[q.k],{kind:'genie'})}
+ setTimeout(()=>{GM.qi++;GM.ans=null;if(GM.qi>=qs.length){GM.play=0;GM.msg=`Твой результат: ${GM.score} из ${qs.length}! ${GM.score===qs.length?'🏆':'⭐'}`;if(GM.score>=Math.ceil(qs.length/2)){confetti();addStar(2,'games')}render()}else speak(qs[GM.qi].q,{kind:'genie'})},1300)}
+
+function gmView(){const c=GM.cfg;c.type=c.type||'catch';const pick=(k,t)=>`<h4>${t}</h4><div class="gpick">${GPICK[k].map(e=>`<button class="${c[k]===e?'on':''}" data-gset="${k}:${e}">${e}</button>`).join('')}</div>`;
+ return `<div class="gmw"><div class="gmh"><div><h1>🎮 Конструктор игр</h1><small>${({catch:'Ловилка: герой ловит хорошее и уворачивается от плохого.',maze:'Лабиринт: построй свои стены и ловушки — или возьми случайный — и проведи героя к цели.',jump:'Прыгалка: герой бежит сам, а ты прыгаешь — собирай призы и перепрыгивай препятствия.',quiz:'Викторина: придумай свои вопросы с тремя ответами — Джинн будет их читать.'})[c.type||'catch']}</small></div></div>
+ <div class="gtypes">${GTYPES.map(([k,n,e])=>`<button class="${(c.type||'catch')===k?'on':''}" data-gtype2="${k}"><span>${e}</span>${n}</button>`).join('')}</div>
+ <div class="mstories"><b>Готовые игры:</b>${((c.type||'catch')==='catch'?GPRE:GPRE2[c.type]).map((g,i)=>`<button data-gpre="${i}"><span>${g.hero}</span>${g.n}</button>`).join('')}${S.games.filter(g=>(g.type||'catch')===(c.type||'catch')).map(g=>`<button data-gmy="${S.games.indexOf(g)}"><span>${g.hero}</span>${esc(g.n)} ⭐</button>`).join('')}</div>
  <div class="mwrap"><div><div class="mcvw"><canvas id="gcv" width="${MW}" height="${MH}"></canvas></div>
-  <div class="mctrl">${GM.play?`<button class="go" data-gstop>■ Стоп</button><b class="gsc">Очки: <span id="gsc">${GM.score}</span> · Жизни: <span id="glf">${'❤️'.repeat(GM.life)}</span></b>`:`<button class="go" data-gplay>▶ Играть</button>${GM.msg?`<b class="gsc">${esc(GM.msg)}</b>`:''}`}</div><p class="hint" style="text-align:left">Управление: веди пальцем или мышкой по полю, или стрелками ← →. Игра идёт 30 секунд.</p></div>
+  <div class="mctrl">${GM.play?`<button class="go" data-gstop>■ Стоп</button><b class="gsc">${c.type==='quiz'?'Отвечай на вопросы!':c.type==='maze'?`Жизни: <span id="glf">${'❤️'.repeat(GM.life)}</span>`:`Очки: <span id="gsc">${GM.score}</span> · Жизни: <span id="glf">${'❤️'.repeat(GM.life)}</span>`}</b>`:`<button class="go" data-gplay>▶ Играть</button>${GM.msg?`<b class="gsc">${esc(GM.msg)}</b>`:''}`}</div>${c.type==='maze'&&GM.play?`<div class="gpad"><button data-gmv="-1:0">▲</button><div><button data-gmv="0:-1">◀</button><button data-gmv="1:0">▼</button><button data-gmv="0:1">▶</button></div></div>`:''}<p class="hint" style="text-align:left">${({catch:'Веди героя пальцем или мышкой, или стрелками ← →. Игра идёт 30 секунд.',maze:'Ходи стрелками на клавиатуре, кнопками ▲◀▼▶ или нажимай на клетку рядом с героем.',jump:'Герой бежит сам. Нажимай на поле или пробел, чтобы прыгнуть: собирай '+c.good+', перепрыгивай '+c.bad+'.',quiz:'Джинн читает вопрос, нажми на правильный ответ.'})[c.type||'catch']}</p></div>
  <aside class="mpanel"><h4>Название игры</h4><input id="gname" class="gname" maxlength="30" value="${esc(c.n)}">
   <h4>Фон</h4><div class="mgrid sm">${MBG.map(([k,n,e])=>`<button class="mopt ${c.bg===k?'on':''}" data-gset="bg:${k}"><span>${e}</span>${n}</button>`).join('')}</div>
-  ${pick('hero','Герой')}${pick('good','Что ловить (+1)')}${pick('bad','От чего уворачиваться (−жизнь)')}
+  ${c.type==='quiz'?'':pick('hero','Герой')+pick('good',c.type==='maze'?'Цель — до чего дойти':c.type==='jump'?'Что собирать (+1)':'Что ловить (+1)')+pick('bad',c.type==='maze'?'Ловушки в лабиринте':c.type==='jump'?'Через что прыгать':'От чего уворачиваться (−жизнь)')}${gmPanelExtra(c)}
   <h4>Скорость</h4><div class="mchips">${[['.7','Медленно'],['1','Нормально'],['1.4','Быстро']].map(([v,n])=>`<button class="chip ${String(c.sp)===v?'on':''}" data-gset="sp:${v}">${n}</button>`).join('')}</div>
   <button class="chip pri" data-gsave style="margin-top:12px">💾 Сохранить мою игру</button>
-  <p class="hint" style="text-align:left">Скоро: лабиринт, прыгалка-платформер, викторина — и свои уровни.</p></aside></div></div>`}
+</aside></div></div>`}
 function gmDraw(ts){const cv=document.getElementById('gcv');if(!cv){cancelAnimationFrame(GM_RAF);GM_RAF=0;return}const x=cv.getContext('2d'),c=GM.cfg;const dt=GM_LAST?Math.min(.05,(ts-GM_LAST)/1000):0;GM_LAST=ts;
  mBg(x,c.bg,ts/1000);
+ if(c.type&&c.type!=='catch'){gmDraw2(x,c,dt,ts);if(GM.flash>0){GM.flash-=dt;x.fillStyle=`rgba(255,46,110,${GM.flash})`;x.fillRect(0,0,MW,MH)}
+  if(!GM.play&&c.type!=='quiz'&&!GM.edit){x.fillStyle='rgba(20,8,40,.4)';x.fillRect(0,0,MW,MH);x.fillStyle='#fff';x.font='800 44px Unbounded,Manrope,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(GM.msg||c.n,MW/2,MH/2)}
+  GM_RAF=requestAnimationFrame(gmDraw);return}
  if(GM.play){GM.t+=dt;if(GM.keys){GM.hx+=GM.keys*520*dt}GM.hx=Math.max(50,Math.min(MW-50,GM.hx));
   const rate=(1.1+GM.t/14)*c.sp;if(Math.random()<rate*dt*1.6){const bad=Math.random()<.28+GM.t/120;GM.items.push({x:40+Math.random()*(MW-80),y:-40,v:(150+Math.random()*90)*c.sp*(1+GM.t/40),bad,r:(Math.random()-.5)*2})}
   GM.items.forEach(it=>{it.y+=it.v*dt;it.a=(it.a||0)+it.r*dt});
   GM.items=GM.items.filter(it=>{if(it.y>MH-120&&it.y<MH-30&&Math.abs(it.x-GM.hx)<62){if(it.bad){GM.life--;sfx.no();GM.flash=.3}else{GM.score++;sfx.tap&&sfx.tap();GM.pop={x:it.x,y:it.y,t:.5}}const a=document.getElementById('gsc'),l=document.getElementById('glf');if(a)a.textContent=GM.score;if(l)l.textContent='❤️'.repeat(Math.max(0,GM.life));return false}return it.y<MH+50});
   if(GM.life<=0||GM.t>=30){const win=GM.life>0;GM.play=0;GM.best=Math.max(GM.best,GM.score);GM.msg=win?`Ура! ${GM.score} очков! 🏆`:`Ой! ${GM.score} очков. Ещё раз?`;if(win){confetti();sfx.great();addStar(Math.min(3,1+Math.floor(GM.score/10)),'games')}render();return}}
- x.font=mEmoFont(60);x.textAlign='center';x.textBaseline='middle';GM.items.forEach(it=>{x.save();x.translate(it.x,it.y);x.rotate(it.a||0);x.fillText(it.bad?c.bad:c.good,0,0);x.restore()});
+ x.fillStyle='#000';x.font=mEmoFont(60);x.textAlign='center';x.textBaseline='middle';GM.items.forEach(it=>{x.save();x.translate(it.x,it.y);x.rotate(it.a||0);x.fillText(it.bad?c.bad:c.good,0,0);x.restore()});
  if(GM.pop&&GM.pop.t>0){GM.pop.t-=dt;x.font='800 32px Unbounded,sans-serif';x.fillStyle='#ffd84d';x.fillText('+1',GM.pop.x,GM.pop.y-40*(1-GM.pop.t))}
- x.font=mEmoFont(96);x.textBaseline='bottom';x.fillText(c.hero,GM.hx,MH-28);
+ x.fillStyle='#000';x.font=mEmoFont(96);x.textBaseline='bottom';x.fillText(c.hero,GM.hx,MH-28);
  if(GM.flash>0){GM.flash-=dt;x.fillStyle=`rgba(255,46,110,${GM.flash})`;x.fillRect(0,0,MW,MH)}
  if(GM.play){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,MW,8);x.fillStyle='#ffd84d';x.fillRect(0,0,MW*(1-GM.t/30),8)}
  else if(!GM.msg){x.fillStyle='rgba(20,8,40,.45)';x.fillRect(0,0,MW,MH);x.fillStyle='#fff';x.font='800 46px Unbounded,Manrope,sans-serif';x.textBaseline='middle';x.fillText(c.n,MW/2,MH/2-20);x.font='700 24px Manrope,sans-serif';x.fillText('Лови '+c.good+'  ·  избегай '+c.bad,MW/2,MH/2+30)}
  GM_RAF=requestAnimationFrame(gmDraw)}
 function bindGames(){const cv=document.getElementById('gcv');if(!cv)return;cancelAnimationFrame(GM_RAF);GM_LAST=0;GM_RAF=requestAnimationFrame(gmDraw);
- const mv=e=>{const r=cv.getBoundingClientRect();GM.hx=(e.clientX-r.left)*MW/r.width};cv.onpointermove=mv;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);mv(e)};
+ const mv=e=>{const r=cv.getBoundingClientRect();GM.hx=(e.clientX-r.left)*MW/r.width};cv.onpointermove=e=>{if((GM.cfg.type||'catch')==='catch')mv(e)};cv.onpointerdown=e=>{const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*MW/r.width,py=(e.clientY-r.top)*MH/r.height,t=GM.cfg.type||'catch';
+  if(t==='catch'){cv.setPointerCapture(e.pointerId);mv(e);return}
+  if(t==='jump'){gmJump();return} if(t==='quiz'){gmQuizTap(px,py);return}
+  if(t==='maze'){const cc=Math.floor(px/MZS),rr=Math.floor((py-MZY)/MZS);if(rr<0||rr>=MZR||cc<0||cc>=MZC)return;
+   if(GM.edit){if((rr===0&&cc===0)||(rr===MZR-1&&cc===MZC-1))return;const g=GM.g||mzGrid(GM.cfg);g[rr][cc]=(g[rr][cc]+1)%3;GM.g=g;GM.cfg.maze=g.map(r=>r.join('')).join('|');return}
+   if(GM.play){const [r0,c0]=GM.p;if(Math.abs(rr-r0)+Math.abs(cc-c0)===1)gmMazeMove(rr-r0,cc-c0)}}};
  const nm=document.getElementById('gname');if(nm)nm.oninput=()=>{GM.cfg.n=nm.value}}
-document.addEventListener('keydown',e=>{if(view!=='studio'||MV.tab!=='games'||!GM.play)return;if(e.key==='ArrowLeft'){GM.keys=-1;e.preventDefault()}if(e.key==='ArrowRight'){GM.keys=1;e.preventDefault()}});
+document.addEventListener('keydown',e=>{if(view!=='studio'||MV.tab!=='games'||!GM.play)return;const t=GM.cfg.type||'catch';if(t==='maze'){const m={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(m){e.preventDefault();gmMazeMove(...m)}return}if(t==='jump'){if(e.key===' '||e.key==='ArrowUp'){e.preventDefault();gmJump()}return}if(e.key==='ArrowLeft'){GM.keys=-1;e.preventDefault()}if(e.key==='ArrowRight'){GM.keys=1;e.preventDefault()}});
 document.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')GM.keys=0});
 function gmClick(d){if(view!=='studio'||MV.tab!=='games')return false;
- if(d.gset){const [k,v]=d.gset.split(':');GM.cfg[k]=k==='sp'?+v:v;GM.msg='';render();return true}
- if(d.gpre!==undefined){GM.cfg={...GPRE[+d.gpre]};GM.msg='';render();return true}
- if(d.gmy!==undefined){GM.cfg={...S.games[+d.gmy]};GM.msg='';render();return true}
- if(d.gplay!==undefined){Object.assign(GM,{play:1,score:0,life:3,t:0,items:[],hx:MW/2,msg:''});render();return true}
+ if(d.gset){const [k,v]=d.gset.split(':');GM.g=null;GM.cfg[k]=k==='sp'?+v:v;GM.msg='';render();return true}
+ if(d.gtype2){const t=d.gtype2;GM.cfg=t==='catch'?{...GPRE[0],type:'catch'}:JSON.parse(JSON.stringify(GPRE2[t][0]));if(t==='maze')GM.cfg.maze=mzGen();GM.g=null;GM.play=0;GM.edit=0;GM.msg='';render();return true}
+ if(d.gpre!==undefined){const t=GM.cfg.type||'catch';GM.cfg=t==='catch'?{...GPRE[+d.gpre],type:'catch'}:JSON.parse(JSON.stringify(GPRE2[t][+d.gpre]));if(t==='maze')GM.cfg.maze=mzGen();GM.g=null;GM.play=0;GM.msg='';render();return true}
+ if(d.gedit!==undefined){GM.edit=!GM.edit;GM.play=0;GM.g=mzGrid(GM.cfg);GM.msg='';render();return true}
+ if(d.gmaze!==undefined){GM.cfg.maze=mzGen();GM.g=null;GM.play=0;render();return true}
+ if(d.gclear!==undefined){GM.cfg.maze=Array(MZR).fill('0'.repeat(MZC)).join('|');GM.g=null;GM.edit=1;render();return true}
+ if(d.gmv){const [a,b]=d.gmv.split(':').map(Number);gmMazeMove(a,b);return true}
+ if(d.gqadd!==undefined){const q=(document.getElementById('gq_q').value||'').trim(),a=[0,1,2].map(i=>(document.getElementById('gq_a'+i).value||'').trim());const k=+((document.querySelector('input[name=gqk]:checked')||{}).value||0);if(!q||a.some(x=>!x)){alert('Напиши вопрос и три ответа');return true}GM.cfg.qs=[...(GM.cfg.qs||[]),{q,a,k,e:'❓'}];render();return true}
+ if(d.gqdel!==undefined){GM.cfg.qs.splice(+d.gqdel,1);render();return true}
+ if(d.gmy!==undefined){GM.cfg=JSON.parse(JSON.stringify(S.games[+d.gmy]));GM.g=null;GM.msg='';render();return true}
+ if(d.gplay!==undefined){if((GM.cfg.type)==='quiz'&&!(GM.cfg.qs||[]).length){alert('Добавь хотя бы один вопрос');return true}gmStart();render();return true}
  if(d.gstop!==undefined){GM.play=0;GM.msg='';render();return true}
  if(d.gsave!==undefined){const c={...GM.cfg,n:(GM.cfg.n||'Моя игра').slice(0,30)};const i=S.games.findIndex(g=>g.n===c.n);if(i>=0)S.games[i]=c;else{S.games.push(c);if(S.games.length>12)S.games.shift();addStar(2,'games')}save();sfx.great();GM.msg='Игра сохранена! ⭐';render();return true}
  return false}
