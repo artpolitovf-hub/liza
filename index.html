@@ -409,6 +409,22 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .glim{display:grid;place-items:center;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#f6f2f8}.glim img{width:100%;height:100%;object-fit:cover}.glim i{font-style:normal;font-size:40px}.glc b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.glc small{color:var(--mute);font-weight:700;font-size:12px}
 .glm{position:relative;background:#fff;border-radius:24px;padding:18px;max-width:900px;width:100%;max-height:95vh;overflow:auto}.glm h3{margin:0 0 10px;font:800 20px "Unbounded","Manrope",sans-serif;padding-right:40px}.glx{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:12px;background:#f3eff5;font-size:18px;cursor:pointer}
 .glbig{border-radius:16px;overflow:hidden;background:#f6f2f8;margin-bottom:12px;min-height:120px;display:grid;place-items:center}.glbig img{width:100%;height:auto;display:block}
+.nbdh{display:flex;gap:14px;align-items:center;padding:16px 20px;border-radius:22px;background:linear-gradient(135deg,#e9e0ff,#ffe4f1)}.nbdh>span{font-size:46px}.nbdh h2{margin:0;font:700 34px "Caveat",cursive;color:#7b3dff}.nbdh p{margin:2px 0 0;font-weight:700;color:var(--mute)}
+.nbemo{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.nbemo button{width:44px;height:44px;border:2px solid transparent;border-radius:12px;background:#fff;font-size:24px;cursor:pointer;box-shadow:var(--sh)}.nbemo button.on{border-color:#7b3dff;transform:scale(1.1)}
+.nbh4{margin:12px 0 4px;font-size:13px;color:var(--mute)}
+.nbdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.nbdc{background:linear-gradient(160deg,#fff,#f7f1ff);border-radius:20px;padding:16px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px;border:2px solid #ece2ff}.nbdc.ok{background:linear-gradient(160deg,#fffbe8,#fff1f7);border-color:#ffe08a}.nbdc.ok small{font-weight:800;color:#b07d00}
+.nbdc-h{display:flex;gap:10px;align-items:flex-start}.nbdc-e{font-size:38px;line-height:1}.nbdc-h p{flex:1;margin:0;font:700 26px/1.15 "Caveat",cursive;color:#3b2140}
+.nbprog2{height:8px;border-radius:6px;background:#ece2ff;overflow:hidden}.nbprog2 i{display:block;height:100%;background:linear-gradient(90deg,#9b5cff,#ff2e6e)}
+.nbsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.nbsteps li{display:flex;gap:10px;align-items:center;font-weight:700}.nbsteps button{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid #c9a7ff;background:#fff;color:#fff;font-weight:900;cursor:pointer}.nbsteps button.on{background:#7b3dff;border-color:#7b3dff}
+.nbtwo.one{grid-template-columns:1fr}
+@media (max-width:760px){.nav[data-go=secret]{flex:0 0 84px}}
+.gmw{display:flex;flex-direction:column;gap:12px}.gmh h1{margin:0;font:800 26px "Unbounded","Manrope",sans-serif}.gmh small{color:var(--mute);font-weight:700}
+.gpick{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.gpick button{aspect-ratio:1;border:2px solid transparent;border-radius:12px;background:#f8f5fa;font-size:24px;cursor:pointer}.gpick button.on{border-color:var(--pink);background:#fff0f5}
+.gname{width:100%;border-radius:12px;border:1.5px solid var(--line);padding:10px 12px;font:700 16px "Manrope",sans-serif}.gsc{font-weight:800}
+#gcv{display:block;width:100%;height:auto;touch-action:none;cursor:none}
+.stabs{flex-wrap:wrap}
+@media (min-width:761px){.rail .nav{white-space:nowrap;letter-spacing:-.01em}}
 .home2{display:flex;flex-direction:column;gap:18px}
 .hg{position:relative;display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;padding:18px 26px 18px 10px;border-radius:26px;background:radial-gradient(120% 140% at 0% 0%,#ffe3ee 0%,#f3e9ff 45%,#e9ecff 100%);overflow:hidden}
 .hg:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,216,77,.45),transparent 70%)}
@@ -658,7 +674,7 @@ const STAGE=(()=>{const notes=[[70,200,'♪',0],[330,180,'♫',.8],[110,120,'♫
 /* ---------- экраны ---------- */
 function shell(inner,cur){
  const n=(k,ic,t)=>`<button class="nav" data-go="${k}" aria-current="${cur===k}">${ICO[ic]}${t}</button>`;
- return `<div class="app"><nav class="rail"><div class="logo"><i></i><span style="margin-left:14px">liza</span></div>${n('home','home','Сегодня')}${n('r','r','Звук Р')}${n('genie','genie','Джинн')}${n('riddles','riddle','Загадки')}${n('secret','secret','Секреты')}${n('subj','subj','Предметы')}${n('en','en','English')}${n('studio','studio','Студия')}${n('prog','prog','Прогресс')}<span style="flex:1"></span>${n('pin','out','Выйти')}</nav><main class="main">${inner}</main></div>`}
+ return `<div class="app"><nav class="rail"><div class="logo"><i></i><span style="margin-left:14px">liza</span></div>${n('home','home','Сегодня')}${n('r','r','Звук Р')}${n('genie','genie','Джинн')}${n('riddles','riddle','Загадки')}${n('secret','secret','Секреты и мечты')}${n('subj','subj','Предметы')}${n('en','en','English')}${n('studio','studio','Студия')}${n('prog','prog','Прогресс')}<span style="flex:1"></span>${n('pin','out','Выйти')}</nav><main class="main">${inner}</main></div>`}
 const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m===1?a:m>1&&m<5?b:c};
 function streak(){let n=0;const d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(S.days[k]){n++;d.setDate(d.getDate()-1)}else break}return n}
 
@@ -733,7 +749,7 @@ function homeView(){
  <div class="rw-lv"><span>Уровень ${L.n} · <b>${L.t}</b></span><div class="xp"><i style="width:${Math.max(3,L.cur/L.need*100)}%"></i></div></div>
  <div class="rw-goal"><div class="ch"><b>Цель дня</b><small>${t>=goal?'выполнена 🎉':`${t} из ${goal} 👏`}</small></div><div class="gbar2"><i style="width:${Math.min(100,t/goal*100)}%"></i></div></div>
  <div class="week">${weekDots()}</div></section>`;
- const Lc=[['r','Звук Р',`${rDone} из 6 золотые`,'#ff2e6e','РРР'],['en','English',`${enK} слов`,'#3d5afe','Aa'],['studio','Студия',gal?`${gal} в галерее`:'Нарисуй','#9b5cff','✏︎'],['subj','Предметы','11 занятий','#1fb36b','∑'],['riddles','Загадки',`${rzSolvedN()} отгадано`,'#ff8a00','?'],['secret','Секреты',`${S.nb.keys} 🔑`,'#e64fa0','🔒']];
+ const Lc=[['r','Звук Р',`${rDone} из 6 золотые`,'#ff2e6e','РРР'],['en','English',`${enK} слов`,'#3d5afe','Aa'],['studio','Студия',gal?`${gal} в галерее`:'Нарисуй','#9b5cff','✏︎'],['subj','Предметы','11 занятий','#1fb36b','∑'],['riddles','Загадки',`${rzSolvedN()} отгадано`,'#ff8a00','?'],['secret','Секреты и мечты',`${S.nb.keys} 🔑`,'#e64fa0','🔒']];
  const tiles=`<div class="lt4">${Lc.map(([g,n,p,c,ic])=>`<button class="lt" data-go="${g}" style="--c:${c}"><span class="lic">${ic}</span><b>${n}</b><em>${p}</em></button>`).join('')}</div>`;
  const rc=`<button class="mini rr" data-start="day"><span class="mk">Репетиция · 5 мин</span><b>${dayDone?'Пройдена! Ещё раз?':'Звук Р на сцене'}</b><span class="isl2">${DAYSTEPS.map(([k,e])=>`<i class="${dayDone?'ok':''}">${e}</i>`).join('')}</span><span class="mini-p">р-р-р!</span></button>`;
  const wd=`<div class="mini wd2"><span class="mk">Слово дня</span><div class="wr"><span class="we">${wdx[2]}</span><div><b>${esc(wdx[1])}</b><small>${esc(wdx[3])}</small></div><button class="ear sm" data-sayen="${esc(wdx[1])}" aria-label="Послушать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 9v6h4l5 4V5L9 9z"/><path d="M17 8.5a5 5 0 0 1 0 7"/></svg></button></div></div>`;
@@ -806,7 +822,7 @@ function enCard(it){const [t,w,e,ru]=it.x;const lab=`<span class="stg en">${{'en
 /* ---------- родители ---------- */
 const PRIDDLES=[["Бутылка с пробкой стоят 1,10. Бутылка на 1 дороже пробки. Сколько стоит пробка?",["0,05","0.05",".05","5 копеек"]],["Продолжи ряд: 2, 6, 12, 20, 30, …",["42"]],["Сколько раз за сутки совпадают часовая и минутная стрелки?",["22"]],["Продолжи ряд: 1, 1, 2, 3, 5, 8, …",["13"]],["У отца Мэри пять дочерей: Чача, Чече, Чичи, Чочо. Как зовут пятую?",["мэри","мери"]],["Сколько месяцев в году имеют 28 дней?",["12","все"]]];
 let PG={r:Math.floor(Math.random()*PRIDDLES.length),msg:''};
-const MOD={nb:'Блокнот секретиков',mult:'Мультстудия',riddle:'Загадки',case:'Детективы',myrid:'Загадка для папы',warm:'Разогрев',syl:'Слоги',word:'Слова',phr:'Фразы',rl:'Р или Л',motor:'Моторчик','en-learn':'English: новые','en-listen':'English: на слух','en-build':'English: собери'};
+const MOD={games:'Конструктор игр',nb:'Секреты и мечты',mult:'Мультстудия',riddle:'Загадки',case:'Детективы',myrid:'Загадка для папы',warm:'Разогрев',syl:'Слоги',word:'Слова',phr:'Фразы',rl:'Р или Л',motor:'Моторчик','en-learn':'English: новые','en-listen':'English: на слух','en-build':'English: собери'};
 function pGateView(){if(ONLINE)return `<div class="gate"><div class="gwrap"><div class="gleft"><div class="logo"><i></i><span style="margin-left:14px">liza</span></div><h1>Кабинет родителей</h1><p>Введите код родителя.</p></div>
  <div class="gcard"><p class="gq">Вход</p><form id="pform" class="pform"><input id="pcode2" type="password" inputmode="numeric" autocomplete="off" placeholder="Код родителя" aria-label="Код родителя"><button class="act b" type="submit">Войти</button></form><p class="gmsg">${esc(PG.msg)}</p><div class="row"><button class="chip" data-go="pin">← К Лизе</button></div></div></div></div>`;
 const [q]=PRIDDLES[PG.r];return `<div class="gate"><div class="gwrap"><div class="gleft"><div class="logo"><i></i><span style="margin-left:14px">liza</span></div><h1>Кабинет родителей</h1><p>Загадка для взрослых. Ответ введите с клавиатуры.</p></div>
@@ -841,8 +857,8 @@ const STK=['⭐','💖','🌸','🦋','🌈','🎀','👑','✨','🍓','🐱','
 let ST={tool:'pen',color:'#ff2e6e',size:10,sym:0,stk:'⭐',frames:[null],cur:0,undo:[],onion:1,play:0,hue:0};
 try{ST.gal=JSON.parse(localStorage.getItem('liza-gal')||'[]')}catch(e){ST.gal=[]}
 const TOOLS=[['pen','Кисть'],['neon','Неон'],['rainbow','Радуга'],['glitter','Блёстки'],['stamp','Наклейки'],['eraser','Ластик']];
-const STABS=()=>`<div class="stabs"><button class="${MV.tab==='mult'?'on':''}" data-stab="mult">🎬 Мультстудия</button><button class="${MV.tab==='draw'?'on':''}" data-stab="draw">🎨 Рисовалка</button><button class="${MV.tab==='gal'?'on':''}" data-stab="gal">🖼️ Галерея${GL.list&&GL.list.length?' · '+GL.list.length:''}</button></div>`;
-function studioView(){if(GL.list===null&&!GL.loading)galLoad();if(MV.tab==='gal')return shell(`${STABS()}${galView()}`,'studio');if(MV.tab==='mult')return shell(`${STABS()}${multView()}`,'studio');return shell(`${STABS()}<div class="studio">
+const STABS=()=>`<div class="stabs"><button class="${MV.tab==='mult'?'on':''}" data-stab="mult">🎬 Мультстудия</button><button class="${MV.tab==='draw'?'on':''}" data-stab="draw">🎨 Рисовалка</button><button class="${MV.tab==='games'?'on':''}" data-stab="games">🎮 Игры</button><button class="${MV.tab==='gal'?'on':''}" data-stab="gal">🖼️ Галерея${GL.list&&GL.list.length?' · '+GL.list.length:''}</button></div>`;
+function studioView(){if(GL.list===null&&!GL.loading)galLoad();if(MV.tab==='games')return shell(`${STABS()}${gmView()}`,'studio');if(MV.tab==='gal')return shell(`${STABS()}${galView()}`,'studio');if(MV.tab==='mult')return shell(`${STABS()}${multView()}`,'studio');return shell(`${STABS()}<div class="studio">
  <div class="sbar"><div class="sh"><h1>Рисовалка</h1><small>Рисуй неоном, радугой и блёстками. Рисунки из галереи можно оживить в Мультстудии</small></div><span class="sp"></span><button class="chip" data-st="undo">↶ Назад</button><button class="chip" data-st="clear">Очистить</button><button class="chip pri" data-st="save">В галерею</button></div>
  <div class="swrap"><aside class="tools">
   <div class="tg">${TOOLS.map(([k,n])=>`<button class="tl ${ST.tool===k?'on':''}" data-tool="${k}">${n}</button>`).join('')}</div>
@@ -1403,8 +1419,8 @@ const NB_CODE=['🍎','🎈','🌵','🐬','🥚','🦊','🦒','⚡','🍦','�
 const NB_MSG=['ТЫ СУПЕР','УЛЫБНИСЬ','ТЫ ЛУЧШАЯ','ЗАВТРА БУДЕТ ЧУДО','ДЖИНН ЛЮБИТ ТЕБЯ','РРР ЭТО ЛЕГКО','ОБНИМИ МАМУ','СЕКРЕТ ДРУЖБЫ ДОБРОТА'];
 const nbEnc=t=>[...String(t).toUpperCase().replace(/Ё/g,'Е')].map(c=>{const i=NB_ABC.indexOf(c);return i>=0?NB_CODE[i]:c===' '?' / ':c}).join('');
 
-S.nb=S.nb||{};(()=>{const n=S.nb;n.lock=n.lock||null;n.cover=n.cover||'rose';n.paper=n.paper||'lines';n.e=n.e||[];n.lists=n.lists||{fav:{},dream:['','',''],learn:['','','']};n.q=n.q||{};n.keys=n.keys||0;n.kt=n.kt||0;n.own=n.own||{cov:['rose','lilac'],pap:['lines','dots'],pack:['base']};n.ci=n.ci||{};n.kd=n.kd||{}})();
-let NB={open:0,tab:'notes',try:[],msg:'',new:0,draft:{mood:1,txt:'',stk:[],sec:0},reveal:null,enc:''};
+S.nb=S.nb||{};(()=>{const n=S.nb;n.lock=n.lock||null;n.cover=n.cover||'rose';n.paper=n.paper||'lines';n.e=n.e||[];n.lists=n.lists||{fav:{},dream:['','',''],learn:['','','']};n.q=n.q||{};n.keys=n.keys||0;n.kt=n.kt||0;n.own=n.own||{cov:['rose','lilac'],pap:['lines','dots'],pack:['base']};n.ci=n.ci||{};n.kd=n.kd||{};if(!n.dreams){n.dreams=(n.lists.dream||[]).filter(v=>v&&v.trim()).map((v,i)=>({id:Date.now()+i,e:'🌠',txt:v,steps:[],done:[],ok:0,d:today}))}})();
+let NB={dd:{e:'🌠',txt:'',steps:['','',''],add:0},open:0,tab:'notes',try:[],msg:'',new:0,draft:{mood:1,txt:'',stk:[],sec:0},reveal:null,enc:''};
 const nbRank=()=>{let r=NB_RANK[0];NB_RANK.forEach(x=>{if(S.nb.kt>=x[0])r=x});return r};
 const nbNext=()=>NB_RANK.find(x=>x[0]>S.nb.kt);
 const nbQuest=()=>{const h=Math.abs([...today].reduce((a,c)=>a*17+c.charCodeAt(0),5));return h%NB_Q.length};
@@ -1412,7 +1428,7 @@ function nbKey(n,why){S.nb.keys+=n;S.nb.kt+=n;addStar(n+1,'nb');NB.msg=`+${n} �
 const nbStickers=()=>S.nb.own.pack.flatMap(k=>NB_PACK[k][1]);
 
 function nbLockView(){const set=!S.nb.lock;const pick=NB.try;
- return shell(`<div class="nbw"><div class="nbcover" style="--cov:${NB_COV[S.nb.cover][1]}"><div class="nbc-in"><span class="nbc-lock">🔒</span><h1>Блокнот секретиков</h1><p>${set?'Придумай секретный код: нажми 3 значка по порядку и запомни их.':'Введи свой секретный код из 3 значков.'}</p>
+ return shell(`<div class="nbw"><div class="nbcover" style="--cov:${NB_COV[S.nb.cover][1]}"><div class="nbc-in"><span class="nbc-lock">🔒</span><h1>Секреты и мечты</h1><p>${set?'Придумай секретный код: нажми 3 значка по порядку и запомни их.':'Введи свой секретный код из 3 значков.'}</p>
  <div class="nbdots">${[0,1,2].map(i=>`<i class="${pick[i]?'f':''}">${pick[i]&&!set?'•':pick[i]||''}</i>`).join('')}</div>
  <div class="nbsym">${NB_SYM.map(s=>`<button data-nbsym="${s}">${s}</button>`).join('')}</div>
  ${pick.length?`<button class="chip" data-nbclr>Стереть</button>`:''}
@@ -1420,7 +1436,7 @@ function nbLockView(){const set=!S.nb.lock;const pick=NB.try;
 
 function nbView(){if(!NB.open)return nbLockView();
  const n=S.nb,R=nbRank(),nx=nbNext(),T=NB.tab;
- const tabs=[['notes','📔','Записи'],['quest','🗝️','Задание'],['lists','💭','Обо мне'],['cipher','🔐','Шифровки'],['deco','🎀','Украшения']];
+ const tabs=[['notes','📔','Записи'],['dreams','🌠','Мечты'],['quest','🗝️','Задание'],['lists','💭','Обо мне'],['cipher','🔐','Шифровки'],['deco','🎀','Украшения']];
  let body='';
  if(T==='notes'){const d=NB.draft;
   body=`${NB.new?`<div class="nbpage pap-${n.paper}"><h3>Новая запись · ${today}</h3><div class="nbmood">${NB_MOOD.map(([e,t],i)=>`<button class="${d.mood===i?'on':''}" data-nbmood="${i}" title="${t}">${e}</button>`).join('')}</div>
@@ -1430,12 +1446,24 @@ function nbView(){if(!NB.open)return nbLockView();
    <div class="row"><button class="go" data-nbsave>Сохранить запись</button><button class="chip" data-nbcancel>Отмена</button></div></div>`
    :`<button class="nbadd" data-nbnew><span>✍️</span><b>Новая запись</b><small>${n.kd[today]?'Ключик за сегодня уже есть':'За первую запись сегодня — ключик 🔑'}</small></button>`}
   <div class="nbents">${n.e.length?n.e.slice().reverse().map(e=>`<div class="nbent pap-${n.paper} ${e.sec?'sec':''} ${NB.reveal===e.id?'rv':''}" data-nbhold="${e.id}"><div class="nbeh"><span class="nbm">${NB_MOOD[e.mood||0][0]}</span><time>${esc(e.d)}</time>${e.sec?'<em>🔒 секрет</em>':''}<button class="nbx" data-nbdel="${e.id}" aria-label="Удалить">✕</button></div><p>${esc(e.txt)}</p>${e.stk&&e.stk.length?`<div class="nbes">${e.stk.join(' ')}</div>`:''}${e.sec?'<small class="nbhint">Нажми и держи, чтобы прочитать</small>':''}</div>`).join(''):'<p class="hint">Здесь будут твои записи. Только твои!</p>'}</div>`}
+ else if(T==='dreams'){const D=n.dreams,dd=NB.dd,EM=['🌠','🦄','🏆','🎾','🎤','✈️','🐶','🏠','🎨','📚','🌊','👑','🚀','🎹','🌈','💖'];
+  const open=D.filter(x=>!x.ok),done=D.filter(x=>x.ok);
+  body=`<div class="nbdh"><span>🌠</span><div><h2>Мои мечты</h2><p>Запиши мечту и маленькие шаги к ней. За каждый шаг — ключик, а когда мечта сбудется — праздник!</p></div></div>
+  ${dd.add?`<div class="nbpage pap-${n.paper}"><h3>Новая мечта</h3><div class="nbemo">${EM.map(e=>`<button class="${dd.e===e?'on':''}" data-nbde="${e}">${e}</button>`).join('')}</div>
+   <div class="dadr" style="max-width:none"><textarea id="nbdtxt" rows="2" maxlength="160" placeholder="Я мечтаю…">${esc(dd.txt)}</textarea><button type="button" class="chip" data-nbddict>🎤</button></div>
+   <h4 class="nbh4">Шаги к мечте (можно не все)</h4>${dd.steps.map((v,i)=>`<input data-nbdstep="${i}" maxlength="80" value="${esc(v)}" placeholder="Шаг ${i+1}">`).join('')}
+   <div class="row"><button class="go" data-nbdsave>Сохранить мечту ✨</button><button class="chip" data-nbdcancel>Отмена</button></div></div>`
+  :`<button class="nbadd" data-nbdadd><span>🌠</span><b>Новая мечта</b><small>загадай и запиши</small></button>`}
+  <div class="nbdl">${open.map(x=>{const st=x.steps||[],dn=x.done||[],k=st.length?dn.filter(Boolean).length:0;return `<div class="nbdc"><div class="nbdc-h"><span class="nbdc-e">${x.e}</span><p>${esc(x.txt)}</p><button class="nbx" data-nbddel="${x.id}" aria-label="Удалить">✕</button></div>
+   ${st.length?`<div class="nbprog2"><i style="width:${k/st.length*100}%"></i></div><ul class="nbsteps">${st.map((t,i)=>`<li><button class="${dn[i]?'on':''}" data-nbdst="${x.id}:${i}">${dn[i]?'✓':''}</button><span>${esc(t)}</span></li>`).join('')}</ul>`:''}
+   <button class="chip pri" data-nbdok="${x.id}">✨ Мечта сбылась!</button></div>`}).join('')||(dd.add?'':'<p class="hint">Здесь будут твои мечты.</p>')}</div>
+  ${done.length?`<div class="sec"><h2>Сбывшиеся мечты</h2><span>${done.length} ✨</span></div><div class="nbdl">${done.map(x=>`<div class="nbdc ok"><div class="nbdc-h"><span class="nbdc-e">${x.e}</span><p>${esc(x.txt)}</p></div><small>Сбылась ${esc(x.okd||'')} 🎉</small></div>`).join('')}</div>`:''}`}
  else if(T==='quest'){const qi=nbQuest(),q=NB_Q[qi],done=n.q[today]!==undefined;
   body=`<div class="nbq ${done?'done':''}"><span class="nbq-e">${q[0]}</span><small>Тайное задание дня</small><h2>${esc(q[1])}</h2>${done?'<p class="nbok">Выполнено! Завтра будет новое 🌟</p>':`<button class="go" data-nbqdone>Я сделала! 🔑</button>`}</div>
   <div class="sec"><h2>Прошлые задания</h2><span>${Object.keys(n.q).length} выполнено</span></div><div class="nbql">${Object.entries(n.q).slice(-10).reverse().map(([d,i])=>`<div><span>${NB_Q[i]?NB_Q[i][0]:'⭐'}</span><b>${esc(NB_Q[i]?NB_Q[i][1]:'')}</b><small>${esc(d)}</small></div>`).join('')||'<p class="hint">Пока пусто</p>'}</div>`}
  else if(T==='lists'){const F=[['animal','Любимое животное'],['color','Любимый цвет'],['food','Любимая еда'],['song','Любимая песня'],['cartoon','Любимый мультик'],['friend','Лучшая подружка или друг'],['game','Любимая игра']];
   body=`<div class="nbpage pap-${n.paper}"><h3>💖 Моё любимое</h3><div class="nbfav">${F.map(([k,t])=>`<label>${t}<input data-nbfav="${k}" maxlength="40" value="${esc(n.lists.fav[k]||'')}"></label>`).join('')}</div></div>
-  <div class="nbtwo"><div class="nbpage pap-${n.paper}"><h3>🌠 Мои мечты</h3>${n.lists.dream.map((v,i)=>`<input data-nbdream="${i}" maxlength="80" value="${esc(v)}" placeholder="Мечта ${i+1}">`).join('')}</div><div class="nbpage pap-${n.paper}"><h3>🚀 Хочу научиться</h3>${n.lists.learn.map((v,i)=>`<input data-nblearn="${i}" maxlength="80" value="${esc(v)}" placeholder="Научусь ${i+1}">`).join('')}</div></div><p class="hint">Всё сохраняется само.</p>`}
+  <div class="nbtwo one"><div class="nbpage pap-${n.paper}"><h3>🚀 Хочу научиться</h3>${n.lists.learn.map((v,i)=>`<input data-nblearn="${i}" maxlength="80" value="${esc(v)}" placeholder="Научусь ${i+1}">`).join('')}</div></div><p class="hint">Всё сохраняется само.</p>`}
  else if(T==='cipher'){const avail=Math.min(NB_MSG.length,1+Math.floor(n.kt/2));
   body=`<div class="nbpage"><h3>🔐 Шифр Джинна</h3><p class="hint" style="text-align:left">Каждая буква — это картинка. Разгадай тайные послания! Новые открываются за ключики.</p>
   <div class="nbabc">${[...NB_ABC].map((c,i)=>`<span><i>${NB_CODE[i]}</i>${c}</span>`).join('')}</div></div>
@@ -1445,10 +1473,11 @@ function nbView(){if(!NB.open)return nbLockView();
   body=`<h3 class="nbh3">Обложки</h3><div class="nbdg">${Object.entries(NB_COV).map(([k,[l,g,c]])=>it(k,'cov',c,l,`background:${g}`)).join('')}</div>
   <h3 class="nbh3">Странички</h3><div class="nbdg">${Object.entries(NB_PAP).map(([k,[l,c]])=>it(k,'pap',c,l)).join('')}</div>
   <h3 class="nbh3">Наклейки</h3><div class="nbdg">${Object.entries(NB_PACK).map(([k,[l,a,c]])=>it(k,'pack',c,l+' '+a.slice(0,3).join(''))).join('')}</div>`}
- return shell(`<div class="nbw"><div class="nbhead" style="--cov:${NB_COV[n.cover][1]}"><div><small>Блокнот секретиков</small><h1>${R[2]} ${R[1]}</h1><div class="nbprog"><i style="width:${nx?Math.min(100,(n.kt-R[0])/(nx[0]-R[0])*100):100}%"></i></div><small>${nx?`Ещё ${nx[0]-n.kt} 🔑 до «${nx[1]}»`:'Высшее звание!'}</small></div><div class="nbkeys"><b>${n.keys}</b><span>🔑 ключиков</span></div><button class="nbclose" data-nbclose aria-label="Закрыть блокнот">🔒</button></div>
+ return shell(`<div class="nbw"><div class="nbhead" style="--cov:${NB_COV[n.cover][1]}"><div><small>Секреты и мечты</small><h1>${R[2]} ${R[1]}</h1><div class="nbprog"><i style="width:${nx?Math.min(100,(n.kt-R[0])/(nx[0]-R[0])*100):100}%"></i></div><small>${nx?`Ещё ${nx[0]-n.kt} 🔑 до «${nx[1]}»`:'Высшее звание!'}</small></div><div class="nbkeys"><b>${n.keys}</b><span>🔑 ключиков</span></div><button class="nbclose" data-nbclose aria-label="Закрыть блокнот">🔒</button></div>
  ${NB.msg?`<p class="nbtoast">${esc(NB.msg)}</p>`:''}
  <div class="nbtabs">${tabs.map(([k,e,t])=>`<button class="${T===k?'on':''}" data-nbtab="${k}"><span>${e}</span>${t}</button>`).join('')}</div>${body}</div>`,'secret')}
 
+function nbSync(){const t=document.getElementById('nbtxt');if(t)NB.draft.txt=t.value;const dt=document.getElementById('nbdtxt');if(dt)NB.dd.txt=dt.value}
 function nbClick(d){if(view!=='secret'&&d.nbreset===undefined)return false;const n=S.nb;const up=()=>{render();return true};
  if(d.nbsym){if(NB.try.length>=3)return true;NB.try.push(d.nbsym);sfx.tap&&sfx.tap();if(NB.try.length===3){if(!n.lock){n.lock=NB.try.join('');NB.open=1;NB.msg='Код сохранён! Запомни его: '+NB.try.join(' ');save()}else if(NB.try.join('')===n.lock){NB.open=1;NB.msg='';sfx.great()}else{NB.msg='Неверный код. Попробуй ещё';sfx.no()}NB.try=[]}return up()}
  if(d.nbclr!==undefined){NB.try=[];return up()}
@@ -1456,12 +1485,20 @@ function nbClick(d){if(view!=='secret'&&d.nbreset===undefined)return false;const
  if(d.nbtab){NB.tab=d.nbtab;NB.msg='';return up()}
  if(d.nbnew!==undefined){NB.new=1;NB.draft={mood:1,txt:'',stk:[],sec:0};return up()}
  if(d.nbcancel!==undefined){NB.new=0;return up()}
- if(d.nbmood!==undefined){NB.draft.txt=(document.getElementById('nbtxt')||{}).value||NB.draft.txt;NB.draft.mood=+d.nbmood;return up()}
- if(d.nbstk){NB.draft.txt=(document.getElementById('nbtxt')||{}).value||NB.draft.txt;if(NB.draft.stk.length<8)NB.draft.stk.push(d.nbstk);return up()}
- if(d.nbunstk!==undefined){NB.draft.stk.splice(+d.nbunstk,1);return up()}
- if(d.nbdict!==undefined){NB.draft.txt=(document.getElementById('nbtxt')||{}).value||'';rzListen(alts=>{NB.draft.txt=((NB.draft.txt?NB.draft.txt+' ':'')+alts[0]).trim();render()});return true}
+ if(d.nbmood!==undefined){nbSync();NB.draft.mood=+d.nbmood;return up()}
+ if(d.nbstk){nbSync();if(NB.draft.stk.length<8)NB.draft.stk.push(d.nbstk);return up()}
+ if(d.nbunstk!==undefined){nbSync();NB.draft.stk.splice(+d.nbunstk,1);return up()}
+ if(d.nbdict!==undefined){nbSync();rzListen(alts=>{NB.draft.txt=((NB.draft.txt?NB.draft.txt+' ':'')+alts[0]).trim();render()});return true}
  if(d.nbsave!==undefined){const t=((document.getElementById('nbtxt')||{}).value||'').trim();if(!t&&!NB.draft.stk.length)return true;n.e.push({id:Date.now(),d:today,mood:NB.draft.mood,txt:t.slice(0,1500),stk:NB.draft.stk,sec:NB.draft.sec?1:0});if(n.e.length>200)n.e.shift();NB.new=0;if(!n.kd[today]){n.kd[today]=1;nbKey(1,'за запись')}else save();return up()}
  if(d.nbdel!==undefined){if(confirm('Удалить запись?')){n.e=n.e.filter(e=>String(e.id)!==String(d.nbdel));save()}return up()}
+ if(d.nbdadd!==undefined){NB.dd={e:'🌠',txt:'',steps:['','',''],add:1};return up()}
+ if(d.nbdcancel!==undefined){NB.dd.add=0;return up()}
+ if(d.nbde){nbSync();NB.dd.e=d.nbde;return up()}
+ if(d.nbddict!==undefined){nbSync();rzListen(alts=>{NB.dd.txt=((NB.dd.txt?NB.dd.txt+' ':'')+alts[0]).trim();render()});return true}
+ if(d.nbdsave!==undefined){nbSync();const t=(NB.dd.txt||'').trim();if(!t){NB.msg='Напиши, о чём мечтаешь';return up()}const st=NB.dd.steps.map(x=>x.trim()).filter(Boolean);n.dreams.push({id:Date.now(),e:NB.dd.e,txt:t,steps:st,done:st.map(()=>0),ok:0,d:today});NB.dd={e:'🌠',txt:'',steps:['','',''],add:0};NB.msg='Мечта записана! 🌠';sfx.great();save();return up()}
+ if(d.nbdst){const [id,i]=d.nbdst.split(':');const x=n.dreams.find(q=>String(q.id)===id);if(x){x.done[+i]=x.done[+i]?0:1;if(x.done[+i]){x.kk=x.kk||{};if(!x.kk[i]){x.kk[i]=1;nbKey(1,'за шаг к мечте')}else save()}else save()}return up()}
+ if(d.nbdok){const x=n.dreams.find(q=>String(q.id)===d.nbdok);if(x&&!x.ok){x.ok=1;x.okd=today;nbKey(2,'— мечта сбылась!');speak('Ура! Мечта сбылась! Я так рад за тебя!',{kind:'genie'})}return up()}
+ if(d.nbddel){if(confirm('Удалить мечту?')){n.dreams=n.dreams.filter(q=>String(q.id)!==d.nbddel);save()}return up()}
  if(d.nbqdone!==undefined){if(n.q[today]===undefined){n.q[today]=nbQuest();nbKey(1,'за тайное задание')}return up()}
  if(d.nbencgo!==undefined){NB.enc=(document.getElementById('nbenc').value||'').slice(0,60);return up()}
  if(d.nbcopy!==undefined){try{navigator.clipboard.writeText(nbEnc(NB.enc));NB.msg='Скопировано! Отправь шифровку папе 😉'}catch(e){}return up()}
@@ -1469,7 +1506,7 @@ function nbClick(d){if(view!=='secret'&&d.nbreset===undefined)return false;const
  if(d.nbreset!==undefined){if(confirm('Сбросить секретный код блокнота Лизы? Записи останутся.')){S.nb.lock=null;save();alert('Код сброшен. Лиза придумает новый при входе.')}render();return true}
  return false}
 function nbSubmit(f){if(f.dataset&&f.dataset.nbcf!==undefined){const i=+f.dataset.nbcf,v=f.querySelector('input').value;if(rzNorm(v)===rzNorm(NB_MSG[i])||rzLev(rzNorm(v),rzNorm(NB_MSG[i]))<=1){S.nb.ci[i]=1;nbKey(1,'за разгаданное послание');speak(NB_MSG[i].toLowerCase(),{kind:'genie'})}else{sfx.no();NB.msg='Пока не то. Сверяйся с таблицей шифра!'}render();return true}return false}
-document.addEventListener('input',e=>{if(view!=='secret')return;const t=e.target,L=S.nb.lists;let ch=0;if(t.dataset.nbfav){L.fav[t.dataset.nbfav]=t.value;ch=1}if(t.dataset.nbdream!==undefined){L.dream[+t.dataset.nbdream]=t.value;ch=1}if(t.dataset.nblearn!==undefined){L.learn[+t.dataset.nblearn]=t.value;ch=1}if(t.dataset.nbsec!==undefined)NB.draft.sec=t.checked?1:0;if(ch){clearTimeout(NB.sv);NB.sv=setTimeout(save,800)}});
+document.addEventListener('input',e=>{if(view!=='secret')return;const t=e.target,L=S.nb.lists;let ch=0;if(t.dataset.nbfav){L.fav[t.dataset.nbfav]=t.value;ch=1}if(t.dataset.nbdream!==undefined){L.dream[+t.dataset.nbdream]=t.value;ch=1}if(t.dataset.nblearn!==undefined){L.learn[+t.dataset.nblearn]=t.value;ch=1}if(t.dataset.nbsec!==undefined)NB.draft.sec=t.checked?1:0;if(t.id==='nbtxt')NB.draft.txt=t.value;if(t.id==='nbdtxt')NB.dd.txt=t.value;if(t.dataset.nbdstep!==undefined)NB.dd.steps[+t.dataset.nbdstep]=t.value;if(ch){clearTimeout(NB.sv);NB.sv=setTimeout(save,800)}});
 document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('[data-nbhold]');if(h&&h.classList.contains('sec'))h.classList.add('rv')});
 document.addEventListener('pointerup',()=>{document.querySelectorAll('.nbent.sec.rv').forEach(x=>x.classList.remove('rv'))});
 
@@ -1506,6 +1543,51 @@ function galClick(d){if(view!=='studio'||MV.tab!=='gal')return false;const it=GL
  if(d.glhero!==undefined){galGetFull(it).then(src=>{galThumb(src,t=>{mSc().a.push({e:'',src:t,x:480,y:420,s:1.6,anim:'pop'});MV.sel=mSc().a.length-1;MV.tab='mult';MV.panel='move';GL.open=null;MV.msg='Рисунок теперь герой! Дай ему движение.';render()},300,300)});return true}
  if(d.gldl!==undefined){galGetFull(it).then(src=>{const a=document.createElement('a');a.href=src;a.download=(it.title||'рисунок')+'.png';document.body.appendChild(a);a.click();a.remove()});return true}
  if(d.gldel!==undefined){if(!confirm('Удалить из галереи?'))return true;if(it.local){if(it.kind==='art')ST.gal.splice(+it.id.slice(1),1);else{MSAVED().splice(+it.id.slice(1),1);mStore()}try{localStorage.setItem('liza-gal',JSON.stringify(ST.gal))}catch(e){}GL.list=galLocal()}else{GL.list=GL.list.filter(g=>g.id!==it.id);gs('artDel',it.id).catch(()=>{})}GL.open=null;render();return true}
+ return false}
+
+
+/* ---------- конструктор игр (начало) ---------- */
+const GPRE=[{n:'Котик ловит рыбку',bg:'sea',hero:'🐱',good:'🐟',bad:'🦀',sp:1},{n:'Ракета и звёзды',bg:'space',hero:'🚀',good:'⭐',bad:'☄️',sp:1.2},{n:'Ёжик и яблоки',bg:'forest',hero:'🦔',good:'🍎',bad:'🍄',sp:.9},{n:'Единорог и радуга',bg:'castle',hero:'🦄',good:'🌈',bad:'⛈️',sp:1}];
+const GPICK={hero:['🐱','🐶','🐰','🦊','🦔','🦄','🐸','🐼','🚀','👧','🐢','🐧'],good:['⭐','🍎','🐟','🌈','💎','🍓','🎁','🍦','🥕','💖','🌸','🪙'],bad:['🦀','💣','☄️','🍄','⛈️','🌵','🐝','🧊']};
+let GM={cfg:{...GPRE[0]},play:0,score:0,life:3,t:0,items:[],hx:480,best:0,msg:''};let GM_RAF=0,GM_LAST=0;
+S.games=S.games||[];
+function gmView(){const c=GM.cfg;const pick=(k,t)=>`<h4>${t}</h4><div class="gpick">${GPICK[k].map(e=>`<button class="${c[k]===e?'on':''}" data-gset="${k}:${e}">${e}</button>`).join('')}</div>`;
+ return `<div class="gmw"><div class="gmh"><div><h1>🎮 Конструктор игр</h1><small>Собери свою игру: выбери героя, что ловить и от чего уворачиваться. Потом играй и делись с папой!</small></div></div>
+ <div class="mstories"><b>Готовые игры:</b>${GPRE.map((g,i)=>`<button data-gpre="${i}"><span>${g.hero}</span>${g.n}</button>`).join('')}${S.games.map((g,i)=>`<button data-gmy="${i}"><span>${g.hero}</span>${esc(g.n)} ⭐</button>`).join('')}</div>
+ <div class="mwrap"><div><div class="mcvw"><canvas id="gcv" width="${MW}" height="${MH}"></canvas></div>
+  <div class="mctrl">${GM.play?`<button class="go" data-gstop>■ Стоп</button><b class="gsc">Очки: <span id="gsc">${GM.score}</span> · Жизни: <span id="glf">${'❤️'.repeat(GM.life)}</span></b>`:`<button class="go" data-gplay>▶ Играть</button>${GM.msg?`<b class="gsc">${esc(GM.msg)}</b>`:''}`}</div><p class="hint" style="text-align:left">Управление: веди пальцем или мышкой по полю, или стрелками ← →. Игра идёт 30 секунд.</p></div>
+ <aside class="mpanel"><h4>Название игры</h4><input id="gname" class="gname" maxlength="30" value="${esc(c.n)}">
+  <h4>Фон</h4><div class="mgrid sm">${MBG.map(([k,n,e])=>`<button class="mopt ${c.bg===k?'on':''}" data-gset="bg:${k}"><span>${e}</span>${n}</button>`).join('')}</div>
+  ${pick('hero','Герой')}${pick('good','Что ловить (+1)')}${pick('bad','От чего уворачиваться (−жизнь)')}
+  <h4>Скорость</h4><div class="mchips">${[['.7','Медленно'],['1','Нормально'],['1.4','Быстро']].map(([v,n])=>`<button class="chip ${String(c.sp)===v?'on':''}" data-gset="sp:${v}">${n}</button>`).join('')}</div>
+  <button class="chip pri" data-gsave style="margin-top:12px">💾 Сохранить мою игру</button>
+  <p class="hint" style="text-align:left">Скоро: лабиринт, прыгалка-платформер, викторина — и свои уровни.</p></aside></div></div>`}
+function gmDraw(ts){const cv=document.getElementById('gcv');if(!cv){cancelAnimationFrame(GM_RAF);GM_RAF=0;return}const x=cv.getContext('2d'),c=GM.cfg;const dt=GM_LAST?Math.min(.05,(ts-GM_LAST)/1000):0;GM_LAST=ts;
+ mBg(x,c.bg,ts/1000);
+ if(GM.play){GM.t+=dt;if(GM.keys){GM.hx+=GM.keys*520*dt}GM.hx=Math.max(50,Math.min(MW-50,GM.hx));
+  const rate=(1.1+GM.t/14)*c.sp;if(Math.random()<rate*dt*1.6){const bad=Math.random()<.28+GM.t/120;GM.items.push({x:40+Math.random()*(MW-80),y:-40,v:(150+Math.random()*90)*c.sp*(1+GM.t/40),bad,r:(Math.random()-.5)*2})}
+  GM.items.forEach(it=>{it.y+=it.v*dt;it.a=(it.a||0)+it.r*dt});
+  GM.items=GM.items.filter(it=>{if(it.y>MH-120&&it.y<MH-30&&Math.abs(it.x-GM.hx)<62){if(it.bad){GM.life--;sfx.no();GM.flash=.3}else{GM.score++;sfx.tap&&sfx.tap();GM.pop={x:it.x,y:it.y,t:.5}}const a=document.getElementById('gsc'),l=document.getElementById('glf');if(a)a.textContent=GM.score;if(l)l.textContent='❤️'.repeat(Math.max(0,GM.life));return false}return it.y<MH+50});
+  if(GM.life<=0||GM.t>=30){const win=GM.life>0;GM.play=0;GM.best=Math.max(GM.best,GM.score);GM.msg=win?`Ура! ${GM.score} очков! 🏆`:`Ой! ${GM.score} очков. Ещё раз?`;if(win){confetti();sfx.great();addStar(Math.min(3,1+Math.floor(GM.score/10)),'games')}render();return}}
+ x.font=mEmoFont(60);x.textAlign='center';x.textBaseline='middle';GM.items.forEach(it=>{x.save();x.translate(it.x,it.y);x.rotate(it.a||0);x.fillText(it.bad?c.bad:c.good,0,0);x.restore()});
+ if(GM.pop&&GM.pop.t>0){GM.pop.t-=dt;x.font='800 32px Unbounded,sans-serif';x.fillStyle='#ffd84d';x.fillText('+1',GM.pop.x,GM.pop.y-40*(1-GM.pop.t))}
+ x.font=mEmoFont(96);x.textBaseline='bottom';x.fillText(c.hero,GM.hx,MH-28);
+ if(GM.flash>0){GM.flash-=dt;x.fillStyle=`rgba(255,46,110,${GM.flash})`;x.fillRect(0,0,MW,MH)}
+ if(GM.play){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,MW,8);x.fillStyle='#ffd84d';x.fillRect(0,0,MW*(1-GM.t/30),8)}
+ else if(!GM.msg){x.fillStyle='rgba(20,8,40,.45)';x.fillRect(0,0,MW,MH);x.fillStyle='#fff';x.font='800 46px Unbounded,Manrope,sans-serif';x.textBaseline='middle';x.fillText(c.n,MW/2,MH/2-20);x.font='700 24px Manrope,sans-serif';x.fillText('Лови '+c.good+'  ·  избегай '+c.bad,MW/2,MH/2+30)}
+ GM_RAF=requestAnimationFrame(gmDraw)}
+function bindGames(){const cv=document.getElementById('gcv');if(!cv)return;cancelAnimationFrame(GM_RAF);GM_LAST=0;GM_RAF=requestAnimationFrame(gmDraw);
+ const mv=e=>{const r=cv.getBoundingClientRect();GM.hx=(e.clientX-r.left)*MW/r.width};cv.onpointermove=mv;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);mv(e)};
+ const nm=document.getElementById('gname');if(nm)nm.oninput=()=>{GM.cfg.n=nm.value}}
+document.addEventListener('keydown',e=>{if(view!=='studio'||MV.tab!=='games'||!GM.play)return;if(e.key==='ArrowLeft'){GM.keys=-1;e.preventDefault()}if(e.key==='ArrowRight'){GM.keys=1;e.preventDefault()}});
+document.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')GM.keys=0});
+function gmClick(d){if(view!=='studio'||MV.tab!=='games')return false;
+ if(d.gset){const [k,v]=d.gset.split(':');GM.cfg[k]=k==='sp'?+v:v;GM.msg='';render();return true}
+ if(d.gpre!==undefined){GM.cfg={...GPRE[+d.gpre]};GM.msg='';render();return true}
+ if(d.gmy!==undefined){GM.cfg={...S.games[+d.gmy]};GM.msg='';render();return true}
+ if(d.gplay!==undefined){Object.assign(GM,{play:1,score:0,life:3,t:0,items:[],hx:MW/2,msg:''});render();return true}
+ if(d.gstop!==undefined){GM.play=0;GM.msg='';render();return true}
+ if(d.gsave!==undefined){const c={...GM.cfg,n:(GM.cfg.n||'Моя игра').slice(0,30)};const i=S.games.findIndex(g=>g.n===c.n);if(i>=0)S.games[i]=c;else{S.games.push(c);if(S.games.length>12)S.games.shift();addStar(2,'games')}save();sfx.great();GM.msg='Игра сохранена! ⭐';render();return true}
  return false}
 
 /* ---------- тренировка ---------- */
@@ -1570,7 +1652,7 @@ function render(){
  root.innerHTML=view==='pin'?pinView():view==='home'?homeView():view==='r'?rView():view==='prog'?progView():view==='en'?enView():view==='studio'?studioView():view==='subj'?subjView():view==='genie'?genieView():view==='riddles'?riddlesView():view==='secret'?nbView():view==='pgate'?pGateView():view==='setup'?setupView():view==='loading'?loadingView():view==='parent'?pView():trainView();
  if(view==='train')bindTrain();
  if(view==='parent'&&ONLINE&&MYRID===null){MYRID=[];rzSync()}
- if(view==='studio'){if(MV.tab==='mult')bindMult();else bindStudio()}else{clearInterval(stTimer);if(MV_RAF){cancelAnimationFrame(MV_RAF);MV_RAF=0;mMusicStop();MV.play=0}}
+ if(view==='studio'){if(MV.tab==='mult')bindMult();else if(MV.tab==='games')bindGames();else if(MV.tab==='draw')bindStudio()}else{clearInterval(stTimer);if(MV_RAF){cancelAnimationFrame(MV_RAF);MV_RAF=0;mMusicStop();MV.play=0}}
  if(view==='genie'){const c=document.getElementById('gchat');if(c)c.scrollTop=c.scrollHeight;const i=document.getElementById('gq');if(i&&!GN.busy&&matchMedia('(hover:hover)').matches)i.focus()}
 }
 function bindTrain(){
@@ -1603,6 +1685,7 @@ root.addEventListener('click',e=>{
  if(d.stab){MV.tab=d.stab;MV.play=0;mMusicStop();render();return}
  if(multClick(d))return;
  if(galClick(d))return;
+ if(gmClick(d))return;
  if(d.vtest){d.vtest==='en'?sayEn('Hello Liza! Let\u2019s learn new words. Cat, dog, apple.'):say('Привет, Лиза! Сегодня репетиция: ра-ра-ра, начинается игра!');return}
  if(d.vtog){S.voice[d.vtog]=S.voice[d.vtog]?0:1;save();render();return}
  if(d.gtip!==undefined){const it=T.items[T.i];if(it&&GUIDE[it.k])genieSay(GUIDE[it.k]);return}
