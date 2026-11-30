@@ -315,6 +315,33 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .fx3-d>b{display:block;font-size:14px;margin-bottom:6px}.fx3-r{display:grid;grid-template-columns:1fr 60px 34px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
 .fx3-r b{display:block;font-size:14px;color:var(--c)}.fx3-r small{color:var(--mute);font-weight:600;font-size:12px}.fx3-p{height:7px;border-radius:5px;background:#f1ece4;overflow:hidden}.fx3-p i{display:block;height:100%;background:var(--c)}.fx3-r em{font-style:normal;font-weight:800;font-size:13px;text-align:right}
 .hrow3.two{grid-template-columns:1.3fr 1fr}
+.rzw{display:flex;flex-direction:column;gap:16px}
+.rzh{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;padding:20px 24px;border-radius:24px;background:linear-gradient(135deg,#fff1dc,#ffe3ee 60%,#efe6ff)}.rzh h2{margin:6px 0;font:800 26px "Unbounded","Manrope",sans-serif}.rzh p{margin:0;color:var(--mute);font-weight:600}.rzh .kick{display:inline-block;font-weight:800;font-size:12px;background:#fff;color:#ff8a00;padding:5px 10px;border-radius:8px}
+.rzm{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rzc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:170px;padding:18px;border:0;border-radius:22px;background:var(--c);color:#fff;text-align:left;cursor:pointer;overflow:hidden;box-shadow:0 8px 20px color-mix(in srgb,var(--c) 32%,transparent);transition:transform .15s}
+.rzc:hover{transform:translateY(-3px)}.rzc:after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.15)}
+.rzc-e{font-size:40px;margin-bottom:auto}.rzc b{font:800 19px "Unbounded","Manrope",sans-serif}.rzc small{font-weight:700;opacity:.92}
+.rzstk{display:flex;flex-wrap:wrap;gap:8px}.rzstk span{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#fff;font-size:28px;box-shadow:var(--sh)}
+.rzth{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.rzt{background:#fff;border-radius:20px;padding:16px;box-shadow:var(--sh);border-top:5px solid var(--c)}.rzt-h{display:flex;align-items:center;gap:8px;margin-bottom:12px}.rzt-h span{font-size:22px}.rzt-h b{font-weight:800;font-size:17px}.rzt-h em{margin-left:auto;font-style:normal;font-weight:800;color:var(--c)}
+.rzt-l{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rzb{aspect-ratio:1;border:2px dashed color-mix(in srgb,var(--c) 45%,#fff);border-radius:14px;background:color-mix(in srgb,var(--c) 6%,#fff);font:800 18px "Unbounded","Manrope",sans-serif;color:var(--c);cursor:pointer}.rzb.ok{border-style:solid;background:#fff;font-size:28px}
+.rzp{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:start}.rzp-g{padding-top:20px}
+.rzp-card{background:#fff;border-radius:24px;padding:24px;box-shadow:var(--sh);text-align:center;border-top:6px solid var(--c)}
+.rzp-e{width:110px;height:110px;margin:0 auto 12px;display:grid;place-items:center;border-radius:28px;background:color-mix(in srgb,var(--c) 12%,#fff);font:800 54px "Unbounded",sans-serif;color:var(--c)}.rzp-e.open{background:#fff8e6;animation:rzpop .5s}
+@keyframes rzpop{0%{transform:scale(.4) rotate(-20deg)}70%{transform:scale(1.15) rotate(6deg)}100%{transform:scale(1)}}
+.rzp-t{font:700 22px/1.45 "Manrope",sans-serif;margin:0 0 14px}.rzp-ans{font-size:18px;margin:0 0 10px}.rzp-msg{font-weight:800;color:#b0560a;background:#fff3e0;border-radius:12px;padding:10px 14px;margin:10px 0}.rzp-msg.ok{color:#0b6b3a;background:#d9f7e6}
+.rzmic{display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 24px 0 10px;border:0;border-radius:18px;background:linear-gradient(135deg,#7b3dff,#b5179e);color:#fff;font:800 18px "Manrope",sans-serif;cursor:pointer;margin:4px 0 12px}.rzmic span{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.2);font-size:22px}.rzmic.on{background:linear-gradient(135deg,#ff2e6e,#ff7a3d)}.rzmic.on span{animation:gpulse 1s infinite}
+.rzf,.dadr{display:flex;gap:8px;max-width:460px;margin:0 auto 12px}.rzf input,.dadr input,.dadr textarea{flex:1;min-width:0;border-radius:12px;border:1.5px solid var(--line);padding:10px 12px;font:600 16px "Manrope",sans-serif;background:#fff}.dadr textarea{resize:vertical}
+.rzcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.rzcase{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px;border:2px solid var(--line);border-radius:20px;background:#fff;cursor:pointer;text-align:left}.rzcase span{font-size:36px}.rzcase b{font-weight:800;font-size:17px}.rzcase small{color:var(--mute);font-weight:700}.rzcase.ok{border-color:#1fb36b;background:#f0fbf5}.rzcase.ok small{color:#0b6b3a}
+.rzcard{background:#fff;border-radius:22px;padding:22px;box-shadow:var(--sh)}.rzcard h3{margin:18px 0 8px}.rzst{font:700 19px/1.45 "Manrope",sans-serif;margin:0 0 10px}
+.rzcl{margin:0 0 10px;padding-left:22px}.rzcl li{font-weight:700;margin:6px 0}.rzcl li.lock{color:var(--mute)}
+.rzsus{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rzsus button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border:2px solid var(--line);border-radius:18px;background:#fff;font-weight:800;cursor:pointer}.rzsus span{font-size:42px}.rzsus .ok{border-color:#1fb36b;background:#e6f8ee}.rzsus .no{border-color:#ff2e6e;background:#fff0f4;animation:shake .4s}
+.dadf label{display:block;font-weight:800;margin-bottom:6px}.dadf .dadr{margin:6px 0 12px;max-width:none}
+.dadl{display:flex;flex-direction:column;gap:8px}.dadi{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:var(--sh)}.dadi span{font-size:24px}.dadi b{display:block}.dadi small{color:var(--mute);font-weight:700}
+.prz{padding:10px 0;border-bottom:1px solid var(--line)}.prz .dadr{margin:8px 0 0;max-width:none}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (max-width:1100px){.rzm{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.rzh{grid-template-columns:1fr}.rzp{grid-template-columns:1fr}.rzp-g{display:none}.rzp-t{font-size:19px}.rzm{grid-template-columns:1fr 1fr}.rzc{min-height:140px}.rzsus span{font-size:34px}}
 .home2{display:flex;flex-direction:column;gap:18px}
 .hg{position:relative;display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;padding:18px 26px 18px 10px;border-radius:26px;background:radial-gradient(120% 140% at 0% 0%,#ffe3ee 0%,#f3e9ff 45%,#e9ecff 100%);overflow:hidden}
 .hg:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,216,77,.45),transparent 70%)}
@@ -343,7 +370,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .rw-lv span{font-weight:700;font-size:14px;color:var(--mute)}.rw-lv b{color:var(--ink)}.rw-lv .xp{margin-top:8px}
 .rw-goal .ch{display:flex;justify-content:space-between;align-items:baseline}.rw-goal small{color:var(--mute);font-weight:700}
 .gbar2{height:12px;border-radius:8px;background:#f1ece4;margin-top:8px;overflow:hidden}.gbar2 i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#ff2e6e,#ffb020)}
-.lt4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.lt4{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .lt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;border:0;border-radius:20px;background:var(--c);color:#fff;text-align:left;cursor:pointer;overflow:hidden;box-shadow:0 6px 16px color-mix(in srgb,var(--c) 30%,transparent);transition:transform .15s}
 .lt:hover{transform:translateY(-3px)}.lt:after{content:"";position:absolute;right:-26px;bottom:-26px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.16)}
 .lt .lic{display:grid;place-items:center;min-width:40px;height:40px;padding:0 8px;border-radius:12px;background:rgba(255,255,255,.22);font:800 16px "Unbounded","Manrope",sans-serif;margin-bottom:6px}
@@ -355,7 +382,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .mini-p{position:absolute;right:-6px;top:10px;transform:rotate(8deg);font:800 15px "Unbounded",sans-serif;background:#ffd84d;color:#9e1035;padding:4px 10px;border-radius:10px}
 .wd2 .wr{display:flex;align-items:center;gap:12px}.wd2 .we{font-size:38px}.wd2 b{display:block;font:800 22px "Manrope",sans-serif;color:var(--blue)}.wd2 small{color:var(--mute);font-weight:700}.wd2 .ear{margin-left:auto}
 .fx2r{display:flex;align-items:center;gap:10px}.fx2r .medal svg{width:44px;height:44px}.fx2r b{display:block;font:800 18px "Unbounded","Manrope",sans-serif}.fx2r small,.fx2d{color:var(--mute);font-weight:700;font-size:13px}
-@media (max-width:1100px){.hrow{grid-template-columns:1fr}.lt4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1100px){.hrow{grid-template-columns:1fr}.lt4{grid-template-columns:repeat(2,1fr)}.lt4 .lt:last-child{grid-column:1/-1}}
 @media (max-width:760px){.hrow3.two{grid-template-columns:1fr}.hg{grid-template-columns:1fr;padding:16px;text-align:left}.hg-g{height:120px;overflow:hidden;justify-content:start}.hg-g svg.gfull{height:120px!important;width:auto!important;max-width:none}.hg-mic{font-size:15px;height:52px}.hg-say{font-size:16px}.hg-say:before{display:none}.hrow3{grid-template-columns:1fr}.ds{grid-template-columns:30px 1fr;}.ds>button{grid-column:2;justify-self:start}.hg-mic{flex:1;justify-content:center}}
 .gvoice{display:flex;align-items:center;gap:14px;width:100%;margin-top:10px;padding:14px 18px;border:0;border-radius:18px;background:linear-gradient(135deg,#7b3dff,#b5179e);color:#fff;font:800 17px "Manrope",sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(123,61,255,.28)}
 .gvoice .gvi{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.18);font-size:24px}
@@ -396,7 +423,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (max-width:760px){
  .app{grid-template-columns:1fr}
  .rail{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;padding:6px;z-index:5;border-right:0;border-top:1px solid var(--line);background:var(--bg)}
- .logo{display:none}.nav{flex-direction:column;gap:2px;font-size:11px;min-height:52px;flex:1;justify-content:center}
+ .logo{display:none}.nav{flex-direction:column;gap:2px;font-size:10.5px;min-height:52px;flex:0 0 64px;min-width:0;padding:4px 1px;justify-content:center;white-space:nowrap}.rail{overflow-x:auto;justify-content:flex-start!important;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}.rail>span{display:none}
  .main{padding-bottom:100px}
  .hero{grid-template-columns:1fr}.mascot{min-height:160px;order:-1}
  .swag{width:22vw}
@@ -539,6 +566,7 @@ const hl=t=>esc(t).replace(/(р|Р)/g,'<span class="r">$1</span>');
 
 /* ---------- иконки меню ---------- */
 const ICO={
+riddle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/></svg>',
 home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
 r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="12" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
 prog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',
@@ -562,7 +590,7 @@ const STAGE=(()=>{const notes=[[70,200,'♪',0],[330,180,'♫',.8],[110,120,'♫
 /* ---------- экраны ---------- */
 function shell(inner,cur){
  const n=(k,ic,t)=>`<button class="nav" data-go="${k}" aria-current="${cur===k}">${ICO[ic]}${t}</button>`;
- return `<div class="app"><nav class="rail"><div class="logo"><i></i><span style="margin-left:14px">liza</span></div>${n('home','home','Сегодня')}${n('r','r','Звук Р')}${n('genie','genie','Джинн')}${n('subj','subj','Предметы')}${n('en','en','English')}${n('studio','studio','Студия')}${n('prog','prog','Прогресс')}<span style="flex:1"></span>${n('pin','out','Выйти')}</nav><main class="main">${inner}</main></div>`}
+ return `<div class="app"><nav class="rail"><div class="logo"><i></i><span style="margin-left:14px">liza</span></div>${n('home','home','Сегодня')}${n('r','r','Звук Р')}${n('genie','genie','Джинн')}${n('riddles','riddle','Загадки')}${n('subj','subj','Предметы')}${n('en','en','English')}${n('studio','studio','Студия')}${n('prog','prog','Прогресс')}<span style="flex:1"></span>${n('pin','out','Выйти')}</nav><main class="main">${inner}</main></div>`}
 const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m===1?a:m>1&&m<5?b:c};
 function streak(){let n=0;const d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(S.days[k]){n++;d.setDate(d.getDate()-1)}else break}return n}
 
@@ -637,7 +665,7 @@ function homeView(){
  <div class="rw-lv"><span>Уровень ${L.n} · <b>${L.t}</b></span><div class="xp"><i style="width:${Math.max(3,L.cur/L.need*100)}%"></i></div></div>
  <div class="rw-goal"><div class="ch"><b>Цель дня</b><small>${t>=goal?'выполнена 🎉':`${t} из ${goal} 👏`}</small></div><div class="gbar2"><i style="width:${Math.min(100,t/goal*100)}%"></i></div></div>
  <div class="week">${weekDots()}</div></section>`;
- const Lc=[['r','Звук Р',`${rDone} из 6 золотые`,'#ff2e6e','РРР'],['en','English',`${enK} слов`,'#3d5afe','Aa'],['studio','Студия',gal?`${gal} в галерее`:'Нарисуй','#9b5cff','✏︎'],['subj','Предметы','11 занятий','#1fb36b','∑']];
+ const Lc=[['r','Звук Р',`${rDone} из 6 золотые`,'#ff2e6e','РРР'],['en','English',`${enK} слов`,'#3d5afe','Aa'],['studio','Студия',gal?`${gal} в галерее`:'Нарисуй','#9b5cff','✏︎'],['subj','Предметы','11 занятий','#1fb36b','∑'],['riddles','Загадки',`${rzSolvedN()} отгадано`,'#ff8a00','?']];
  const tiles=`<div class="lt4">${Lc.map(([g,n,p,c,ic])=>`<button class="lt" data-go="${g}" style="--c:${c}"><span class="lic">${ic}</span><b>${n}</b><em>${p}</em></button>`).join('')}</div>`;
  const rc=`<button class="mini rr" data-start="day"><span class="mk">Репетиция · 5 мин</span><b>${dayDone?'Пройдена! Ещё раз?':'Звук Р на сцене'}</b><span class="isl2">${DAYSTEPS.map(([k,e])=>`<i class="${dayDone?'ok':''}">${e}</i>`).join('')}</span><span class="mini-p">р-р-р!</span></button>`;
  const wd=`<div class="mini wd2"><span class="mk">Слово дня</span><div class="wr"><span class="we">${wdx[2]}</span><div><b>${esc(wdx[1])}</b><small>${esc(wdx[3])}</small></div><button class="ear sm" data-sayen="${esc(wdx[1])}" aria-label="Послушать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 9v6h4l5 4V5L9 9z"/><path d="M17 8.5a5 5 0 0 1 0 7"/></svg></button></div></div>`;
@@ -710,7 +738,7 @@ function enCard(it){const [t,w,e,ru]=it.x;const lab=`<span class="stg en">${{'en
 /* ---------- родители ---------- */
 const PRIDDLES=[["Бутылка с пробкой стоят 1,10. Бутылка на 1 дороже пробки. Сколько стоит пробка?",["0,05","0.05",".05","5 копеек"]],["Продолжи ряд: 2, 6, 12, 20, 30, …",["42"]],["Сколько раз за сутки совпадают часовая и минутная стрелки?",["22"]],["Продолжи ряд: 1, 1, 2, 3, 5, 8, …",["13"]],["У отца Мэри пять дочерей: Чача, Чече, Чичи, Чочо. Как зовут пятую?",["мэри","мери"]],["Сколько месяцев в году имеют 28 дней?",["12","все"]]];
 let PG={r:Math.floor(Math.random()*PRIDDLES.length),msg:''};
-const MOD={warm:'Разогрев',syl:'Слоги',word:'Слова',phr:'Фразы',rl:'Р или Л',motor:'Моторчик','en-learn':'English: новые','en-listen':'English: на слух','en-build':'English: собери'};
+const MOD={riddle:'Загадки',case:'Детективы',myrid:'Загадка для папы',warm:'Разогрев',syl:'Слоги',word:'Слова',phr:'Фразы',rl:'Р или Л',motor:'Моторчик','en-learn':'English: новые','en-listen':'English: на слух','en-build':'English: собери'};
 function pGateView(){if(ONLINE)return `<div class="gate"><div class="gwrap"><div class="gleft"><div class="logo"><i></i><span style="margin-left:14px">liza</span></div><h1>Кабинет родителей</h1><p>Введите код родителя.</p></div>
  <div class="gcard"><p class="gq">Вход</p><form id="pform" class="pform"><input id="pcode2" type="password" inputmode="numeric" autocomplete="off" placeholder="Код родителя" aria-label="Код родителя"><button class="act b" type="submit">Войти</button></form><p class="gmsg">${esc(PG.msg)}</p><div class="row"><button class="chip" data-go="pin">← К Лизе</button></div></div></div></div>`;
 const [q]=PRIDDLES[PG.r];return `<div class="gate"><div class="gwrap"><div class="gleft"><div class="logo"><i></i><span style="margin-left:14px">liza</span></div><h1>Кабинет родителей</h1><p>Загадка для взрослых. Ответ введите с клавиатуры.</p></div>
@@ -736,7 +764,7 @@ function pView(){
  <label>Английский голос<select data-vsel="en">${voices('en').map(v=>`<option ${pickVoice('en')===v?'selected':''}>${esc(v.name)}</option>`).join('')||'<option>Нет английских голосов</option>'}</select></label><button class="chip" data-vtest="en">▶ Проба</button>
  <label>Скорость<select data-vrate>${[[.8,'Медленнее'],[1,'Обычно'],[1.15,'Быстрее']].map(([r,n])=>`<option value="${r}" ${S.voice.rate==r?'selected':''}>${n}</option>`).join('')}</select></label>
  <div class="vtg"><button class="chip ${S.voice.on?'on':''}" data-vtog="on">${S.voice.on?'Голос включён':'Голос выключен'}</button><button class="chip ${S.voice.hd?'on':''}" data-vtog="hd">${S.voice.hd?'HD-голос включён':'HD-голос выключен'}</button><button class="chip ${S.voice.sfx?'on':''}" data-vtog="sfx">${S.voice.sfx?'Звуки включены':'Звуки выключены'}</button></div>
- <small class="xpt">HD-голос — нейроголоса Google (Джинн, диктор, английский), одинаковые на всех устройствах. Если он выключен или недоступен, звучит голос браузера ниже.</small></div><div class="card2"><h3>Что спрашивала у джинна</h3>${S.genie.filter(x=>x.who==='q').slice(-10).reverse().map(x=>`<div class="lg2"><time>${esc(x.d)}</time><span>${esc(x.t)}</span><b></b></div>`).join('')||'<p class="hint">Пока ничего.</p>'}</div><div class="card2"><h3>English: трудные слова</h3>${hard.length?`<div class="hw">${hard.map(w=>`<span>${w[2]} ${esc(w[1])} <small>${esc(w[3])}</small></span>`).join('')}</div>`:'<p class="hint">Пока нет. Сюда попадут слова, на которых Лиза ошибается.</p>'}<h3 style="margin-top:18px">Лента</h3>${log}</div></div>
+ <small class="xpt">HD-голос — нейроголоса Google (Джинн, диктор, английский), одинаковые на всех устройствах. Если он выключен или недоступен, звучит голос браузера ниже.</small></div><div class="card2"><h3>Что спрашивала у джинна</h3>${S.genie.filter(x=>x.who==='q').slice(-10).reverse().map(x=>`<div class="lg2"><time>${esc(x.d)}</time><span>${esc(x.t)}</span><b></b></div>`).join('')||'<p class="hint">Пока ничего.</p>'}</div>${rzParentCard()}<div class="card2"><h3>English: трудные слова</h3>${hard.length?`<div class="hw">${hard.map(w=>`<span>${w[2]} ${esc(w[1])} <small>${esc(w[3])}</small></span>`).join('')}</div>`:'<p class="hint">Пока нет. Сюда попадут слова, на которых Лиза ошибается.</p>'}<h3 style="margin-top:18px">Лента</h3>${log}</div></div>
  <p class="note">${ONLINE?'Данные из таблицы «Портал Лизы», общие для всех устройств.':'Прототип: статистика берётся из этого браузера. В настоящем портале она общая для всех устройств.'}</p></main></div>`}
 
 /* ---------- студия: рисовалка и мультики ---------- */
@@ -749,7 +777,7 @@ function studioView(){return shell(`<div class="studio">
  <div class="sbar"><div class="sh"><h1>Студия</h1><small>Рисуй, добавляй кадры и смотри мультик</small></div><span class="sp"></span><button class="chip" data-st="undo">↶ Назад</button><button class="chip" data-st="clear">Очистить</button><button class="chip pri" data-st="save">В галерею</button></div>
  <div class="swrap"><aside class="tools">
   <div class="tg">${TOOLS.map(([k,n])=>`<button class="tl ${ST.tool===k?'on':''}" data-tool="${k}">${n}</button>`).join('')}</div>
-  ${ST.tool==='stamp'?`<div class="stk">${STK.map(s=>`<button class="${ST.stk===s?'on':''}" data-stk="${s}">${s}</button>`).join('')}</div>`:`<div class="pal">${STC.map(c=>`<button class="${ST.color===c?'on':''}" data-col="${c}" style="--c:${c}" aria-label="Цвет ${c}"></button>`).join('')}</div>`}
+  ${ST.tool==='stamp'?`<div class="stk">${[...STK,...rzStk()].map(s=>`<button class="${ST.stk===s?'on':''}" data-stk="${s}">${s}</button>`).join('')}</div>`:`<div class="pal">${STC.map(c=>`<button class="${ST.color===c?'on':''}" data-col="${c}" style="--c:${c}" aria-label="Цвет ${c}"></button>`).join('')}</div>`}
   <label class="sz">Размер<input type="range" min="2" max="48" value="${ST.size}" data-size></label>
   <div class="tg t3"><button class="tl ${ST.sym===0?'on':''}" data-sym="0">Обычно</button><button class="tl ${ST.sym===2?'on':''}" data-sym="2">Зеркало</button><button class="tl ${ST.sym===6?'on':''}" data-sym="6">Калейдоскоп</button></div>
  </aside>
@@ -915,6 +943,151 @@ function genieView(){const msgs=S.genie.filter(x=>x.d===today);const left=Math.m
  <form id="gform" class="gform"><input id="gq" autocomplete="off" maxlength="300" placeholder="Напиши вопрос джинну…" aria-label="Вопрос джинну">${GN.dic&&!GN.sr?`<button type="button" class="gmic ${GN.listening?'on':''}" id="gmic" data-gmic aria-label="Сказать голосом">🎤</button>`:''}<button class="act b" type="submit" ${GN.busy?'disabled':''}>Спросить</button></form>${GN.sr?`<button type="button" class="gvoice ${GN.listening?'on':''}" data-gmic><span class="gvi">🎤</span><span id="gmhint">${GN.listening?'Слушаю… говори!':'Нажми и спроси голосом'}</span></button>`:''}
  </div>`,'genie')}
 
+/* ---------- загадки ---------- */
+const RTH=[['zv','Животные','🐾','#ff8a00'],['pr','Природа','🌿','#1fb36b'],['dm','Дом и вещи','🏠','#3d5afe'],['rr','Со звуком Р','🎤','#ff2e6e'],['en','English','🇬🇧','#9b5cff']];
+const RB=[
+['zv1','zv','Хвост пушистый, мех золотистый, в лесу живёт, в деревне кур крадёт.',['лиса','лисица','лисичка'],['Она рыжая','Хитрая подружка Колобка'],'🦊'],
+['zv2','zv','Летом серый, зимой белый, скачет ловко, любит морковку.',['заяц','зайка','зайчик','кролик'],['У него длинные уши','Прыг-скок, боится волка'],'🐰'],
+['zv3','zv','Не портной, а всю жизнь с иголками ходит.',['еж','ежик','ежиха'],['Он колючий','Сворачивается клубочком'],'🦔'],
+['zv4','zv','Зимой спит в берлоге, летом ищет мёд.',['медведь','мишка','медвежонок'],['Он большой и косолапый','Любит малину и мёд'],'🐻'],
+['zv5','zv','Мягкие лапки, а в лапках царапки.',['кошка','кот','котик','котенок','киса'],['Говорит «мяу»','Любит молоко'],'🐱'],
+['zv6','zv','С хозяином дружит, дом сторожит, живёт под крылечком, хвост колечком.',['собака','пес','щенок','собачка'],['Говорит «гав»','Лучший друг человека'],'🐶'],
+['zv7','zv','Длинная шея, пятнистая шкура, листья жуёт с самой верхушки дерева.',['жираф','жирафа','жирафик'],['Он самый высокий','Живёт в Африке'],'🦒'],
+['zv8','zv','Серый великан, большие уши, а нос — длинный хобот.',['слон','слоник','слоненок'],['В Таиланде его очень любят','Нос у него как шланг'],'🐘'],
+['pr1','pr','Висит за окошком кулёк ледяной, он полон капели и пахнет весной.',['сосулька','сосульки'],['Она из льда','Висит на крыше и капает'],'🧊'],
+['pr2','pr','Без рук, без ног, а ворота открывает.',['ветер','ветерок'],['Его не видно, но он дует','Качает деревья'],'💨'],
+['pr3','pr','Утром бусы засверкали, всю траву собой заткали.',['роса','росинки'],['Это капельки воды','Бывает утром на траве'],'💧'],
+['pr4','pr','Рыжий молодец на небе живёт, всем свет и тепло даёт.',['солнце','солнышко'],['Светит днём','В Таиланде оно очень жаркое'],'☀️'],
+['pr5','pr','Пушистая вата плывёт куда-то. Чем вата ниже, тем дождик ближе.',['туча','облако','тучка','облачко'],['Она на небе','Из неё идёт дождь'],'☁️'],
+['pr6','pr','Семь цветных ворот после дождя на небе встают.',['радуга','радужка'],['В ней семь цветов','Появляется после дождя, когда светит солнце'],'🌈'],
+['pr7','pr','Зимой и летом одним цветом.',['елка','ель','елочка','сосна'],['Её наряжают на Новый год','Она колючая и зелёная'],'🎄'],
+['pr8','pr','Маленький, удаленький, сквозь землю прошёл, красную шапочку нашёл.',['гриб','грибок','мухомор','подосиновик'],['Растёт в лесу','У него ножка и шляпка'],'🍄'],
+['dm1','dm','Не лает, не кусает, а в дом не пускает.',['замок','замочек'],['Его открывают ключом','Висит на двери'],'🔒'],
+['dm2','dm','Сидит дед, во сто шуб одет. Кто его раздевает, тот слёзы проливает.',['лук','луковица'],['Это овощ','От него плачут, когда режут'],'🧅'],
+['dm3','dm','Два конца, два кольца, посередине гвоздик.',['ножницы'],['Ими режут','Ими вырезают из бумаги'],'✂️'],
+['dm4','dm','Кто приходит, кто уходит — все её за ручку водят.',['дверь','дверка'],['У неё есть ручка','Через неё входят в дом'],'🚪'],
+['dm5','dm','Говорит она беззвучно, а понятно и не скучно. Ты беседуй чаще с ней — станешь вчетверо умней.',['книга','книжка'],['У неё есть страницы','Её читают'],'📖'],
+['dm6','dm','Чёрный Ивашка, деревянная рубашка: где носом проведёт, там заметку кладёт.',['карандаш','карандашик'],['Им рисуют','Его точат'],'✏️'],
+['dm7','dm','Висит груша — нельзя скушать.',['лампочка','лампа'],['Она светит','Её включают выключателем'],'💡'],
+['dm8','dm','Всех на свете обшивает, что сошьёт — не надевает.',['иголка','игла','иголочка'],['Она острая','С ниткой шьёт одежду'],'🪡'],
+['rr1','rr','Плавает под водой, у неё чешуя и хвост, а ног нет.',['рыба','рыбка'],['Живёт в море и в реке','Начинается на Р'],'🐟'],
+['rr2','rr','Красна девица сидит в темнице, а коса на улице.',['морковь','морковка'],['Это оранжевый овощ','Её любит заяц'],'🥕'],
+['rr3','rr','Летит без крыльев к звёздам, огонь из хвоста.',['ракета'],['На ней летают космонавты','Начинается на Р'],'🚀'],
+['rr4','rr','Полосатый большой кот, в джунглях живёт, рычит «р-р-р».',['тигр','тигренок'],['Он рыжий в чёрную полоску','Живёт в джунглях Азии'],'🐯'],
+['rr5','rr','Чик-чирик! К зёрнышкам прыг! Клюй, не робей! Кто это?',['воробей','воробушек','воробышек'],['Это маленькая птичка','Говорит «чик-чирик»'],'🐦'],
+['rr6','rr','Бьют его, а он не плачет, только громче песню поёт: бум-бум-бум!',['барабан','барабанчик'],['Это музыкальный инструмент','По нему стучат палочками'],'🥁'],
+['rr7','rr','Сам зелёный и полосатый, а внутри красный и сладкий.',['арбуз','арбузик'],['Это большая ягода','Внутри чёрные косточки'],'🍉'],
+['rr8','rr','Под землёй живёт, длинный, розовый, после дождя выползает.',['червяк','червь','червячок'],['У него нет ног','Его любят птицы'],'🪱'],
+['en1','en','I am yellow and long. Monkeys love me.',['banana','банан','банана'],['Это фрукт','По-английски начинается на B'],'🍌'],
+['en2','en','I say «meow». I like milk.',['cat','кошка','кот','кэт','кет'],['Это животное','Три буквы: C, A, T'],'🐱'],
+['en3','en','I am in the sky at night. I am white and round.',['moon','луна','мун'],['Это не солнце','Светит ночью'],'🌙'],
+['en4','en','I am red and round. I grow on a tree.',['apple','яблоко','эпл','эппл'],['Это фрукт','По-английски начинается на A'],'🍎'],
+['en5','en','I say «woof». I am your friend.',['dog','собака','дог'],['Это животное','Три буквы: D, O, G'],'🐶'],
+['en6','en','I am hot and yellow. I am in the sky in the day.',['sun','солнце','сан'],['Светит днём','Три буквы: S, U, N'],'☀️'],
+['en7','en','You read me. I have many pages.',['book','книга','бук'],['Её читают','Четыре буквы: B, O, O, K'],'📖'],
+['en8','en','I am big and grey. I have a long nose.',['elephant','слон','элефант'],['Это животное','Живёт в Таиланде'],'🐘']];
+const CASES=[
+['Кто съел торт?','🍰','Ночью на кухне стоял торт. Утром от него остались только крошки!',['Крошки ведут к маленькой норке в стене.','Следы на полу совсем крошечные.','Рядом с норкой лежит кусочек сыра.'],[['🐱','Кошка Мурка'],['🐭','Мышка Пик'],['🐶','Пёс Бублик']],1,'Маленькие следы, норка в стене и сыр — это мышка Пик!'],
+['Пропал мяч','⚽','Мяч Лизы пропал с веранды. Кто его утащил?',['Мяч нашли в саду, весь в слюнях.','Рядом с мячом кто-то выкопал ямку.','Попугай всё утро сидел в клетке.'],[['🐶','Пёс Бублик'],['🦜','Попугай Кеша'],['🐟','Рыбка Буля']],0,'Слюни и ямка в саду — это любит делать пёс Бублик!'],
+['Рисунок на стене','🖍️','Кто-то нарисовал синее солнышко прямо на стене в коридоре!',['Рисунок совсем низко, у самого пола.','Рядом лежит синий карандаш с маленькими отпечатками пальчиков.','Кошки карандаш держать не умеют.'],[['👧','Лиза'],['👶','Малыш Тёма'],['🐱','Кошка Мурка']],1,'Рисунок низко у пола и маленькие пальчики — это малыш Тёма!'],
+['Куда делись бананы?','🍌','С высокой пальмы во дворе пропала связка бананов.',['Бананы росли на самой верхушке пальмы.','На земле лежат шкурки, аккуратно очищенные «руками».','Слонёнок на пальму залезть не может.'],[['🐒','Обезьянка Чичи'],['🐘','Слонёнок Тоби'],['🦜','Попугай Кеша']],0,'Высоко на пальме и чистят бананы руками — это обезьянка Чичи!'],
+['Кто разбудил ночью?','🌙','Ночью кто-то громко кричал во дворе и всех разбудил.',['Петух ночью спит, он кричит только утром.','Крик был похож на «у-ху, у-ху».','Кот всю ночь спал на диване.'],[['🐓','Петух Петя'],['🦉','Сова Ухти'],['🐱','Кот Барсик']],1,'«У-ху» ночью кричит сова — это Ухти!'],
+['Мокрые следы','💦','В коридоре появились мокрые следы. Кто пришёл из бассейна?',['Следы не идут подряд: то тут, то там — кто-то прыгал.','На следах видны перепонки между пальцами.','Птичка весь день летала и по полу не ходила.'],[['🐸','Лягушка Ква'],['🐢','Черепаха Тиша'],['🐦','Птичка Пи']],0,'Прыжки и перепонки — это лягушка Ква!']];
+
+S.rz=S.rz||{sol:{},day:{},cases:{},dad:[]};S.rz.sol=S.rz.sol||{};S.rz.day=S.rz.day||{};S.rz.cases=S.rz.cases||{};S.rz.dad=S.rz.dad||[];
+let RZ={scr:'menu',id:null,hints:0,msg:'',st:'',theme:null,ci:0,clues:1,pick:null,src:'day',listening:0};
+let MYRID=null;
+const rzNorm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+function rzLev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function rzMatch(v,list){v=rzNorm(v);if(!v)return false;const words=v.split(' ');return list.some(a=>{a=rzNorm(a);if(v===a||words.includes(a))return true;if(a.length>=4&&v.includes(a))return true;return words.some(w=>rzLev(w,a)<=(a.length>5?2:1))})}
+const rzById=id=>RB.find(r=>r[0]===id);
+const rzDayId=()=>{const h=Math.abs([...today].reduce((a,c)=>a*31+c.charCodeAt(0),7));return RB[h%RB.length][0]};
+const rzSolvedN=()=>Object.keys(S.rz.sol).length;
+const rzStk=()=>RB.filter(r=>S.rz.sol[r[0]]!==undefined).map(r=>r[5]);
+function rzRead(){const r=rzById(RZ.id);if(!r)return;r[1]==='en'?speak(r[2],{lang:'en',rate:.9}):speak(r[2],{kind:'genie'})}
+function rzOpen(id,src){RZ={...RZ,scr:'play',id,hints:0,msg:'',st:S.rz.sol[id]!==undefined?'done':'',src:src||'chest'};render();if(RZ.st!=='done')setTimeout(rzRead,350)}
+function rzAnswer(v){const r=rzById(RZ.id);if(!r||RZ.st)return;if(!String(v||'').trim())return;
+ if(rzMatch(v,r[3])){const pts=Math.max(1,3-RZ.hints);S.rz.sol[r[0]]=RZ.hints;if(RZ.src==='day')S.rz.day[today]=r[0];RZ.st='win';RZ.msg=`Правильно! Это ${r[3][0]}. +${pts} 👏`;addStar(pts,'riddle');sfx.great();confetti();speak(['Правильно!','Ура, угадала!','Молодец, Лиза!'][Math.floor(Math.random()*3)]+' Это '+r[3][0]+'.',{kind:'genie'});render()}
+ else{sfx.no();if(RZ.hints<2){RZ.hints++;RZ.msg='Не совсем. Подсказка: '+r[4][RZ.hints-1];speak('Почти! Подсказка: '+r[4][RZ.hints-1],{kind:'genie'})}else{RZ.msg='Не совсем. Попробуй ещё или открой ответ.'}render()}}
+function rzListen(cb){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){RZ.msg='Голосовой ответ работает в Chrome или Edge. Напиши ответ.';render();return}
+ try{ttsStop();const rec=new SR();rec.lang='ru-RU';rec.interimResults=false;rec.maxAlternatives=3;RZ.listening=1;render();
+  rec.onresult=e=>{const alts=[...e.results[0]].map(x=>x.transcript);RZ.listening=0;cb(alts)};
+  rec.onerror=e=>{RZ.listening=0;RZ.msg=e.error==='not-allowed'||e.error==='service-not-allowed'?'Разреши микрофон в браузере':'Не услышал. Нажми 🎤 ещё раз';render()};
+  rec.onend=()=>{if(RZ.listening){RZ.listening=0;render()}};rec.start()}catch(e){RZ.listening=0;render()}}
+function rzSync(){if(ONLINE)gs('riddleList').then(r=>{MYRID=r&&r.list||[];if(view==='riddles'||view==='parent')render()}).catch(()=>{})}
+
+function riddlesView(){
+ const solved=rzSolvedN(),dayId=rzDayId(),dayDone=S.rz.day[today]!==undefined,cn=Object.keys(S.rz.cases).length;
+ const back=`<button class="chip" data-rz="menu">← Все загадки</button>`;
+ let body='';
+ if(RZ.scr==='menu'){
+  const M=[['day','Загадка дня',dayDone?'Отгадана! Завтра новая':'Джинн загадывает — отвечай голосом','🧞','#7b3dff'],['chest','Сундук загадок',`${solved} из ${RB.length} · наклеек ${rzStk().length}`,'🧰','#ff8a00'],['cases','Детективы',`${cn} из ${CASES.length} дел раскрыто`,'🔍','#1fb36b'],['dad','Загадка для папы','Придумай свою загадку','💌','#ff2e6e']];
+  body=`<section class="rzh"><div class="rzh-g">${GFACE(84)}</div><div><span class="kick">Загадки</span><h2>Угадай, раскрой, придумай!</h2><p>Отвечай голосом или пиши. Чем меньше подсказок, тем больше аплодисментов. За каждую отгадку — наклейка в Студию.</p></div></section>
+  <div class="rzm">${M.map(([k,n,s,e,c])=>`<button class="rzc" data-rz="${k}" style="--c:${c}"><span class="rzc-e">${e}</span><b>${n}</b><small>${s}</small></button>`).join('')}</div>
+  ${rzStk().length?`<div class="sec"><h2>Мои наклейки</h2><span>есть в Студии</span></div><div class="rzstk">${rzStk().map(x=>`<span>${x}</span>`).join('')}</div>`:''}`}
+ else if(RZ.scr==='chest'){
+  body=`<div class="sec" style="margin-top:0"><h2>Сундук загадок</h2>${back}</div><div class="rzth">${RTH.map(([k,n,e,c])=>{const list=RB.filter(r=>r[1]===k),s=list.filter(r=>S.rz.sol[r[0]]!==undefined).length;return `<div class="rzt" style="--c:${c}"><div class="rzt-h"><span>${e}</span><b>${n}</b><em>${s}/${list.length}</em></div><div class="rzt-l">${list.map((r,i)=>{const ok=S.rz.sol[r[0]]!==undefined;return `<button class="rzb ${ok?'ok':''}" data-rzp="${r[0]}" aria-label="Загадка ${i+1}">${ok?r[5]:i+1}</button>`}).join('')}</div></div>`}).join('')}</div>`}
+ else if(RZ.scr==='play'){
+  const r=rzById(RZ.id),th=RTH.find(t=>t[0]===r[1]);const done=RZ.st==='win'||RZ.st==='done'||RZ.st==='gave';
+  const nextId=(RB.filter(x=>x[1]===r[1]&&S.rz.sol[x[0]]===undefined&&x[0]!==r[0])[0]||RB.find(x=>S.rz.sol[x[0]]===undefined&&x[0]!==r[0])||[])[0];
+  body=`<div class="sec" style="margin-top:0"><h2>${RZ.src==='day'?'Загадка дня':esc(th[1])}</h2>${back}</div>
+  <div class="rzp" style="--c:${th[3]}"><div class="rzp-g">${GFACE(64)}</div><div class="rzp-card"><div class="rzp-e ${done?'open':''}">${done?r[5]:'?'}</div><p class="rzp-t">${esc(r[2])}</p>
+  ${done?`<p class="rzp-ans">Ответ: <b>${esc(r[3][0])}</b></p>`:''}
+  ${RZ.msg?`<p class="rzp-msg ${RZ.st==='win'?'ok':''}">${esc(RZ.msg)}</p>`:''}
+  ${done?`<div class="row">${nextId?`<button class="go" data-rzp="${nextId}">Ещё загадка →</button>`:''}<button class="chip" data-rz="chest">В сундук</button></div>`:
+  `<button class="rzmic ${RZ.listening?'on':''}" data-rzmic><span>🎤</span>${RZ.listening?'Слушаю…':'Ответить голосом'}</button>
+  <form id="rzform" class="rzf"><input id="rzin" autocomplete="off" placeholder="или напиши ответ" aria-label="Ответ"><button class="act b" type="submit">Ответить</button></form>
+  <div class="row"><button class="chip" data-rzsay>🔊 Ещё раз</button>${RZ.hints<2?`<button class="chip" data-rzhint>💡 Подсказка (${2-RZ.hints})</button>`:`<button class="chip" data-rzgive>Открыть ответ</button>`}</div>`}
+  </div></div>`}
+ else if(RZ.scr==='cases'){
+  body=`<div class="sec" style="margin-top:0"><h2>Детективы</h2>${back}</div><p class="hint" style="text-align:left">Читай историю, открывай улики и найди, кто это сделал.</p><div class="rzcs">${CASES.map((c,i)=>`<button class="rzcase ${S.rz.cases[i]?'ok':''}" data-rzcase="${i}"><span>${c[1]}</span><b>${esc(c[0])}</b><small>${S.rz.cases[i]?'Раскрыто ✓':'Новое дело'}</small></button>`).join('')}</div>`}
+ else if(RZ.scr==='case'){
+  const c=CASES[RZ.ci],solved=RZ.pick===c[5];
+  body=`<div class="sec" style="margin-top:0"><h2>${c[1]} ${esc(c[0])}</h2><button class="chip" data-rz="cases">← Все дела</button></div>
+  <div class="rzcard"><p class="rzst">${esc(c[2])}</p><button class="chip" data-rzcsay>🔊 Прочитать</button>
+  <h3>Улики</h3><ol class="rzcl">${c[3].map((t,i)=>i<RZ.clues?`<li>${esc(t)}</li>`:`<li class="lock">🔒 Улика ${i+1}</li>`).join('')}</ol>${RZ.clues<3&&!solved?`<button class="chip" data-rzclue>🔍 Открыть улику</button>`:''}
+  <h3>Кто это сделал?</h3><div class="rzsus">${c[4].map(([e,n],j)=>`<button class="${RZ.pick===j?(j===c[5]?'ok':'no'):''}" data-rzsus="${j}" ${solved?'disabled':''}><span>${e}</span>${esc(n)}</button>`).join('')}</div>
+  ${RZ.msg?`<p class="rzp-msg ${solved?'ok':''}">${esc(RZ.msg)}</p>`:''}
+  ${solved&&RZ.ci<CASES.length-1?`<div class="row"><button class="go" data-rzcase="${RZ.ci+1}">Следующее дело →</button></div>`:''}</div>`}
+ else if(RZ.scr==='dad'){
+  const list=ONLINE?(MYRID||[]):S.rz.dad;
+  body=`<div class="sec" style="margin-top:0"><h2>Загадка для папы</h2>${back}</div>
+  <div class="rzcard"><p class="hint" style="text-align:left;margin-top:0">Придумай загадку. Папа и мама увидят её в своём кабинете и попробуют отгадать!</p>
+  <form id="dadform" class="dadf"><label>Загадка<div class="dadr"><textarea id="dq" rows="3" maxlength="300" placeholder="Например: Зелёный, прыгает, говорит «ква»">${esc((RZ.f||{}).dq||"")}</textarea><button type="button" class="chip" data-rzdict="dq">🎤</button></div></label>
+  <label>Ответ<div class="dadr"><input id="da" maxlength="60" autocomplete="off" placeholder="лягушка" value="${esc((RZ.f||{}).da||"")}"><button type="button" class="chip" data-rzdict="da">🎤</button></div></label>
+  <label>Подсказка (если захочешь)<div class="dadr"><input id="dh" maxlength="120" autocomplete="off" placeholder="Живёт в пруду" value="${esc((RZ.f||{}).dh||"")}"><button type="button" class="chip" data-rzdict="dh">🎤</button></div></label>
+  <button class="go" type="submit">Отправить папе 💌</button></form>${RZ.msg?`<p class="rzp-msg ok">${esc(RZ.msg)}</p>`:''}</div>
+  ${list.length?`<div class="sec"><h2>Мои загадки</h2><span>${list.filter(x=>x.status==='отгадал').length} отгадано</span></div><div class="dadl">${list.slice().reverse().map(x=>`<div class="dadi"><span>${x.status==='отгадал'?'✅':x.status==='сдался'?'🏆':'⏳'}</span><div><b>${esc(x.q)}</b><small>Ответ: ${esc(x.ans)} · ${x.status==='отгадал'?'папа отгадал':x.status==='сдался'?'папа не отгадал — ты победила!':'ждёт папу'}</small></div></div>`).join('')}</div>`:''}`}
+ return shell(`${topbar()}<div class="rzw">${body}</div>`,'riddles')}
+
+function rzClick(d){
+ if(d.rz!==undefined){if(d.rz==='day'){rzOpen(S.rz.day[today]||rzDayId(),'day');return true}RZ.scr=d.rz;RZ.msg='';if(d.rz==='dad')rzSync();render();return true}
+ if(d.rzp!==undefined){rzOpen(d.rzp,RZ.src==='day'?'chest':RZ.src);return true}
+ if(d.rzsay!==undefined){rzRead();return true}
+ if(d.rzhint!==undefined){const r=rzById(RZ.id);if(RZ.hints<2){RZ.hints++;RZ.msg='Подсказка: '+r[4][RZ.hints-1];speak(r[4][RZ.hints-1],{kind:'genie'})}render();return true}
+ if(d.rzgive!==undefined){const r=rzById(RZ.id);RZ.st='gave';RZ.msg='Ничего страшного! Это '+r[3][0]+'. В следующий раз получится!';speak(RZ.msg,{kind:'genie'});render();return true}
+ if(d.rzmic!==undefined){if(RZ.listening)return true;rzListen(alts=>{const r=rzById(RZ.id);const hit=alts.find(a=>rzMatch(a,r[3]));rzAnswer(hit||alts[0])});return true}
+ if(d.rzcase!==undefined){RZ.scr='case';RZ.ci=+d.rzcase;RZ.clues=1;RZ.pick=null;RZ.msg='';render();const c=CASES[RZ.ci];setTimeout(()=>speak(c[2]+' Первая улика: '+c[3][0],{kind:'genie'}),300);return true}
+ if(d.rzcsay!==undefined){const c=CASES[RZ.ci];speak(c[2]+' '+c[3].slice(0,RZ.clues).join(' '),{kind:'genie'});return true}
+ if(d.rzclue!==undefined){const c=CASES[RZ.ci];if(RZ.clues<3){RZ.clues++;speak('Улика: '+c[3][RZ.clues-1],{kind:'genie'})}render();return true}
+ if(d.rzsus!==undefined){const c=CASES[RZ.ci],j=+d.rzsus;RZ.pick=j;if(j===c[5]){const first=!S.rz.cases[RZ.ci];S.rz.cases[RZ.ci]=1;RZ.msg='Дело раскрыто! '+c[6];sfx.great();confetti();if(first)addStar(Math.max(1,4-RZ.clues),'case');speak(RZ.msg,{kind:'genie'})}else{sfx.no();RZ.msg=RZ.clues<3?'Не он! Открой ещё улику и подумай.':'Не он! Перечитай улики ещё раз.';speak(RZ.msg,{kind:'genie'})}render();return true}
+ if(d.rzdict!==undefined){const f=d.rzdict;RZ.f={dq:(document.getElementById('dq')||{}).value||'',da:(document.getElementById('da')||{}).value||'',dh:(document.getElementById('dh')||{}).value||''};rzListen(alts=>{RZ.f[f]=((RZ.f[f]?RZ.f[f]+' ':'')+alts[0]).trim();render()});return true}
+ if(d.prsolve!==undefined){const row=+d.prsolve,it=(MYRID||[]).find(x=>x.row===row)||S.rz.dad[row];const inp=document.getElementById('pra'+row);const v=inp&&inp.value;if(!it)return true;
+  if(rzMatch(v,[it.ans])){it.status='отгадал';if(ONLINE)gsAs(window.P_PCODE,'riddleSolve',row,'отгадал').catch(()=>{});else save();sfx.great();confetti();alert('Верно! Лиза увидит, что вы отгадали.')}else{it.tries=(it.tries||0)+1;sfx.no();alert(it.hint&&it.tries===1?'Не угадали. Подсказка от Лизы: '+it.hint:'Не угадали, попробуйте ещё')}render();return true}
+ if(d.prgive!==undefined){const row=+d.prgive,it=(MYRID||[]).find(x=>x.row===row)||S.rz.dad[row];if(!it)return true;it.status='сдался';if(ONLINE)gsAs(window.P_PCODE,'riddleSolve',row,'сдался').catch(()=>{});else save();render();return true}
+ return false}
+function rzSubmit(f){
+ if(f.id==='rzform'){rzAnswer(document.getElementById('rzin').value);return true}
+ if(f.id==='dadform'){const q=document.getElementById('dq').value.trim(),a=document.getElementById('da').value.trim(),h=document.getElementById('dh').value.trim();if(!q||!a){RZ.msg='';alert('Напиши загадку и ответ');return true}
+  const it={q,ans:a,hint:h,status:'ждёт',date:today};addStar(2,'myrid');sfx.great();confetti();RZ.msg='Загадка отправлена папе! +2 👏';RZ.f={};
+  if(ONLINE){(MYRID=MYRID||[]).push(it);gs('riddleAdd',q,a,h).then(rzSync).catch(()=>{RZ.msg='Не отправилось, попробуй ещё раз';render()})}else{S.rz.dad.push(it);save()}render();return true}
+ return false}
+window.__rz={get RZ(){return RZ},rzById,rzMatch,rzOpen,get S(){return S},go(v,scr){view=v;if(scr)RZ.scr=scr;render()}};
+function rzParentCard(){const list=(ONLINE?(MYRID||[]):S.rz.dad.map((x,i)=>({...x,row:i})));const open=list.filter(x=>x.status==='ждёт'),done=list.filter(x=>x.status!=='ждёт');
+ return `<div class="card2"><h3>Загадки от Лизы</h3>${open.length?open.map(x=>`<div class="prz"><b>${esc(x.q)}</b><div class="dadr"><input id="pra${x.row}" placeholder="Ваш ответ" autocomplete="off"><button class="chip pri" data-prsolve="${x.row}">Ответить</button><button class="chip" data-prgive="${x.row}">Сдаюсь</button></div></div>`).join(''):'<p class="hint">Новых загадок пока нет.</p>'}
+ ${done.length?`<h3 style="margin-top:14px">Отгаданные</h3>${done.slice(-6).reverse().map(x=>`<div class="lg2"><span>${x.status==='отгадал'?'✅':'🏆'} ${esc(x.q)}</span><b>${esc(x.ans)}</b></div>`).join('')}`:''}
+ <small class="xpt">Лиза: отгадала ${rzSolvedN()} из ${RB.length} загадок, раскрыла ${Object.keys(S.rz.cases).length} из ${CASES.length} дел.</small></div>`}
+
 /* ---------- тренировка ---------- */
 function makeItems(mode){
  const W=Object.entries(WORDS);
@@ -974,8 +1147,9 @@ function fin(){
 /* ---------- отрисовка и события ---------- */
 function render(){
  clearInterval(timer);
- root.innerHTML=view==='pin'?pinView():view==='home'?homeView():view==='r'?rView():view==='prog'?progView():view==='en'?enView():view==='studio'?studioView():view==='subj'?subjView():view==='genie'?genieView():view==='pgate'?pGateView():view==='setup'?setupView():view==='loading'?loadingView():view==='parent'?pView():trainView();
+ root.innerHTML=view==='pin'?pinView():view==='home'?homeView():view==='r'?rView():view==='prog'?progView():view==='en'?enView():view==='studio'?studioView():view==='subj'?subjView():view==='genie'?genieView():view==='riddles'?riddlesView():view==='pgate'?pGateView():view==='setup'?setupView():view==='loading'?loadingView():view==='parent'?pView():trainView();
  if(view==='train')bindTrain();
+ if(view==='parent'&&ONLINE&&MYRID===null){MYRID=[];rzSync()}
  if(view==='studio')bindStudio();else clearInterval(stTimer);
  if(view==='genie'){const c=document.getElementById('gchat');if(c)c.scrollTop=c.scrollHeight;const i=document.getElementById('gq');if(i&&!GN.busy&&matchMedia('(hover:hover)').matches)i.focus()}
 }
@@ -994,6 +1168,7 @@ function bindTrain(){
 root.addEventListener('input',e=>{if(e.target.dataset.size!==undefined)ST.size=+e.target.value});
 root.addEventListener('change',e=>{const t=e.target;if(t.dataset.onion!==undefined){stSave();ST.onion=t.checked?1:0;render();return}if(t.dataset.vsel){S.voice[t.dataset.vsel]=t.value;save();t.dataset.vsel==='en'?sayEn('Hello Liza!'):say('Привет, Лиза!')}if(t.dataset.vrate!==undefined){S.voice.rate=+t.value;save();say('Вот так я говорю')}});
 root.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(rzSubmit(f))return;
  if(f.id==='pform'&&ONLINE){const pc=(document.getElementById('pcode2').value||'').trim();if(!pc)return;google.script.run.withSuccessHandler(r=>{if(r&&r.ok&&r.role==='parent'){window.P_PCODE=pc;PG.msg='';view='parent';render()}else{PG.msg='Код родителя не подошёл';sfx.no();render()}}).withFailureHandler(()=>{PG.msg='Сервер не ответил';render()}).login(pc);return}
  if(f.id==='pform'){const v=(document.getElementById('pans').value||'').trim().toLowerCase().replace(/\s+/g,' ');const ok=PRIDDLES[PG.r][1].some(a=>v===a||v.replace(',','.')===a.replace(',','.'));if(ok){if(ONLINE){const pc=(document.getElementById('pcode2').value||'').trim();google.script.run.withSuccessHandler(r=>{if(r&&r.ok&&r.role==='parent'){window.P_PCODE=pc;PG.msg='';view='parent';render()}else{PG.msg='Код родителя не подошёл';sfx.no();render()}}).withFailureHandler(()=>{PG.msg='Сервер не ответил';render()}).login(pc);return}PG.msg='';view='parent';render()}else{PG.msg=v?'Неверно. Попробуйте ещё раз':'Введите ответ';sfx.no();render();const i=document.getElementById('pans');if(i)i.focus()}}
  if(f.id==='gform'){const q=document.getElementById('gq').value;if(GN.listening&&GN.dic)GN.dic.stop().catch(()=>{});genieAsk(q);return}
@@ -1002,6 +1177,7 @@ root.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
 });
 root.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(rzClick(d))return;
  if(d.vtest){d.vtest==='en'?sayEn('Hello Liza! Let\u2019s learn new words. Cat, dog, apple.'):say('Привет, Лиза! Сегодня репетиция: ра-ра-ра, начинается игра!');return}
  if(d.vtog){S.voice[d.vtog]=S.voice[d.vtog]?0:1;save();render();return}
  if(d.gtip!==undefined){const it=T.items[T.i];if(it&&GUIDE[it.k])genieSay(GUIDE[it.k]);return}
