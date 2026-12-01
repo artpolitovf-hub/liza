@@ -610,6 +610,8 @@ button,.pad,.node button,.letters button{-webkit-tap-highlight-color:transparent
 .r2col{display:grid;gap:10px}.r2ci{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:var(--sh)}.r2ci>div{flex:1;min-width:160px;display:grid}.r2ci small{color:var(--mute)}.r2ci audio{max-width:280px;height:40px}
 .r2pc .r2hbtn{width:100%;margin:6px 0 10px;font-size:18px}.r2pst{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}.r2pst span{background:#f6f3f8;border-radius:12px;padding:8px 10px;font-size:13px}.r2pst b{font:800 18px "Unbounded",sans-serif;margin-right:4px}.r2pc input{width:100%;box-sizing:border-box;border:2px solid #eee4f0;border-radius:12px;padding:9px 12px;font:600 15px Manrope,sans-serif;margin-top:4px}
 @media (max-width:900px){.r2hero{grid-template-columns:1fr}.r2h-m{grid-row:1;grid-template-columns:auto auto auto;align-items:center}.r2tiger{font-size:60px}.r2steps{grid-template-columns:repeat(2,1fr)}.r2grid{grid-template-columns:repeat(2,1fr)}.r2txt{font-size:22px}.r2hero h2{font-size:24px}.r2box{padding:18px}.r2words button{font-size:18px;padding:10px 12px}.r2scene{font-size:44px}.r2doors span{width:46px;height:46px;font-size:24px}}
+.pg-w{display:grid;gap:8px}.pg-l{display:grid;gap:6px;background:#fff;border-radius:20px;padding:12px 14px;box-shadow:var(--sh)}.card2 .pg-l{box-shadow:none;padding:0}.pg-h,.pg-r{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 1fr;gap:12px;align-items:center}.pg-h span{font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase}.pg-r{padding:6px 0;border-top:1px solid #f1ecf4}.pg-r b{font-size:14px;display:grid}.pg-r em{font-style:normal;font-size:11px;font-weight:700;color:#1a8a4e}.pg-r.bad em{color:#d9480f}.pg-r>span{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}.pg-r small{font-weight:700;font-size:12px;min-width:52px;text-align:right}.pg-b{height:8px;border-radius:5px;background:#f1ecf4;overflow:hidden}.pg-b i{display:block;height:100%}
+@media (max-width:600px){.pg-h,.pg-r{grid-template-columns:1fr 1fr;}.pg-h span:first-child{display:none}.pg-r b{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -654,7 +656,7 @@ function bootLoad(){return gs('boot').then(b=>{
   if(b.avatar)AVA_IMG=b.avatar;
   if(b.state){try{S=Object.assign(S,JSON.parse(b.state))}catch(e){}}
   SRV_TASKS=b.tasks||[];SRV_TASKS.forEach((t,i)=>{if(t.done)S.tasks[today+i]=1;else delete S.tasks[today+i]});
-  if(b.lessons)LESS=b.lessons;
+  if(b.lessons)LESS=b.lessons;if(b.prog)PROG=b.prog;
   if(b.fox){const f=b.fox,sp=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean);
    Object.assign(FOX,{league:f['Лига']||FOX.league,place:f['Место']||FOX.place,xp:f['XP']||FOX.xp,coins:f['Монеты']||FOX.coins,badge:f['Бейдж']||FOX.badge,blevel:f['Уровень бейджа']||FOX.blevel,date:f['Дата']||FOX.date,
     week:[['Отлично','g',sp(f['Отлично'])],['Всё хорошо','y',sp(f['Всё хорошо'])],['Пора исправлять','r',sp(f['Пора исправлять'])]].filter(w=>w[2].length),
@@ -911,7 +913,7 @@ function pView(){
  <label>Английский голос<select data-vsel="en">${voices('en').map(v=>`<option ${pickVoice('en')===v?'selected':''}>${esc(v.name)}</option>`).join('')||'<option>Нет английских голосов</option>'}</select></label><button class="chip" data-vtest="en">▶ Проба</button>
  <label>Скорость<select data-vrate>${[[.8,'Медленнее'],[1,'Обычно'],[1.15,'Быстрее']].map(([r,n])=>`<option value="${r}" ${S.voice.rate==r?'selected':''}>${n}</option>`).join('')}</select></label>
  <div class="vtg"><button class="chip ${S.voice.on?'on':''}" data-vtog="on">${S.voice.on?'Голос включён':'Голос выключен'}</button><button class="chip ${S.voice.hd?'on':''}" data-vtog="hd">${S.voice.hd?'HD-голос включён':'HD-голос выключен'}</button><button class="chip ${S.voice.sfx?'on':''}" data-vtog="sfx">${S.voice.sfx?'Звуки включены':'Звуки выключены'}</button></div>
- <small class="xpt">HD-голос — нейроголоса Google (Джинн, диктор, английский), одинаковые на всех устройствах. Если он выключен или недоступен, звучит голос браузера ниже.</small></div><div class="card2"><h3>Что спрашивала у джинна</h3>${S.genie.filter(x=>x.who==='q').slice(-10).reverse().map(x=>`<div class="lg2"><time>${esc(x.d)}</time><span>${esc(x.t)}</span><b></b></div>`).join('')||'<p class="hint">Пока ничего.</p>'}</div>${r2ParentCard()}${schParentCard()}${dbxParentCard()}${rzParentCard()}<div class="card2"><h3>English: трудные слова</h3>${hard.length?`<div class="hw">${hard.map(w=>`<span>${w[2]} ${esc(w[1])} <small>${esc(w[3])}</small></span>`).join('')}</div>`:'<p class="hint">Пока нет. Сюда попадут слова, на которых Лиза ошибается.</p>'}<h3 style="margin-top:18px">Лента</h3>${log}</div></div>
+ <small class="xpt">HD-голос — нейроголоса Google (Джинн, диктор, английский), одинаковые на всех устройствах. Если он выключен или недоступен, звучит голос браузера ниже.</small></div><div class="card2"><h3>Что спрашивала у джинна</h3>${S.genie.filter(x=>x.who==='q').slice(-10).reverse().map(x=>`<div class="lg2"><time>${esc(x.d)}</time><span>${esc(x.t)}</span><b></b></div>`).join('')||'<p class="hint">Пока ничего.</p>'}</div>${r2ParentCard()}${schParentCard()}${progCard(1)}${dbxParentCard()}${rzParentCard()}<div class="card2"><h3>English: трудные слова</h3>${hard.length?`<div class="hw">${hard.map(w=>`<span>${w[2]} ${esc(w[1])} <small>${esc(w[3])}</small></span>`).join('')}</div>`:'<p class="hint">Пока нет. Сюда попадут слова, на которых Лиза ошибается.</p>'}<h3 style="margin-top:18px">Лента</h3>${log}</div></div>
  <p class="note">${ONLINE?'Данные из таблицы «Портал Лизы», общие для всех устройств.':'Прототип: статистика берётся из этого браузера. В настоящем портале она общая для всех устройств.'}</p></main></div>`}
 
 /* ---------- студия: рисовалка и мультики ---------- */
@@ -1722,7 +1724,7 @@ function gmClick(d){if(view!=='studio'||MV.tab!=='games')return false;
 
 
 /* ---------- уроки Фоксфорда: расписание, напоминания, мотивация ---------- */
-let LESS=[];S.sch=S.sch||{};S.sch.att=S.sch.att||{};S.sch.hw=S.sch.hw||{};S.sch.rem=S.sch.rem||{};S.sch.wk=S.sch.wk||{};
+let LESS=[],PROG=null;S.sch=S.sch||{};S.sch.att=S.sch.att||{};S.sch.hw=S.sch.hw||{};S.sch.rem=S.sch.rem||{};S.sch.wk=S.sch.wk||{};
 const FOXCAL='https:/'+'/foxford.ru/elementary/dashboard/calendar';
 const SUBJ_E={'Математика':'🔢','Русский язык':'🔤','Литературное чтение':'📖','Окружающий мир':'🌍','Английский язык':'🇬🇧','Изо':'🎨','Музыка':'🎵','Технология':'✂️','Физическая культура':'🤸'};
 const SUBJ_C={'Математика':'#1c7ed6','Русский язык':'#e8590c','Литературное чтение':'#ae3ec9','Окружающий мир':'#2f9e44','Английский язык':'#3d5afe','Изо':'#f06595','Музыка':'#7048e8','Технология':'#f08c00','Физическая культура':'#12b886'};
@@ -1755,7 +1757,13 @@ function schoolView(){const W=lWeek(),td=lToday(),sel=SCH.day||(W.includes(td)?t
  <div class="sch-days">${W.map((d,i)=>`<button class="${d===sel?'on':''} ${lDayStar(d)?'star':''}" data-lday="${d}"><b>${['Пн','Вт','Ср','Чт','Пт'][i]}</b><small>${+d.slice(8)}.${d.slice(5,7)}</small>${lDayStar(d)?'<i>⭐</i>':''}</button>`).join('')}</div>
  <div class="sch-list">${L.length?L.map(l=>{const ok=S.sch.att[lKey(l)],st=lState(l);return `<div class="sch-i ${l.core?'':'opt'} ${ok?'ok':''} st-${st}" style="--c:${SUBJ_C[l.subj]||'#868e96'}"><span class="sch-t">${l.s?`${l.s}<small>${l.e||''}</small>`:'—'}</span><span class="sch-e">${SUBJ_E[l.subj]||'✨'}</span><div><b>${esc(l.subj)}${l.n?` · урок ${esc(l.n)}`:''}</b><small>${esc(l.t)}${l.k&&l.k!=='онлайн'?' · '+esc(l.k):''}${l.core?'':' · по желанию'}</small></div>${st==='live'?`<a class="go sm" href="${FOXCAL}" target="_blank" rel="noopener">Войти ↗</a>`:''}<button class="sch-ck ${ok?'on':''}" data-latt="${esc(lKey(l))}" aria-label="Отметить урок">${ok?'✓':''}</button></div>`}).join(''):'<p class="hint">В этот день уроков нет — отдыхай! 🌴</p>'}</div>
  ${Object.keys(subj).length?`<div class="sec"><h2>Мои предметы на неделе</h2></div><div class="sch-sub">${Object.entries(subj).map(([k,[a,b]])=>`<div style="--c:${SUBJ_C[k]||'#3d5afe'}"><span>${SUBJ_E[k]||'📚'}</span><b>${esc(k)}</b><div class="sch-bar"><i style="width:${a/b*100}%"></i></div><small>${a}/${b}</small></div>`).join('')}</div>`:''}
+ ${progCard(0)}
  ${LESS.length?'':'<p class="hint">Расписание появится, когда папа обновит данные из Фоксфорда.</p>'}</div>`,'school')}
+function progCard(par){if(!PROG||!PROG.rows||!PROG.rows.length)return '';const R=PROG.rows.filter(r=>par||r.sch).filter(r=>r.an||r.tn);const bad=r=>/внимание|низкая/i.test(r.st);if(par)R.sort((a,b)=>bad(b)-bad(a));
+ const bar=(a,n,c)=>n?`<div class="pg-b"><i style="width:${Math.round(a/n*100)}%;background:${c}"></i></div><small>${a} из ${n}</small>`:'<div class="pg-b"></div><small>—</small>';
+ const ta=R.reduce((s,r)=>s+r.t,0),tn=R.reduce((s,r)=>s+r.tn,0);
+ return `<div class="${par?'card2':'pg-w'}"><${par?'h3':'div class="sec"><h2'}>${par?'Успеваемость в Фоксфорде':'Мои успехи в Фоксфорде'}</${par?'h3':'h2></div'}><p class="xpt">За ${esc(PROG.per||'7 дней')} · обновлено ${esc(PROG.at.slice(8,10)+'.'+PROG.at.slice(5,7)+' '+PROG.at.slice(11))}${tn?` · решено задач: <b>${ta} из ${tn}</b>`:''}</p>
+ <div class="pg-l"><div class="pg-h"><span></span><span>Уроки</span><span>Задачи</span></div>${R.map(r=>`<div class="pg-r ${bad(r)?'bad':''}"><b>${esc(r.c.replace(/^Школьн(ый|ая|ое) /,'').replace(/^./,x=>x.toUpperCase()))}${r.st?`<em>${esc(r.st)}</em>`:''}</b><span>${bar(r.a,r.an,'#3d5afe')}</span><span>${bar(r.t,r.tn,'#1fb36b')}</span></div>`).join('')}</div></div>`}
 let SCH={day:null};
 function schClick(d){if(d.latt){const l=LESS.find(x=>lKey(x)===d.latt);if(l)lMark(l);return true}
  if(d.lhw){S.sch.hw[d.lhw]=1;addStar(2,'school');sfx.great();confetti();speak('Домашка сделана! Горжусь тобой!',{kind:'genie'});save();render();return true}
