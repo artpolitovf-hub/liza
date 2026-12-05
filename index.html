@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<script>(function(){var Q=[],sent=0;window.__ERRQ=Q;function add(m){m=String(m).slice(0,300);if(/ResizeObserver|Script error|NotAllowedError|AbortError/.test(m))return;Q.push(m);if(window.__errSend&&sent<5){sent++;try{window.__errSend(m)}catch(_){}}if(window.__errShow){try{window.__errShow()}catch(_){}}}window.__errAdd=add;window.addEventListener('error',function(e){add((e.message||'?')+(e.lineno?' @'+e.lineno+':'+e.colno:''))});window.addEventListener('unhandledrejection',function(e){var r=e.reason;add('promise: '+(r&&(r.message||r)||r))})})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f3ef">
 <meta name="mobile-web-app-capable" content="yes">
@@ -649,12 +650,16 @@ const SRV_TODAY=()=>{const d=new Date();return String(d.getDate()).padStart(2,"0
 var saveT=null,SRV_TASKS=null,SETMSG='';
 const gsAs=(code,fn,...args)=>new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>{if(code===window.P_CODE&&/AUTH:/.test(e&&e.message||e)){try{localStorage.removeItem('pcode')}catch(_){}}rej(e)}).call(code,fn,args));
 const gs=(fn,...args)=>gsAs(window.P_CODE,fn,...args);
-const save=()=>{try{localStorage.setItem('liza',JSON.stringify(S))}catch(e){}if(ONLINE&&window.P_CODE){clearTimeout(saveT);saveT=setTimeout(()=>{if(S.log&&S.log.length>200)S.log=S.log.slice(-200);gs('saveState',JSON.stringify(S)).catch(()=>{})},1200)}};
+const save=()=>{try{localStorage.setItem('liza',JSON.stringify(S))}catch(e){}if(ONLINE&&window.P_USER&&window.LZ_READY){clearTimeout(saveT);saveT=setTimeout(()=>{if(S.log&&S.log.length>200)S.log=S.log.slice(-200);gs('saveState',JSON.stringify(S)).catch(()=>{})},1200)}};
 function onlineStart(c){if(c===undefined){c='';try{c=localStorage.getItem('pcode')||''}catch(_){}}
  google.script.run.withSuccessHandler(r=>{if(!r||!r.ok){try{localStorage.removeItem('pcode')}catch(_){}if(c)return onlineStart('');SETMSG='Вход не настроен. Нужна строка с ролью child в листе «Доступ»';view='setup';render();return}window.P_CODE=c;window.P_USER=r;bootLoad()}).withFailureHandler(e=>{SETMSG='Сервер не ответил. Проверьте интернет';view='setup';render()}).login(c)}
+const mergeSt=(a,b)=>{if(Array.isArray(a)&&Array.isArray(b))return b.length>a.length?b:a;if(a&&b&&typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)&&!Array.isArray(b)){const o=Object.assign({},a);for(const k in b)o[k]=(k in a)?mergeSt(a[k],b[k]):b[k];return o}if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);return a===undefined?b:a};
+function errHook(){window.__errSend=m=>gs('log','Ошибка страницы',0,m).catch(()=>{});(window.__ERRQ||[]).slice(0,5).forEach(m=>window.__errSend(m));window.__errShow=()=>{if(!window.P_USER||window.P_USER.role!=='parent'||!document.body)return;let b=document.getElementById('perr');if(!b){b=document.createElement('div');b.id='perr';b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#fee4e2;color:#b42318;border:1px solid #fda29b;border-radius:12px;padding:8px 12px;font:12px/1.4 monospace;white-space:pre-wrap;max-height:40vh;overflow:auto;cursor:pointer';b.title='Скрыть';b.onclick=()=>b.remove();document.body.appendChild(b)}b.textContent='Ошибка (пришлите снимок): '+(window.__ERRQ||[]).slice(-3).join(' | ')};if((window.__ERRQ||[]).length)window.__errShow()}
 function bootLoad(){return gs('boot').then(b=>{
   if(b.avatar)AVA_IMG=b.avatar;
-  if(b.state){try{S=Object.assign(S,JSON.parse(b.state))}catch(e){}}
+  let sv=null;if(b.state){try{sv=JSON.parse(b.state)}catch(e){}}
+  const first=!S._sync;if(sv)S=first?mergeSt(sv,S):Object.assign(S,sv);S._sync=1;window.LZ_READY=1;if(first||!sv)save();
+  errHook();
   SRV_TASKS=b.tasks||[];SRV_TASKS.forEach((t,i)=>{if(t.done)S.tasks[today+i]=1;else delete S.tasks[today+i]});
   if(b.lessons)LESS=b.lessons;if(b.prog)PROG=b.prog;
   if(b.fox){const f=b.fox,sp=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean);
@@ -667,7 +672,7 @@ function setupView(){return `<div class="gate"><div class="gwrap"><div class="gl
 function loadingView(){return `<div class="gate"><div class="gcard" style="min-width:260px"><p class="gq">Загружаю…</p><p class="hint">Секунду, достаю твои аплодисменты</p></div></div>`}
 
 const tasksAll=()=>SRV_TASKS?SRV_TASKS.map(t=>[t.subj+(t.date&&t.date!==SRV_TODAY()?' · '+t.date:''),t.text,t.color,t.subj==='Звук Р'&&/Тренировк/i.test(t.text)?'r':'',t.row]):BASE_TASKS.concat((S.ptasks||[]).map(x=>[x[0],x[1],"#3d5afe",""]));
-const addStar=(n,what)=>{if(ONLINE&&window.P_CODE)gs('log',what,n).catch(()=>{});(S.log=S.log||[]).push({t:Date.now(),w:what,n});if(S.log.length>300)S.log.shift();S.stars+=n;S.days[today]=(S.days[today]||0)+n;S.done[what]=(S.done[what]||0)+1;save()};
+const addStar=(n,what)=>{if(ONLINE&&window.P_USER)gs('log',what,n).catch(()=>{});(S.log=S.log||[]).push({t:Date.now(),w:what,n});if(S.log.length>300)S.log.shift();S.stars+=n;S.days[today]=(S.days[today]||0)+n;S.done[what]=(S.done[what]||0)+1;save()};
 let view='pin',pinIn='',T=null,timer=null;
 const root=document.getElementById('root');
 
@@ -1869,7 +1874,7 @@ function albumView(){S.alb=S.alb||{};S.alb.albums=S.alb.albums||[];if(AL.list===
  const chips=[['all','Все',all.length,'🖼️'],['fav','Избранное',all.filter(x=>x.fav).length,'❤️'],['video','Видео',all.filter(x=>x.kind==='video').length,'🎬'],...S.alb.albums.map(a=>[a.n,a.n,cnt(a.n),a.e])];
  const card=(q,i)=>{const sel=AL.sel.indexOf(q.id);return `<button class="alc ${sel>=0?'sel':''}" data-alopen="${q.id}" style="--r:${((i*37)%5-2)*.6}deg">${q.thumb?`<img src="${q.thumb}" alt="" loading="lazy">`:`<span class="alph">${q.kind==='video'?'🎬':'📷'}</span>`}${q.kind==='video'?'<span class="alv">▶</span>':''}${q.fav?'<span class="alf">❤️</span>':''}${sel>=0?`<span class="alsn">${sel+1}</span>`:''}<em>${esc(q.cap||'')}</em></button>`};
  return shell(`${topbar()}<div class="alw"><section class="alh"><div class="alh-t"><span class="kick">Фотоальбом</span><h2>Мои фото и видео</h2><p>${all.length} ${plural(all.length,'файл','файла','файлов')} · ${AL.dbx===true?'хранятся в Dropbox ☁️':'хранятся в облаке ☁️'}</p></div>
-  <div class="alh-a"><label class="go alup">＋ Фото и видео<input id="alin" type="file" accept="image/*,video/*" multiple hidden></label><button class="chip ${AL.mode==='collage'?'on':''}" data-almode="collage">🧩 Коллаж</button><button class="chip" data-alshow ${L.filter(q=>q.kind==='photo').length?'':'disabled'}>▶ Слайд-шоу</button></div></section>
+  <div class="alh-a"><label class="go alup">＋ Фото и видео<input id="alin" type="file" accept="image/${'*'},video/${'*'}" multiple hidden></label><button class="chip ${AL.mode==='collage'?'on':''}" data-almode="collage">🧩 Коллаж</button><button class="chip" data-alshow ${L.filter(q=>q.kind==='photo').length?'':'disabled'}>▶ Слайд-шоу</button></div></section>
  ${AL.up?`<div class="alprog"><b>Загружаю ${AL.up.i} из ${AL.up.n}…</b><div><i style="width:${AL.up.i/AL.up.n*100}%"></i></div></div>`:''}${AL.msg?`<p class="nbtoast">${esc(AL.msg)}</p>`:''}
  <div class="alchips">${chips.map(([k,n,c,e])=>`<button class="${AL.f===k?'on':''}" data-alf="${esc(k)}"><span>${e}</span>${esc(n)}<small>${c}</small></button>`).join('')}<button class="add" data-alnew>＋ Альбом</button></div>
  ${AL.mode==='collage'?`<div class="albar"><b>🧩 Выбери от 2 до 6 фото для коллажа</b><span>Выбрано: ${AL.sel.length}</span><button class="go sm" data-almake ${AL.sel.length>=2?'':'disabled'}>Собрать коллаж →</button><button class="chip" data-almode="grid">Отмена</button></div>`:''}
