@@ -73,3 +73,30 @@ document.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse'||
 document.addEventListener('pointerout',function(e){if(GM.hov&&!(e.relatedTarget&&GM.hov.contains(e.relatedTarget)))GM.hov=null});
 /* истории: GM.story(key,i,text) — говорит один раз за открытие игры */
 GM.told={};GM.story=function(k,t){if(GM.told[k]||!t)return;GM.told[k]=1;GM.sq=k;var n=0;function w(){if(GM.sq!==k)return;if(document.querySelector('#gmov:not([hidden]),#ov:not([hidden])')&&n++<240){setTimeout(w,500);return}setTimeout(function(){if(GM.sq===k)GM.say(t)},350)}setTimeout(w,60)};
+/* ---------- Фоновая музыка (своя, генерируется на ходу) и переключатели 🎵 / 🗣️ ---------- */
+GM.MOOD={blocks:[62,100,'square'],'2048':[65,84,'triangle'],boxes:[60,80,'triangle'],golf:[67,88,'triangle'],hockey:[64,112,'square'],pong:[62,108,'square'],trails:[57,116,'sawtooth'],four:[60,90,'triangle'],dots:[65,84,'sine'],reversi:[57,76,'sine'],five:[62,80,'sine']};
+GM.M={on:false,ac:null,t:0,step:0,iv:0};
+GM.mOn=function(){try{return localStorage.getItem('ar-music')!=='0'}catch(e){return true}};
+GM.game=(location.pathname.split('/').pop()||'').replace('.html','');
+GM.mStart=function(){var M=GM.M;if(M.on||!GM.mOn()||document.hidden)return;try{M.ac=M.ac||new (window.AudioContext||window.webkitAudioContext)();if(M.ac.state==='suspended')M.ac.resume();
+ M.g=M.g||(function(){var g=M.ac.createGain();g.gain.value=.5;var f=M.ac.createBiquadFilter();f.type='lowpass';f.frequency.value=2600;g.connect(f);f.connect(M.ac.destination);return g})();
+ M.on=true;M.t=M.ac.currentTime+.1;M.step=0;M.iv=setInterval(GM.mTick,90)}catch(e){}};
+GM.mStop=function(){var M=GM.M;M.on=false;clearInterval(M.iv)};
+GM.mNote=function(midi,t,d,type,vol){var M=GM.M,o=M.ac.createOscillator(),g=M.ac.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(midi-69)/12);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.04,d/4));g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(M.g);o.start(t);o.stop(t+d+.05)};
+GM.mTick=function(){var M=GM.M;if(!M.on)return;var mo=GM.MOOD[GM.game]||[62,90,'triangle'],root=mo[0],e8=60/mo[1]/2,PR=[[0,4,7],[9,12,16],[5,9,12],[7,11,14]],PEN=[0,2,4,7,9,12,14,16];
+ while(M.t<M.ac.currentTime+.4){var bar=Math.floor(M.step/8)%4,ch=PR[bar],s=M.step%8;
+  if(s===0){ch.forEach(function(n){GM.mNote(root-12+n,M.t,e8*8,'sine',.022)});GM.mNote(root-24+ch[0],M.t,e8*3,'triangle',.05)}
+  if(s===4)GM.mNote(root-24+ch[0]+(bar%2?7:0),M.t,e8*3,'triangle',.04);
+  var rnd=Math.sin(M.step*12.9898+GM.game.length*78.233)*43758.5453;rnd-=Math.floor(rnd);
+  if(s%2===0||rnd>.55){var n=s%2===0?ch[(s/2)%3]:PEN[Math.floor(rnd*PEN.length)];GM.mNote(root+n,M.t,e8*1.6,mo[2],mo[2]==='sine'?.03:mo[2]==='triangle'?.028:.012)}
+  M.t+=e8;M.step++}};
+document.addEventListener('pointerdown',function(){GM.mStart()},true);
+document.addEventListener('keydown',function(){GM.mStart()},true);
+document.addEventListener('visibilitychange',function(){if(document.hidden)GM.mStop();else if(GM.M.ac)GM.mStart()});
+GM.tbar=function(){var t=document.querySelector('body>.top');if(!t){t=document.createElement('div');t.className='top gm-own';document.body.appendChild(t)}if(t.querySelector('.gm-tg'))return;var inner=false;
+ function mk(id,ic,off,ti){var b=document.createElement('button');b.className='gm-tg'+(inner?' btn':'');b.id=id;b.title=ti;b.textContent=ic;if(off)b.classList.add('off');t.insertBefore(b,t.firstChild);return b}
+ var v=mk('gmv','🗣️',!GM.V(),'Голос Звёздика'),m=mk('gmm','🎵',!GM.mOn(),'Музыка');
+ m.onclick=function(e){e.stopPropagation();var on=!GM.mOn();try{localStorage.setItem('ar-music',on?'1':'0')}catch(_){}m.classList.toggle('off',!on);if(on)GM.mStart();else GM.mStop();m.blur()};
+ v.onclick=function(e){e.stopPropagation();var on=!GM.V();try{localStorage.setItem('ar-voice',on?'1':'0')}catch(_){}v.classList.toggle('off',!on);if(on)GM.say('Я снова с тобой!');else try{speechSynthesis.cancel()}catch(_){}v.blur()}};
+document.addEventListener('DOMContentLoaded',GM.tbar);
