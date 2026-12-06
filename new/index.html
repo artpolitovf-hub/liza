@@ -2889,7 +2889,7 @@ function stop(){tm.forEach(clearTimeout);tm=[];live=0;busy=0}
 function dots(){var d=el('lgdots');if(!d)return;var h='';for(var k=0;k<goal;k++)h+='<i class="'+(k<prog?'lg-on':'')+'"></i>';d.innerHTML=h}
 function setP(n){prog=n;dots()}
 function msg(t){var m=el('lgmsg');if(!m)return;m.textContent=t;m.classList.add('lg-on');clearTimeout(msg.t);msg.t=setTimeout(function(){m.classList.remove('lg-on')},1600)}
-function win(){stop();fan();el('lgwt').textContent=AD?'Добро пожаловать в кабинет!':V[cur].w;el('lgwin').classList.add('lg-on');try{confetti()}catch(e){}setTimeout(function(){try{speak(AD?'Получилось! Добро пожаловать!':'Ура, получилось! Дверь открыта!',{rate:.95})}catch(e){}},500);
+function win(){stop();fan();el('lgwt').textContent=AD?'Добро пожаловать в кабинет!':V[cur].w;el('lgwin').classList.add('lg-on');try{confetti()}catch(e){}window.__hiSaid=1;setTimeout(function(){var t=AD?'Получилось! Добро пожаловать!':'Ура, получилось! Привет, Лиза! С чего начнём?';try{if(typeof genieSay==='function'&&!AD)genieSay(t);else speak(t,{kind:'genie'})}catch(e){}},500);
  setTimeout(function(){if(el('lgwin')&&view==='pin'){view=AD===2?'friend':AD?'parent':'home';AD=0;render()}},3200)}
 function wrong(t){oops();var s=el('lgst');s.classList.remove('lg-shake');void s.offsetWidth;s.classList.add('lg-shake');msg(t)}
 function playSeq(){busy=1;pos=0;if(E.reset)E.reset();setP(0);msg('Слушай…');seq.forEach(function(i,k){later(function(){E.show(i);E.snd(i)},700+k*650)});later(function(){busy=0;if(E.home)E.home();msg('Теперь ты!')},700+seq.length*650+200)}
