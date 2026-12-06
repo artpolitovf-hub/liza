@@ -3,6 +3,7 @@ var WKS={c:{th:0,st:'🌟'},busy:0};
 var WKTH=[['Праздник','linear-gradient(135deg,#ff2e6e,#ff8a3d)','🎉🎈✨'],['Небо','linear-gradient(160deg,#3d8bff,#7b3dff)','⭐🌙✨'],['Лето','linear-gradient(160deg,#ffd84d,#1fb36b)','🌻🦋☀️'],['Море','linear-gradient(160deg,#3ddcff,#3d8bff)','🐠🌊🐚'],['Сладости','linear-gradient(135deg,#ffb3d9,#c9a7ff)','🍭🧁🍬'],['Зима','linear-gradient(160deg,#dff3ff,#9cc9ff)','❄️⛄🎄'],['Лес','linear-gradient(160deg,#9be15d,#00b09b)','🌲🍄🦊'],['Космос','linear-gradient(160deg,#241a3d,#7b3dff)','🚀🪐🌟']];
 var WKST=['🌟','❤️','🦄','🐱','🐶','🌈','🎁','🌸','🍰','🎨','🏆','😘','🤗','👑','🦋','🎵'];
 var WKG=[['blocks','Блокопад','🧱','очков'],['2048','2048','🔢','очков'],['boxes','Ящики','📦','уровней']];
+function wkFem(n){n=String(n||'');return !/^(Папа|Пап|Дедушка|Деда|Дед|Дядя|Дядюшка)/i.test(n)&&/[ая]$/.test(n)&&!/(Илья|Никита|Саша|Миша|Женя|Ваня|Петя|Дима|Лёша|Коля|Вова)$/.test(n)}
 function wkOf(n){return /[гкхжшчщ]а$/.test(n)?n.slice(0,-1)+'и':crF(n,'ы')}
 function wkStart(t){var d=new Date(t||Date.now());d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
 function wkKey(){var d=new Date(wkStart());return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
@@ -13,15 +14,15 @@ function wkThis(x){return +String(x.id).slice(0,13)>=wkStart()}
 function wkRole(n){var m=(CR.mem||[]).find(function(z){return z.name===n});return m?m.role:''}
 /* --- открытки --- */
 function wkCardFace(c,t,from,big){var th=WKTH[c.th]||WKTH[0];
- return '<div class="wk-cf'+(big?' wk-big':'')+'" style="background:'+th[1]+'"><span class="wk-dec">'+th[2]+'</span><span class="wk-st">'+esc(c.st||'🌟')+'</span>'+(t?'<p>'+esc(t)+'</p>':'')+(from?'<small>от '+esc(wkOf(from))+'</small>':'')+'</div>'}
+ return '<div class="wk-cf'+(big?' wk-big':'')+(c.ph?' wk-ph':'')+'" style="background:'+(c.ph?'linear-gradient(transparent 45%,rgba(0,0,0,.55)),url('+c.ph+') center/cover,':'')+th[1]+'"><span class="wk-dec">'+th[2]+'</span><span class="wk-st">'+esc(c.st||'🌟')+'</span>'+(t?'<p>'+esc(t)+'</p>':'')+(from?'<small>от '+esc(wkOf(from))+'</small>':'')+'</div>'}
 function wkCardMini(x){return '<button class="wk-mini" data-wkshow="'+x.id+'">'+wkCardFace(x.data.card,x.t,'',0)+'</button>'}
 function wkModal(html){var m=document.getElementById('wkm');if(!m){m=document.createElement('div');m.id='wkm';m.className='lv-inv wk-m';document.body.appendChild(m);
-  m.addEventListener('click',function(e){if(e.target===m){m.remove();return}var b=e.target.closest('button');if(b)wkClick(b.dataset)})}m.innerHTML='<div class="lv-invb wk-mb">'+html+'</div>';return m}
+  m.addEventListener('click',function(e){if(e.target===m){m.remove();return}var b=e.target.closest('button');if(b)x2Click(b.dataset)})}m.innerHTML='<div class="lv-invb wk-mb">'+html+'</div>';return m}
 function wkCardEd(){var o=crOther(),c=WKS.c,i=document.getElementById('wkt'),t=i?i.value:(WKS.t||'');
  var m=wkModal('<b>💌 Открытка для '+esc(wkOf(o))+'</b><div id="wkprev">'+wkCardFace(c,t,crMe(),1)+'</div>'
   +'<div class="wk-row">'+WKTH.map(function(h,k){return '<button class="wk-th'+(c.th===k?' on':'')+'" style="background:'+h[1]+'" data-wkth="'+k+'" title="'+h[0]+'"></button>'}).join('')+'</div>'
   +'<div class="wk-row">'+WKST.map(function(s){return '<button class="wk-sti'+(c.st===s?' on':'')+'" data-wkst="'+s+'">'+s+'</button>'}).join('')+'</div>'
-  +'<input id="wkt" maxlength="120" placeholder="Что написать? Например: «Ты лучшая!»" value="'+esc(t)+'">'
+  +'<div class="wk-row"><button class="b3" data-wkcph="1">📷 '+(c.ph?'Другое фото':'Добавить фото')+'</button>'+(c.ph?'<button class="b3" data-wkcphx="1">Убрать фото</button>':'')+'</div>'+'<input id="wkt" maxlength="120" placeholder="Что написать? Например: «Ты лучшая!»" value="'+esc(t)+'">'
   +'<div class="du-gb"><button class="b1" data-wksend="1">Отправить</button><button class="b3" data-wkclose="1">Отмена</button></div>');
  var inp=document.getElementById('wkt');inp.oninput=function(){WKS.t=inp.value;document.getElementById('wkprev').innerHTML=wkCardFace(WKS.c,inp.value,crMe(),1)}}
 function wkShow(id){var x=CR.feed.find(function(y){return y.id===id});if(!x||!x.data||!x.data.card)return;
@@ -55,9 +56,11 @@ function wkClick(d){
  if(d.wknew){WKS.t='';wkCardEd();return true}
  if(d.wkth!==undefined&&d.wkth!==''){WKS.c.th=+d.wkth;wkCardEd();return true}
  if(d.wkst){WKS.c.st=d.wkst;wkCardEd();return true}
+ if(d.wkcph){var i0=document.getElementById('wkt');WKS.t=i0?i0.value:WKS.t;wkCardPhoto();return true}
+ if(d.wkcphx){WKS.c.ph=null;var i1=document.getElementById('wkt');WKS.t=i1?i1.value:WKS.t;wkCardEd();return true}
  if(d.wkclose){var m=document.getElementById('wkm');if(m)m.remove();return true}
  if(d.wkshow){wkShow(d.wkshow);return true}
- if(d.wksend){var i=document.getElementById('wkt'),t=(i&&i.value||'').trim(),c={th:WKS.c.th,st:WKS.c.st},m=document.getElementById('wkm');if(m)m.remove();WKS.t='';
+ if(d.wksend){var i=document.getElementById('wkt'),t=(i&&i.value||'').trim(),c={th:WKS.c.th,st:WKS.c.st};if(WKS.c.ph)c.ph=WKS.c.ph;WKS.c.ph=null,m=document.getElementById('wkm');if(m)m.remove();WKS.t='';
   crPost(crOther(),'msg',t,{card:c}).then(function(){try{sfx.great();toast2('Открытка отправлена!')}catch(_){}crRefresh()}).catch(function(){try{toast2('Не отправилось, попробуй ещё раз')}catch(_){}});return true}
  if(d.wkplay){AR.open=d.wkplay;view='arcade';render();scrollTo(0,0);return true}
  return false}
@@ -66,7 +69,7 @@ function wkClick(d){
 WKS.col='#241a3d';WKS.sz=5;WKS.fb='';WKS.play=0;
 function wkFrames(o){var L=CR.feed.filter(function(x){return x.k==='turn'&&x.data&&x.data.fb&&crPair(x,o)}),cur=WKS.fbNew&&WKS.fbFor===o?WKS.fbNew:(L.length?L[L.length-1].data.fb:'');return {id:cur,F:L.filter(function(x){return x.data.fb===cur})}}
 function wkFlip(o){if(CR.off||!o)return '';var r=wkFrames(o),F=r.F,last=F[F.length-1];
- var who=!F.length?'Нарисуй первый кадр, а '+esc(o)+' нарисует следующий. Чуть-чуть меняй картинку, и она оживёт!':last.from===crMe()?'Ждём кадр от '+esc(wkOf(o))+'. Можно добавить ещё свой.':esc(last.from)+' добавила кадр, твоя очередь!';
+ var who=!F.length?'Нарисуй первый кадр, а '+esc(o)+' нарисует следующий. Чуть-чуть меняй картинку, и она оживёт!':last.from===crMe()?'Ждём кадр от '+esc(wkOf(o))+'. Можно добавить ещё свой.':esc(last.from)+(wkFem(last.from)?' добавила':' добавил')+' кадр, твоя очередь!';
  return '<section class="cr-card wk-fb"><div class="cr-h"><b>🎬 Мультик по очереди</b><span class="cr-mute">'+(F.length?F.length+' '+plural(F.length,'кадр','кадра','кадров'):'новый мультик')+'</span></div><p class="cr-who">'+who+'</p>'
   +(F.length?'<div class="wk-fbp"><canvas id="wkfp" width="480" height="300"></canvas><div class="wk-strip">'+F.map(function(x,i){return '<img src="'+x.data.img+'" alt="кадр '+(i+1)+'" title="'+esc(x.from)+'">'}).join('')+'</div><div class="du-gb"><button class="b2" data-wkplay2="1">'+(WKS.play?'⏸ Стоп':'▶ Смотреть мультик')+'</button>'+(F.length>=2?(FRM?'<small class="cr-mute">Лиза может сохранить мультик к себе</small>':'<button class="b3" data-wkfbsave="1">💾 В мои мультики</button>'):'')+'</div></div>':'')
   +'<div class="wk-fbe"><img id="wkon" alt="">'+'<canvas id="wkfc" width="480" height="300"></canvas></div>'
@@ -118,7 +121,7 @@ function wkGWatch(){clearInterval(WKS.gw);var was=0;WKS.gw=setInterval(function(
   if(s!=null&&(t==='maze'||s>0)){var me=crMe(),b=wkGRes(WKS.gp.gid)[me],lo=t==='maze';if(b==null||(lo?s<b:s>b)){var to=WKS.gp.from===me?'':WKS.gp.from;crPost(to||crOther(),'result','',{gid:WKS.gp.gid,s:s,low:lo?1:0}).then(function(){try{toast2('Новый рекорд: '+s+(lo?' сек':'')+'!')}catch(_){}}).catch(function(){})}}}},300)}
 function wkGuestView(){var c=GM.cfg,x=CR.feed.find(function(y){return y.id===WKS.gp.id});c.type=c.type||'catch';
  var stat=GM.play?(c.type==='quiz'?'Отвечай на вопросы!':c.type==='maze'?'Жизни: <span id="glf">'+'❤️'.repeat(GM.life)+'</span>':'Очки: <span id="gsc">'+GM.score+'</span> · Жизни: <span id="glf">'+'❤️'.repeat(GM.life)+'</span>'):(GM.msg?esc(GM.msg):'');
- return '<div class="gm2 wk-gp"><div class="gm2-bar"><div><h1>'+esc(c.hero||'🎮')+' '+esc(c.n||'Игра')+'</h1><small>Игру сделал'+(x&&/а$/.test(x.from)?'а':'')+' '+esc(x?x.from:'')+'. '+(x?'Рекорды: '+wkGLine(x):'')+'</small></div><span class="sp"></span><button class="chip" data-wkgpx="1">← Назад</button></div>'
+ return '<div class="gm2 wk-gp"><div class="gm2-bar"><div><h1>'+esc(c.hero||'🎮')+' '+esc(c.n||'Игра')+'</h1><small>Игру сделал'+(x&&wkFem(x.from)?'а':'')+' '+esc(x?x.from:'')+'. '+(x?'Рекорды: '+wkGLine(x):'')+'</small></div><span class="sp"></span><button class="chip" data-wkgpx="1">← Назад</button></div>'
   +'<div class="gm2-mid"><div class="gm2-cv" id="gm2cv"><canvas id="gcv" width="'+MW+'" height="'+MH+'"></canvas><div class="gm2-q" id="gm2q"'+(GM2.q?'':' hidden')+'>'+gm2QHtml()+'</div></div>'
   +'<div class="gm2-ctl">'+(GM.play?'<button class="go" data-gstop>Стоп</button>':'<button class="go" data-gplay>Играть</button>')+'<b class="gsc">'+stat+'</b></div>'
   +(c.type==='maze'&&GM.play?'<div class="gpad"><button data-gmv="-1:0">▲</button><div><button data-gmv="0:-1">◀</button><button data-gmv="1:0">▼</button><button data-gmv="0:1">▶</button></div></div>':'')
@@ -132,3 +135,30 @@ function wkGClick(d){
  if(d.go&&WKS.gp){WKS.gp=null;clearInterval(WKS.gw)}
  return false}
 (function(){var _x=x2Click;x2Click=function(d){return wkGClick(d)||_x(d)}})();
+/* --- фото из альбома Лизы везде: общий выбор фото --- */
+function wkAlbumEnsure(){try{if(typeof AL!=='undefined'&&AL.list==null&&ONLINE&&!AL.ld&&(!FRM||wkRole(FR.name)==='parent')){AL.ld=1;alLoad()}}catch(e){}}
+(function chk(){setTimeout(function(){if(window.LZ_READY||FRM)wkAlbumEnsure();if(typeof AL==='undefined'||AL.list==null)chk()},4000)})();
+function wkPhotos(){return (typeof AL!=='undefined'&&AL.list||[]).filter(function(it){return it.kind!=='video'&&it.thumb})}
+function wkAlbumPick(cb,dev){WKS.pkcb=cb;WKS.pkdev=dev||null;WKS.pkal=WKS.pkal||'';wkAlbumEnsure();wkPickDraw()}
+function wkPickDraw(){var P=wkPhotos(),als={};P.forEach(function(it){if(it.album)als[it.album]=1});var L=P.filter(function(it){return !WKS.pkal||it.album===WKS.pkal});
+ wkModal('<b>📷 Выбери фото</b><div class="wk-row">'+['',].concat(Object.keys(als)).map(function(a){return '<button class="wk-chip'+(WKS.pkal===a?' on':'')+'" data-wkpkal="'+esc(a)+'">'+(a?esc(a):'Все')+'</button>'}).join('')+'</div>'
+  +(L.length?'<div class="wk-pkg">'+L.slice(0,60).map(function(it){return '<button data-wkpk="'+esc(it.id)+'"><img src="'+it.thumb+'" alt=""></button>'}).join('')+'</div>':'<p class="cr-mute">'+(typeof AL!=='undefined'&&AL.list==null?'Загружаю альбом…':'В альбоме пока нет фото')+'</p>')
+  +'<div class="du-gb">'+(WKS.pkdev?'<button class="b2" data-wkpkdev="1">📱 С устройства</button>':'')+'<button class="b3" data-wkclose="1">Отмена</button></div>');
+ if(typeof AL!=='undefined'&&AL.list==null)setTimeout(function(){if(document.getElementById('wkm')&&WKS.pkcb)wkPickDraw()},2500)}
+function wkShrink(data,max,q){return new Promise(function(ok,no){var im=new Image();im.onload=function(){var k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',q||.72))};im.onerror=no;im.src=data})}
+function wkPickClick(d){
+ if(d.wkpick){var key=d.wkpick;wkAlbumPick(function(it){var o={};o[key]=String(it.id);x2Click(o)});return true}
+ if(d.wkpkal!==undefined&&d.wkpkal!==null&&'wkpkal' in d){WKS.pkal=d.wkpkal;wkPickDraw();return true}
+ if(d.wkpk){var it=wkPhotos().find(function(x){return String(x.id)===d.wkpk}),cb=WKS.pkcb,m=document.getElementById('wkm');if(m)m.remove();WKS.pkcb=null;if(it&&cb)cb(it);return true}
+ if(d.wkpkdev){var cb2=WKS.pkdev,m2=document.getElementById('wkm');if(m2)m2.remove();WKS.pkcb=null;if(cb2)cb2();return true}
+ return false}
+/* фото в открытке */
+function wkCardPhoto(){wkAlbumPick(function(it){try{toast2('Загружаю фото…')}catch(_){}alGet(it).then(function(d){return wkShrink(d,380,.7)}).then(function(u){WKS.c.ph=u;wkCardEd()}).catch(function(){try{toast2('Фото не загрузилось')}catch(_){}wkCardEd()})},function(){
+ var f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=function(){var x=f.files&&f.files[0];if(!x){wkCardEd();return}var r=new FileReader();r.onload=function(){wkShrink(r.result,380,.7).then(function(u){WKS.c.ph=u;wkCardEd()}).catch(function(){wkCardEd()})};r.readAsDataURL(x)};f.click()})}
+/* фото в живом рисунке: альбом или устройство */
+(function(){if(typeof lvPickPhoto!=='function')return;var _lp=lvPickPhoto;lvPickPhoto=function(){if(!wkPhotos().length||(FRM&&wkRole(FR.name)!=='parent'))return _lp();
+ wkAlbumPick(function(it){try{toast2('Загружаю фото…')}catch(_){}alGet(it).then(function(d){return wkShrink(d,420,.72)}).then(function(u){LV.photo=u;LV.stamp='';lvPhotoBtn();try{toast2('Теперь нажми на рисунок, куда поставить фото')}catch(_){}}).catch(function(){})},function(){_lp()})}})();
+/* родители присылают фото в альбом Лизы */
+(function(){if(typeof alUpload!=='function')return;var _au=alUpload;alUpload=function(files){var n=files&&files.length||0,al=['all','fav','video'].indexOf(AL.f)>=0?'':AL.f;
+ return Promise.resolve(_au(files)).then(function(){if(window.FRM&&n&&!CR.off){var me=crMe();crPost('Лиза','msg',(n>1?'📷 Прислал'+(wkFem(me)?'а':'')+' тебе '+n+' фото':'📷 Прислал'+(wkFem(me)?'а':'')+' тебе фото')+(al?' в альбом «'+al+'»':'')+'. Посмотри в «Мои фото»!').catch(function(){})}})}})();
+(function(){var _x=x2Click;x2Click=function(d){return wkPickClick(d)||_x(d)}})();

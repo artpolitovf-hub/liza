@@ -1,6 +1,6 @@
 /* ---------- фото с телефона: «Поделиться» → альбом ---------- */
 var SHR={done:0,files:[]};
-function shrCheck(){if(SHR.done||!/[?&]share=/.test(location.search)||!window.caches)return;SHR.done=1;
+function shrCheck(){if(window.FRM&&wkRole(FR.name)!=='parent')return;if(SHR.done||!/[?&]share=/.test(location.search)||!window.caches)return;SHR.done=1;
  caches.open('liza-share').then(function(c){return c.keys().then(function(ks){return Promise.all(ks.map(function(k){return c.match(k).then(function(r){return r.blob().then(function(b){return {k:k,f:new File([b],decodeURIComponent(r.headers.get('x-name')||'photo'),{type:b.type})}})})}))})}).then(function(L){
   try{history.replaceState(null,'',location.pathname)}catch(e){}if(!L.length)return;SHR.files=L;shrShow()}).catch(function(){})}
 function shrAlbums(){var s={};(AL.list||[]).forEach(function(x){if(x.album)s[x.album]=1});['Дом','Прогулки','Школа','Творчество','Путешествия','Друзья'].forEach(function(a){s[a]=s[a]||1});return Object.keys(s)}

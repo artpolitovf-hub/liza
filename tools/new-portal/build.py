@@ -145,4 +145,6 @@ s=rep(s,"function bootLoad(){return gs('boot')","function bootLoad(){if(window.P
 s=rep(s,"function shell(inner,cur){","function shell(inner,cur){if(window.FRM)return frShell(inner,cur);")
 crs=open('circle.css',encoding='utf-8').read()+open('live.css',encoding='utf-8').read()+open('week.css',encoding='utf-8').read()
 i=s.index('</style>');s=s[:i]+crs+s[i:]
+# альбом в кабинете родителя: заголовок «Фото Лизы»
+s=rep(s,'<span class="kick">Фотоальбом</span><h2>Мои фото и видео</h2>','<span class="kick">Фотоальбом</span><h2>${window.FRM?\'Фото Лизы\':\'Мои фото и видео\'}</h2>${window.FRM?\'<p class="cr-mute">Нажми «+ Фото и видео» — Лиза увидит их в своём альбоме и сможет рисовать на них, делать коллажи и мультики.</p>\':\'\'}')
 open(sys.argv[2],'w',encoding='utf-8').write(s)
