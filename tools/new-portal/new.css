@@ -272,3 +272,8 @@ body{background:var(--bg);color:var(--ink)}
 .md-bar{width:120px;height:10px;border-radius:6px;background:#efe9fa;overflow:hidden}
 .md-bar i{display:block;height:100%;background:linear-gradient(90deg,#1fb36b,#3ddcff)}
 .md-sp{margin-bottom:18px}
+.ls{margin:0 0 22px}
+.ls-h{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+.ls-h span{font-size:24px;align-self:center}
+.ls-h b{font:800 20px "Unbounded",Manrope,sans-serif}
+.ls-h em{font-style:normal;color:var(--mute);font-weight:700}
