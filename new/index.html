@@ -2147,8 +2147,8 @@ function stop(){tm.forEach(clearTimeout);tm=[];live=0;busy=0}
 function dots(){var d=el('lgdots');if(!d)return;var h='';for(var k=0;k<goal;k++)h+='<i class="'+(k<prog?'lg-on':'')+'"></i>';d.innerHTML=h}
 function setP(n){prog=n;dots()}
 function msg(t){var m=el('lgmsg');if(!m)return;m.textContent=t;m.classList.add('lg-on');clearTimeout(msg.t);msg.t=setTimeout(function(){m.classList.remove('lg-on')},1600)}
-function win(){stop();fan();el('lgwt').textContent=V[cur].w;el('lgwin').classList.add('lg-on');try{confetti()}catch(e){}setTimeout(function(){try{speak('Ура, получилось! Дверь открыта!',{rate:.95})}catch(e){}},500);
- setTimeout(function(){if(el('lgwin')&&view==='pin'){view='home';render()}},3200)}
+function win(){stop();fan();el('lgwt').textContent=AD?'Добро пожаловать в кабинет!':V[cur].w;el('lgwin').classList.add('lg-on');try{confetti()}catch(e){}setTimeout(function(){try{speak(AD?'Получилось! Добро пожаловать!':'Ура, получилось! Дверь открыта!',{rate:.95})}catch(e){}},500);
+ setTimeout(function(){if(el('lgwin')&&view==='pin'){view=AD?'parent':'home';AD=0;render()}},3200)}
 function wrong(t){oops();var s=el('lgst');s.classList.remove('lg-shake');void s.offsetWidth;s.classList.add('lg-shake');msg(t)}
 function playSeq(){busy=1;pos=0;if(E.reset)E.reset();setP(0);msg('Слушай…');seq.forEach(function(i,k){later(function(){E.show(i);E.snd(i)},700+k*650)});later(function(){busy=0;if(E.home)E.home();msg('Теперь ты!')},700+seq.length*650+200)}
 function tapRep(i){if(busy||!live)return;E.snd(i);E.show(i);if(i===seq[pos]){pos++;if(E.ok)E.ok(i);setP(pos);if(pos===seq.length){busy=1;later(win,600)}}else{busy=1;wrong('Почти! Послушай ещё раз');later(playSeq,1300)}}
@@ -2156,12 +2156,13 @@ function inside(){var a=[];try{var T5=tasksAll(),left=T5.filter(function(x,i){re
  try{var W=wsToday();a.push(['#fff3c4','#ff8a3d','Мастерская дня',String(W[1]).slice(0,46)+'…'])}catch(e){}
  a.push(['#e3eeff','#3d8bff','Кинозал и чтение','ролики, истории и новости']);
  return a.map(function(r){return '<div class="lg-row"><i style="background:'+r[0]+'"><svg width="26" height="26" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="'+r[1]+'"/><path d="M9 14l3.5 3.5L19 11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></i><div><b>'+esc(r[2])+'</b><small>'+esc(r[3])+'</small></div></div>'}).join('')}
+function adIn(){return [['#ffe1ea','#ff2e6e','Неделя Лизы','дела, звёзды, творчество'],['#e3eeff','#3d8bff','Кинозал','каналы, история просмотров'],['#fff3c4','#ff8a3d','Вместе','семейный чемпионат и игры вдвоём']].map(function(r){return '<div class="lg-row"><i style="background:'+r[0]+'"><svg width="26" height="26" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="'+r[1]+'"/><path d="M9 14l3.5 3.5L19 11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></i><div><b>'+esc(r[2])+'</b><small>'+esc(r[3])+'</small></div></div>'}).join('')}
 function view2(){var v=V[cur];
- return '<div class="lgp"><div class="lg-wrap"><div class="lg-top"><div class="lg-logo">'+(typeof LOGO2!=='undefined'?LOGO2:'<i>Л</i>')+'Портал Лизы</div><span class="lg-dt">'+esc(now.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}))+'</span><span class="lg-sp"></span><button class="lg-par" data-go="pgate">Я родитель: вход по коду</button></div>'
+ return '<div class="lgp"><div class="lg-wrap"><div class="lg-top"><div class="lg-logo">'+(typeof LOGO2!=='undefined'?LOGO2:'<i>Л</i>')+'Портал Лизы</div><span class="lg-dt">'+esc(now.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}))+'</span><span class="lg-sp"></span>'+(AD?'<button class="lg-par" id="lgkid">← К Лизе</button>':'<button class="lg-par" data-go="pgate">Я родитель: вход по коду</button>')+'</div>'
  +'<div class="lg-main"><section class="lg-stage" id="lgst" style="--sbg:'+v.bg+';--sink:'+v.ink+'"><div class="lg-shd"><em>'+v.k+'</em><h1>'+v.t+'</h1><p>'+v.x+'</p></div><div class="lg-field" id="lgfd"></div>'
  +'<div class="lg-ctl"><button class="lg-cb" id="lgag">'+(v.id==='rain'?'Колокольчик ещё раз':'Послушать ещё раз')+'</button><div class="lg-dots" id="lgdots"></div></div><div class="lg-msg" id="lgmsg"></div>'
- +'<div class="lg-cover" id="lgcv"><button id="lggo">Сыграть</button></div><div class="lg-win" id="lgwin"><div><b>Получилось!</b><p id="lgwt"></p><button data-go="home">Войти в портал</button></div></div></section>'
- +'<aside class="lg-side"><div class="lg-gc"><div class="lg-gw">'+GENIE_FULL+'</div><div class="lg-bubl">'+v.g+'</div></div><div class="lg-in"><h3>Внутри тебя ждут</h3>'+inside()+'</div></aside></div></div></div>'}
+ +'<div class="lg-cover" id="lgcv"><button id="lggo">Сыграть</button></div><div class="lg-win" id="lgwin"><div><b>Получилось!</b><p id="lgwt"></p><button id="lgin">'+(AD?'В кабинет родителей':'Войти в портал')+'</button></div></div></section>'
+ +'<aside class="lg-side"><div class="lg-gc"><div class="lg-gw">'+GENIE_FULL+'</div><div class="lg-bubl">'+(AD?'Вход для взрослых: та же игра дня, что и у Лизы. Сыграйте — и кабинет откроется.':v.g)+'</div></div><div class="lg-in"><h3>'+(AD?'В кабинете':'Внутри тебя ждут')+'</h3>'+(AD?adIn():inside())+'</div></aside></div></div></div>'}
 function bind(){stop();var fd=el('lgfd');if(!fd)return;var v=V[cur];E={};
  if(v.id==='bub')el('lgag').style.display='none';
  if(v.id==='stars'){goal=4;var P=[[12,74],[25,58],[37,66],[50,47],[62,55],[75,38],[87,44]],h='<svg class="lg-lines" viewBox="0 0 100 100" preserveAspectRatio="none" id="lgln"></svg>';
@@ -2195,11 +2196,13 @@ function bind(){stop();var fd=el('lgfd');if(!fd)return;var v=V[cur];E={};
   E.start=function(){fd.style.setProperty('--h',fd.clientHeight+'px');msg(HI?'Только высокие!':'Только низкие!');later(sp,600)};
   E.tapEl=function(b){if(!b.classList.contains('lg-bub')||b.classList.contains('lg-ok'))return;if((b.dataset.h==='1')===HI){b.classList.add('lg-ok');tn(1500,.08,'sine',.2);setP(prog+1);if(prog>=goal)later(win,400)}else{wrong(HI?'Это низкий звук':'Это высокий звук');b.classList.add('lg-ok')}}}
  setP(0);
+ var kb=el('lgkid');if(kb)kb.onclick=function(e){e.stopPropagation();AD=0;render()};
+ el('lgin').onclick=function(e){e.stopPropagation();view=AD?'parent':'home';AD=0;render()};
  el('lggo').onclick=function(e){e.stopPropagation();ac();el('lgcv').style.display='none';live=1;try{gTalk(v.g)}catch(x){}E.start()};
  el('lgag').onclick=function(e){e.stopPropagation();if(!live)return;if(E.again)E.again();else if(!busy)playSeq()};
  fd.onpointerdown=function(e){var b=e.target.closest('button');if(!b||!live)return;e.preventDefault();if(E.tapEl)E.tapEl(b);else if(b.dataset.li!==undefined)E.tap(+b.dataset.li)};
 }
-return {view:view2,bind:bind,stop:stop,pick:function(i){cur=i}};
+return {view:view2,bind:bind,stop:stop,pick:function(i){cur=i},adult:function(v){AD=v?1:0}};
 })();
 
 /* ---------- Рисовалка 2.0 ---------- */
@@ -4266,8 +4269,8 @@ root.addEventListener('change',e=>{const t=e.target;if(t.dataset.onion!==undefin
 root.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  if(rzSubmit(f))return;
  if(nbSubmit(f))return;
- if(f.id==='pform'&&ONLINE){const pc=(document.getElementById('pcode2').value||'').trim();if(!pc)return;google.script.run.withSuccessHandler(r=>{if(r&&r.ok&&r.role==='parent'){window.P_PCODE=pc;PG.msg='';view='parent';render()}else{PG.msg='Код родителя не подошёл';sfx.no();render()}}).withFailureHandler(()=>{PG.msg='Сервер не ответил';render()}).login(pc);return}
- if(f.id==='pform'){const v=(document.getElementById('pans').value||'').trim().toLowerCase().replace(/\s+/g,' ');const ok=PRIDDLES[PG.r][1].some(a=>v===a||v.replace(',','.')===a.replace(',','.'));if(ok){if(ONLINE){const pc=(document.getElementById('pcode2').value||'').trim();google.script.run.withSuccessHandler(r=>{if(r&&r.ok&&r.role==='parent'){window.P_PCODE=pc;PG.msg='';view='parent';render()}else{PG.msg='Код родителя не подошёл';sfx.no();render()}}).withFailureHandler(()=>{PG.msg='Сервер не ответил';render()}).login(pc);return}PG.msg='';view='parent';render()}else{PG.msg=v?'Неверно. Попробуйте ещё раз':'Введите ответ';sfx.no();render();const i=document.getElementById('pans');if(i)i.focus()}}
+ if(f.id==='pform'&&ONLINE){const pc=(document.getElementById('pcode2').value||'').trim();if(!pc)return;google.script.run.withSuccessHandler(r=>{if(r&&r.ok&&r.role==='parent'){window.P_PCODE=pc;PG.msg='';LG.adult(1);view='pin';render()}else{PG.msg='Код родителя не подошёл';sfx.no();render()}}).withFailureHandler(()=>{PG.msg='Сервер не ответил';render()}).login(pc);return}
+ if(f.id==='pform'){const v=(document.getElementById('pans').value||'').trim().toLowerCase().replace(/\s+/g,' ');const ok=PRIDDLES[PG.r][1].some(a=>v===a||v.replace(',','.')===a.replace(',','.'));if(ok){if(ONLINE){const pc=(document.getElementById('pcode2').value||'').trim();google.script.run.withSuccessHandler(r=>{if(r&&r.ok&&r.role==='parent'){window.P_PCODE=pc;PG.msg='';LG.adult(1);view='pin';render()}else{PG.msg='Код родителя не подошёл';sfx.no();render()}}).withFailureHandler(()=>{PG.msg='Сервер не ответил';render()}).login(pc);return}PG.msg='';view='parent';render()}else{PG.msg=v?'Неверно. Попробуйте ещё раз':'Введите ответ';sfx.no();render();const i=document.getElementById('pans');if(i)i.focus()}}
  if(f.id==='gform'){const q=document.getElementById('gq').value;if(GN.listening&&GN.dic)GN.dic.stop().catch(()=>{});genieAsk(q);return}
  if(f.id==='sform'){const c=(document.getElementById('scode').value||'').trim();if(!c)return;google.script.run.withSuccessHandler(r=>{if(r&&r.ok){try{localStorage.setItem('pcode',c)}catch(_){}window.P_CODE=c;window.P_USER=r;view='loading';render();bootLoad()}else{SETMSG='Код не подошёл';render()}}).withFailureHandler(()=>{SETMSG='Сервер не ответил';render()}).login(c);return}
  if(f.id==='tform'){const t=document.getElementById('tt').value.trim();if(!t)return;const sj=document.getElementById('ts').value;if(ONLINE){gsAs(window.P_PCODE,'taskAdd',sj,t).then(bootLoad).catch(e=>alert('Не сохранилось: '+(e&&e.message||e)));return}(S.ptasks=S.ptasks||[]).push([sj,t]);save();render()}

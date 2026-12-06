@@ -136,3 +136,6 @@ dcs=open('duel.css',encoding='utf-8').read()
 i=s.index('</style>');s=s[:i]+dcs+s[i:]
 s=rep(s,"if(view==='pin')LG.bind();else LG.stop();","if(view==='pin')LG.bind();else LG.stop();\n if(view==='duel')duBind();else duStop();")
 open(sys.argv[2],'w',encoding='utf-8').write(s)
+s=open(sys.argv[2],encoding='utf-8').read()
+s=rep(s,"window.P_PCODE=pc;PG.msg='';view='parent';render()","window.P_PCODE=pc;PG.msg='';LG.adult(1);view='pin';render()",2)
+open(sys.argv[2],'w',encoding='utf-8').write(s)
