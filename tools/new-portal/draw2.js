@@ -124,3 +124,48 @@ function d2Click(d){if(view!=='studio')return false;
   return true}
  return false}
 var _x2c=x2Click;x2Click=function(d){return d2Click(d)||_x2c(d)};
+/* --- фото как фон и 15 эффектов --- */
+var D2FX=[['none','Без эффекта'],['comic','Комикс'],['water','Акварель'],['pencil','Карандаш'],['bw','Чёрно-белое'],['sepia','Старинное фото'],['pop','Поп-арт'],['neon','Неон'],['mosaic','Мозаика'],['candy','Конфетное'],['night','Ночь'],['sunset','Закат'],['negative','Негатив'],['halftone','Горошек'],['crayon','Мелки'],['rainbow','Радуга']];
+D2.fx='none';D2.photo=null;
+function d2PhotoTools(){var al=(typeof AL!=='undefined'&&AL.list)?AL.list.filter(function(it){return it.kind!=='video'&&it.thumb}).slice(0,8):[];
+ if(typeof AL!=='undefined'&&AL.list===null&&!AL.ld){AL.ld=1;try{alLoad()}catch(e){}}
+ return '<div class="d2-sec"><b>Фото</b><label class="d2-up"><input type="file" accept="image/*" id="d2file">Добавить фото</label>'
+ +(al.length?'<small class="d2-sm">или из альбома</small><div class="d2-alb">'+al.map(function(it){return '<button data-d2alb="'+esc(it.id)+'"><img src="'+it.thumb+'" alt=""></button>'}).join('')+'</div>':'')
+ +(D2.photo?'<small class="d2-sm">Эффект для фото</small><div class="d2-fx">'+D2FX.map(function(f){return '<button class="'+(D2.fx===f[0]?'on':'')+'" data-d2fx="'+f[0]+'">'+f[1]+'</button>'}).join('')+'</div><button class="d2-x" data-d2nophoto>Убрать фото</button>':'<small class="d2-sm">Фото станет фоном, а рисовать можно поверх.</small>')+'</div>'}
+function d2SetPhoto(src){var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=960;c.height=600;var q=c.getContext('2d'),r=Math.max(960/im.width,600/im.height);q.fillStyle='#fff';q.fillRect(0,0,960,600);q.drawImage(im,(960-im.width*r)/2,(600-im.height*r)/2,im.width*r,im.height*r);
+  D2.photo=c.toDataURL('image/jpeg',.9);D2.phImg=null;D2.fx='none';D2.hideBg=0;D2.layer=1;var b=d2El('d2bg');if(b){D2.layer=0;d2Push();D2.layer=1;b.getContext('2d').drawImage(c,0,0);d2Keep()}d2Ref();d2Msg('Фото на месте! Рисуй поверх или выбери эффект.')};im.src=src}
+function d2Fx(name){var b=d2El('d2bg');if(!b||!D2.photo)return;var go=function(im){var c=document.createElement('canvas');c.width=960;c.height=600;var q=c.getContext('2d');q.drawImage(im,0,0);
+  var id=q.getImageData(0,0,960,600);d2FxApply(name,id,q,c);D2.layer=0;d2Push();D2.layer=1;var bx=b.getContext('2d');bx.clearRect(0,0,960,600);bx.drawImage(c,0,0);d2Keep()};
+ if(D2.phImg&&D2.phImg.complete)go(D2.phImg);else{D2.phImg=new Image();D2.phImg.onload=function(){go(D2.phImg)};D2.phImg.src=D2.photo}}
+function d2Edges(d,W,H){var g=new Float32Array(W*H),e=new Float32Array(W*H),i,x,y;for(i=0;i<W*H;i++)g[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2];
+ for(y=1;y<H-1;y++)for(x=1;x<W-1;x++){i=y*W+x;var gx=-g[i-W-1]-2*g[i-1]-g[i+W-1]+g[i-W+1]+2*g[i+1]+g[i+W+1],gy=-g[i-W-1]-2*g[i-W]-g[i-W+1]+g[i+W-1]+2*g[i+W]+g[i+W+1];e[i]=Math.sqrt(gx*gx+gy*gy)}return [g,e]}
+function d2Blur(c,k){var t=document.createElement('canvas');t.width=Math.round(960/k);t.height=Math.round(600/k);var tq=t.getContext('2d');tq.imageSmoothingQuality='high';tq.drawImage(c,0,0,t.width,t.height);var q=c.getContext('2d');q.imageSmoothingEnabled=true;q.imageSmoothingQuality='high';q.drawImage(t,0,0,960,600)}
+function d2FxApply(n,id,q,c){var W=960,H=600,d=id.data,i,x,y,L=W*H;var cl=function(v){return v<0?0:v>255?255:v};
+ if(n==='none')return;
+ if(n==='water'){d2Blur(c,5);id=q.getImageData(0,0,W,H);d=id.data;for(i=0;i<L;i++){for(var k=0;k<3;k++)d[i*4+k]=cl(Math.round(d[i*4+k]/36)*36*1.05+18+(Math.random()-.5)*14)}q.putImageData(id,0,0);q.globalAlpha=.25;d2Blur(c,2);q.globalAlpha=1;return}
+ if(n==='mosaic'){var s=16;for(y=0;y<H;y+=s)for(x=0;x<W;x+=s){i=(Math.min(H-1,y+s/2)*W+Math.min(W-1,x+s/2))*4;q.fillStyle='rgb('+d[i]+','+d[i+1]+','+d[i+2]+')';q.fillRect(x,y,s-1,s-1)}return}
+ if(n==='halftone'){q.fillStyle='#fffaf0';q.fillRect(0,0,W,H);var s2=12;for(y=0;y<H;y+=s2)for(x=0;x<W;x+=s2){i=((y+6)*W+x+6)*4;if(i>=d.length)continue;var lum=(.3*d[i]+.59*d[i+1]+.11*d[i+2])/255;q.fillStyle='rgb('+d[i]+','+d[i+1]+','+d[i+2]+')';q.beginPath();q.arc(x+6,y+6,(1-lum)*6.5+1,0,6.28);q.fill()}return}
+ if(n==='comic'||n==='pencil'||n==='neon'){var ge=d2Edges(d,W,H),g=ge[0],e=ge[1];
+  for(i=0;i<L;i++){var p=i*4;
+   if(n==='comic'){for(var k2=0;k2<3;k2++)d[p+k2]=cl(Math.round(d[p+k2]/64)*64*1.12);if(e[i]>110){d[p]=d[p+1]=d[p+2]=20}}
+   if(n==='pencil'){var v=255-Math.min(255,e[i]*1.4);v=cl(v*.9+g[i]*.12+((i%W+Math.floor(i/W))%5===0?-12:0));d[p]=d[p+1]=d[p+2]=v}
+   if(n==='neon'){var m=Math.min(1,e[i]/180);d[p]=cl(d[p]*m*2.2);d[p+1]=cl(d[p+1]*m*2.2);d[p+2]=cl(d[p+2]*m*2.6+12)}}
+  q.putImageData(id,0,0);if(n==='neon'){q.globalCompositeOperation='lighter';q.filter&&(q.filter='blur(3px)');q.drawImage(c,0,0);q.filter='none';q.globalCompositeOperation='source-over'}return}
+ for(i=0;i<L;i++){var o=i*4,r=d[o],gg=d[o+1],bb=d[o+2],gr=.3*r+.59*gg+.11*bb;x=i%W;y=(i/W)|0;
+  if(n==='bw'){var cg=cl((gr-128)*1.25+128);d[o]=d[o+1]=d[o+2]=cg}
+  else if(n==='sepia'){var vg=1-Math.min(.55,Math.hypot(x-480,y-300)/900);d[o]=cl((r*.393+gg*.769+bb*.189)*vg);d[o+1]=cl((r*.349+gg*.686+bb*.168)*vg);d[o+2]=cl((r*.272+gg*.534+bb*.131)*vg)}
+  else if(n==='pop'){d[o]=r>120?255:r>60?200:40;d[o+1]=gg>120?230:gg>60?70:20;d[o+2]=bb>120?255:bb>60?150:90}
+  else if(n==='candy'){d[o]=cl(r*.65+255*.35+12);d[o+1]=cl(gg*.65+255*.35-4);d[o+2]=cl(bb*.65+255*.35+14)}
+  else if(n==='night'){d[o]=cl(r*.32);d[o+1]=cl(gg*.42);d[o+2]=cl(bb*.75+40)}
+  else if(n==='sunset'){var t=y/H;d[o]=cl(r*1.18+30*(1-t));d[o+1]=cl(gg*.88+10);d[o+2]=cl(bb*.62+40*t)}
+  else if(n==='negative'){d[o]=255-r;d[o+1]=255-gg;d[o+2]=255-bb}
+  else if(n==='crayon'){var nz=(Math.random()-.5)*60+(((x+y)%6)<2?28:0);for(var k3=0;k3<3;k3++)d[o+k3]=cl(Math.round(d[o+k3]/51)*51+nz)}
+  else if(n==='rainbow'){var h=(x/W*360+y/H*60)%360,l=gr/255,cc=(1-Math.abs(2*l-1))*.9,hh=h/60,xx=cc*(1-Math.abs(hh%2-1)),rgb=hh<1?[cc,xx,0]:hh<2?[xx,cc,0]:hh<3?[0,cc,xx]:hh<4?[0,xx,cc]:hh<5?[xx,0,cc]:[cc,0,xx],mm=l-cc/2;d[o]=cl((rgb[0]+mm)*255);d[o+1]=cl((rgb[1]+mm)*255);d[o+2]=cl((rgb[2]+mm)*255)}}
+ q.putImageData(id,0,0)}
+var _d2t=d2Tools;d2Tools=function(){return d2PhotoTools()+_d2t()};
+var _d2bi=d2BindInputs;d2BindInputs=function(){_d2bi();var f=d2El('d2file');if(f)f.onchange=function(){var fl=f.files&&f.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){d2SetPhoto(rd.result)};rd.readAsDataURL(fl)}};
+var _d2c=d2Click;d2Click=function(d){if(view!=='studio')return false;
+ if(d.d2fx){D2.fx=d.d2fx;d2Msg('Колдую…');setTimeout(function(){d2Fx(D2.fx);d2Ref();d2Msg(D2FX.find(function(f){return f[0]===D2.fx})[1]+'!')},30);return true}
+ if(d.d2nophoto!==undefined){var b=d2El('d2bg');D2.layer=0;d2Push();D2.layer=1;b.getContext('2d').fillStyle='#fff';b.getContext('2d').fillRect(0,0,960,600);D2.photo=null;D2.fx='none';d2Keep();d2Ref();return true}
+ if(d.d2alb){var it=(AL.list||[]).find(function(x){return String(x.id)===d.d2alb});if(it){d2Msg('Загружаю фото…');alGet(it).then(d2SetPhoto).catch(function(){d2Msg('Фото не загрузилось')})}return true}
+ return _d2c(d)};
