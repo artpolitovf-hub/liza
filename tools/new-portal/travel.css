@@ -1,0 +1,84 @@
+/* ===== Путешествия ===== */
+.tst{display:flex;gap:10px;flex-wrap:wrap}
+.tst span{background:#fff;border-radius:18px;padding:12px 18px;display:flex;align-items:baseline;gap:8px;font-weight:700;color:var(--mute)}
+.tst b{font:800 24px "Unbounded",sans-serif;color:var(--ink)}
+.tbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tbar .tadd{padding:14px 22px;font-weight:800;color:#fff;font-size:16px}
+.tbar .tadd.on{background:var(--vio);animation:tpulse 1.4s ease-in-out infinite}
+@keyframes tpulse{50%{transform:scale(1.04)}}
+.tq{flex:1;min-width:200px}
+.ted-i{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:600 16px "Manrope",sans-serif;background:#fff;color:var(--ink);box-sizing:border-box}
+.ted-i:focus{outline:none;border-color:var(--vio)}
+textarea.ted-i{resize:vertical}
+.tsug{display:flex;gap:8px;flex-wrap:wrap;margin-top:-14px}
+.tsug small{color:var(--mute);font-weight:600}
+.tlay{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.tlay{grid-template-columns:1fr}}
+.tmw{position:relative;background:#cfeaff;border-radius:28px;overflow:hidden;aspect-ratio:994/1110;max-height:82vh;width:100%;box-shadow:var(--sh)}
+.tmw.tld{display:grid;place-items:center;font-weight:800;color:#2a6fb8}
+.tmap{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.tmap.adding{cursor:crosshair}
+.tsea-bg{fill:#bfe4ff}
+.tco{fill:#efe8dc;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
+.tco-MMR{fill:#ffe0b5}.tco-LAO{fill:#d6f0c4}.tco-KHM{fill:#ffd3e1}.tco-VNM{fill:#e3d8ff}.tco-MYS{fill:#fff0a0}.tco-CHN{fill:#f3e1cf}
+.tpv{fill:#fffaf4;stroke:#ffc0d1;stroke-width:.9;stroke-linejoin:round;transition:fill .3s}
+.tpv.vis{fill:#ffb8cc}
+.tout{fill:none;stroke:#ff2e6e;stroke-width:3.2;stroke-linejoin:round;pointer-events:none}
+.tlb{font:800 25px "Unbounded",sans-serif;fill:#5b4d73;text-anchor:middle;paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:5px;pointer-events:none;opacity:.85}
+.tlb.tbig{font-size:34px;fill:#c8124f;opacity:1}
+.tsea{font:italic 700 19px "Manrope",sans-serif;fill:#3a7cc0;text-anchor:middle;pointer-events:none;letter-spacing:.06em;opacity:.85}
+.tcap{pointer-events:none}
+.tcap circle{fill:#fff;stroke:#241a3d;stroke-width:2.4}
+.tcap path{fill:#ffd84d;stroke:#241a3d;stroke-width:1.6}
+.tcap text{font:800 17px "Manrope",sans-serif;fill:#241a3d;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.tcap.tmain text{font-size:20px}
+.tpls{display:none}
+.tmap.zin .tpls{display:block}
+.tpl{font:700 9px "Manrope",sans-serif;fill:#9e1035;text-anchor:middle;opacity:.7;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:2.5px}
+.tmap.zin .tlb{opacity:.45}
+.tpin{cursor:pointer}
+.tps path{fill:var(--pink);stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 2px 2px rgba(36,26,61,.35))}
+.tpin.on .tps path{fill:var(--vio)}
+.tpin.new .tps path{fill:var(--vio);stroke-dasharray:4 3}
+.tpe{font-size:16px;text-anchor:middle;dominant-baseline:central;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.tps circle{fill:#ffd84d;stroke:#fff;stroke-width:2}
+.tpn{font:800 12px "Unbounded",sans-serif;text-anchor:middle;fill:#241a3d}
+.tzm{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tzm button{width:44px;height:44px;border-radius:14px;background:#fff;font:800 22px "Manrope",sans-serif;box-shadow:var(--sh);color:var(--ink)}
+.thint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--vio);color:#fff;font-weight:800;padding:10px 16px;border-radius:14px;white-space:nowrap;pointer-events:none}
+.tside{display:flex;flex-direction:column;gap:16px}
+.ted,.tinf,.tmy{background:#fff;border-radius:24px;padding:18px 20px}
+.ted{border:3px solid #e3d8ff}
+.ted-h{display:flex;align-items:center;gap:10px}
+.ted-h b{font:800 18px "Unbounded",sans-serif}
+.ted-h small{color:var(--mute);font-weight:700}
+.ted-h .sp{flex:1}
+.ted-l{display:block;margin:14px 0 6px;font-weight:800;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.ted-em{display:flex;flex-wrap:wrap;gap:6px}
+.ted-em .chip{font-size:20px;padding:6px 10px}
+.ted-v{display:flex;align-items:center;gap:10px}
+.ted-v b{font:800 28px "Unbounded",sans-serif;min-width:36px;text-align:center}
+.ted-v span{font-weight:700;color:var(--mute)}
+.ted-v .chip{font-size:22px;width:46px;height:46px;padding:0}
+.ted-ph{margin:12px 0 0;color:var(--mute);font-weight:600;font-size:14px}
+.ted-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.ted-b .go{padding:13px 20px;color:#fff;font-weight:800}
+.tinf{position:relative;background:#fffbea}
+.tinf-x{position:absolute;right:14px;top:14px}
+.tinf h3{font:800 22px "Unbounded",sans-serif;margin:2px 0 8px}
+.tinf p{margin:0 0 12px;font-weight:600;line-height:1.45}
+.tinf hr{border:0;border-top:2px dashed #f0e3b0;margin:14px 0}
+.tinf-k{font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.tinf-c{display:flex;align-items:center;gap:12px}
+.tfl{font-size:44px;line-height:1}
+.tinf-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.tinf-g span{background:#fff;border-radius:14px;padding:8px 10px;font-size:12px;font-weight:700;color:var(--mute)}
+.tinf-g b{display:block;font-size:15px;color:var(--ink)}
+.tml{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.tmi{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--bg);text-align:left;width:100%}
+.tmi.on{background:#efe7ff}
+.tmi-e{font-size:26px}
+.tmi-t{flex:1;min-width:0}
+.tmi-t b{display:block;font-weight:800}
+.tmi-t small{display:block;color:var(--mute);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmi-v{font:800 16px "Unbounded",sans-serif;color:var(--pink)}
