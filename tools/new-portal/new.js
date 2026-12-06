@@ -21,7 +21,7 @@ function shell(inner,cur){
  return '<div class="app2"><header class="hdr"><div class="hdr-in"><button class="lgo" data-go="home">'+LOGO2+'<span>Портал Лизы</span></button><nav class="tnav">'+ks.map(tn).join('')+'</nav>'
   +'<span class="hst" title="Аплодисменты">👏 '+S.stars+'</span><span class="hst" title="Дней подряд">'+FLAME(streak()>0,16)+' '+streak()+'</span>'
   +'<button class="hpar" data-go="pgate">Родителям</button><button class="hav" data-go="pin" aria-label="Выйти" title="Выйти">'+av+'</button></div></header>'
-  +'<main class="main m2">'+crumb+inner+'</main>'
+  +'<main class="main m2">'+crumb+lpcCard()+inner+'</main>'
   +'<nav class="bnav">'+bn('today','Сегодня')+bn('learn','Учусь')+bn('create','Творю')+bn('watch','Смотрю')+bn('works','Работы')+'</nav></div>'}
 
 /* мастерская дня: каждый день новая практика */
@@ -80,3 +80,13 @@ var SNAV={learn:[['r','Звук Р','rsound'],['en','English','english'],['riddl
  watch:[['kino','Кинозал','video'],['read','Чтение','read'],['news','Новости','news'],['planet','Планетарий','planet']]};
 function snav(g){var L=SNAV[g];if(!L)return '';var curk=view==='studio'?'studio:'+(MV.tab||'draw'):view;
  return '<nav class="snav"><button class="snh" data-go="'+g+'">'+GRP[g]+'</button>'+L.map(function(x){var p=x[0].split(':');return '<button class="sni" data-go="'+p[0]+'"'+(p[1]?' data-tab="'+p[1]+'"':'')+' aria-current="'+(curk===x[0])+'"><span class="snt">'+THB[x[2]]+'</span>'+x[1]+'</button>'}).join('')+'</nav>'}
+/* «Учусь, пока творю»: маленькие уроки внутри редакторов */
+var LPC={
+ draw:[['Смешай синий и жёлтый, и получится зелёный. Попробуй нарисовать траву из двух красок!','green','зелёный'],['Красный + жёлтый = оранжевый. Так получается цвет апельсина и заката.','orange','оранжевый'],['Красный + синий = фиолетовый. Это цвет сливы и вечернего неба.','purple','фиолетовый'],['Тёплые цвета (красный, оранжевый, жёлтый) веселят, холодные (синий, голубой) успокаивают.','warm','тёплый'],['Линия, где небо встречается с землёй, называется горизонт. Проведи её сначала, а потом рисуй.','sky','небо'],['Что далеко, рисуют маленьким, а что близко, большим. Так картинка становится глубокой.','big','большой']],
+ mult:[['Мультик — это много картинок подряд. Чем меньше меняется каждая, тем плавнее движение.','picture','картинка'],['У истории есть начало, середина и конец. Придумай все три сцены до того, как рисовать.','story','история'],['Раскадровка — это план мультика в маленьких картинках. Так делают настоящие аниматоры.','plan','план'],['Озвучь героя: говори медленно и выразительно, как в театре.','voice','голос']],
+ games:[['У каждой игры есть цель: что нужно сделать, чтобы победить. Какая цель у твоей игры?','goal','цель'],['Препятствия делают игру интересной, но если их слишком много, играть грустно. Найди баланс!','game','игра'],['Счёт показывает, как хорошо ты играешь. Попробуй побить свой рекорд!','score','счёт']],
+ gal:[['Художники часто рисуют одно и то же несколько раз. Посмотри, как ты рисовала раньше и как теперь!','artist','художник']],
+ album:[['Правило третей: представь, что фото поделено на 3×3 клетки. Поставь главное на пересечение линий.','photo','фото'],['Лучший свет — из окна сбоку. Встань так, чтобы солнце не светило прямо в камеру.','light','свет'],['Крупный план: подойди ближе! Маленькие вещи на фото становятся удивительными.','close','близко']]};
+var LPI={};
+function lpcCard(){var k=view==='album'?'album':view==='studio'?(MV.tab||'draw'):'';var L=LPC[k];if(!L)return '';var i=(LPI[k]||0)%L.length,x=L[i];
+ return '<section class="lpc"><span class="lpc-k">Учусь, пока творю</span><p>'+esc(x[0])+'</p><span class="lpc-en"><b>'+esc(x[1])+'</b> — '+esc(x[2])+'</span><button class="lpc-b" data-sayen="'+esc(x[1])+'" aria-label="Послушать">🔊</button><button class="lpc-b" data-lpc="'+k+'">Ещё →</button></section>'}

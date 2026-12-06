@@ -91,5 +91,6 @@ function x2Click(d){
  if(d.sgw!==undefined){singPlay(SGW[+d.sgw][1]);return true}
  if(d.sgt!==undefined){SG.tg2=+d.sgt;SG.hit=0;tone(NOTES[SG.tg2][1],600);if(!SG.mic)render();else{document.querySelectorAll('[data-sgt]').forEach(function(b){b.classList.toggle('on',+b.dataset.sgt===SG.tg2)})}return true}
  if(d.sgmic!==undefined){sgMic();return true}
+ if(d.lpc){LPI[d.lpc]=(LPI[d.lpc]||0)+1;render();return true}
  if(d.nsay!==undefined){say(d.nsay);return true}
  return false}
