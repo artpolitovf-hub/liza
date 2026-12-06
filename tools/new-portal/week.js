@@ -100,3 +100,36 @@ function wkFlipClick(d){
   crPost(o,'turn','',{fb:id,img:u,n:r.F.length+1}).then(function(){WKS.fbNew='';WKS.draft=null;try{sfx.ok();toast2('Кадр добавлен!')}catch(_){}crRefresh()}).catch(function(){try{toast2('Не отправилось, попробуй ещё раз')}catch(_){}});return true}
  return false}
 (function(){var _x=x2Click;x2Click=function(d){return wkFlipClick(d)||_x(d)}})();
+/* --- игры друг для друга: Лиза отправляет игру из Студии, круг играет, рекорды возвращаются --- */
+WKS.gp=null;
+function wkGames(o){return CR.feed.filter(function(x){return x.k==='msg'&&x.data&&x.data.game&&(!o||crPair(x,o))})}
+function wkGRes(gid){var b={};CR.feed.forEach(function(x){if(x.k==='result'&&x.data&&x.data.gid===gid){var lo=x.data.low;if(!(x.from in b)||(lo?x.data.s<b[x.from]:x.data.s>b[x.from]))b[x.from]=x.data.s}});return b}
+function wkGLine(x){var g=x.data.game,b=wkGRes(g.gid),ks=Object.keys(b),lo=g.cfg.type==='maze';ks.sort(function(a,c){return lo?b[a]-b[c]:b[c]-b[a]});
+ return ks.length?ks.slice(0,3).map(function(n,i){return (['🥇','🥈','🥉'][i])+' '+esc(n)+' '+b[n]+(lo?' сек':'')}).join(' · '):'рекордов пока нет'}
+function wkGameMini(x){var g=x.data.game;return '<div class="wk-gm"><span>'+esc(g.cfg.hero||'🎮')+'</span><div><b>'+esc(g.cfg.n||'Игра')+'</b><small>'+wkGLine(x)+'</small></div><button class="b1" data-wkgp="'+x.id+'">Играть</button></div>'}
+function wkGShelf(o){if(CR.off||!o)return '';var L=wkGames(o).slice(-6).reverse(),mine=!FRM?(S.games||[]):[];
+ if(FRM&&!L.length)return '';
+ return '<section class="cr-card wk-gs"><div class="cr-h"><b>🎮 '+(FRM?'Игры от Лизы':'Мои игры для '+esc(wkOf(o)))+'</b><span class="cr-mute">'+(FRM?'Лиза сделала их сама. Побей рекорд!':'сделай в Студии игродела и отправь')+'</span></div>'
+  +(L.length?L.map(wkGameMini).join(''):'')
+  +(!FRM?(mine.length?'<div class="wk-gsend">'+mine.map(function(g,i){return '<button class="b3" data-wkgsend="'+i+'">'+esc(g.hero||'⭐')+' '+esc(g.n||'Моя игра')+' →</button>'}).join('')+'</div>':'<p class="cr-mute">Пока нет своих игр. <button class="b3" data-wkgmake="1">Сделать игру</button></p>'):'')+'</section>'}
+function wkGPlay(id){var x=CR.feed.find(function(y){return y.id===id});if(!x)return;if(FRM){try{if(GL.list===null)GL.list=[]}catch(_){}}var g=x.data.game;WKS.gp={id:id,gid:g.gid,from:x.from,cfg:g.cfg,back:view,best:null};
+ GM.cfg=JSON.parse(JSON.stringify(g.cfg));GM.g=null;GM.msg='';GM.play=0;MV.tab='games';view='studio';render();scrollTo(0,0);wkGWatch()}
+function wkGWatch(){clearInterval(WKS.gw);var was=0;WKS.gw=setInterval(function(){if(!WKS.gp||view!=='studio'){clearInterval(WKS.gw);return}
+ if(GM.play)was=1;else if(was){was=0;var c=WKS.gp.cfg,t=c.type||'catch',s=null;if(t==='maze'){if(/^Ура/.test(GM.msg||''))s=Math.max(1,Math.round(GM.t))}else s=GM.score;
+  if(s!=null&&(t==='maze'||s>0)){var me=crMe(),b=wkGRes(WKS.gp.gid)[me],lo=t==='maze';if(b==null||(lo?s<b:s>b)){var to=WKS.gp.from===me?'':WKS.gp.from;crPost(to||crOther(),'result','',{gid:WKS.gp.gid,s:s,low:lo?1:0}).then(function(){try{toast2('Новый рекорд: '+s+(lo?' сек':'')+'!')}catch(_){}}).catch(function(){})}}}},300)}
+function wkGuestView(){var c=GM.cfg,x=CR.feed.find(function(y){return y.id===WKS.gp.id});c.type=c.type||'catch';
+ var stat=GM.play?(c.type==='quiz'?'Отвечай на вопросы!':c.type==='maze'?'Жизни: <span id="glf">'+'❤️'.repeat(GM.life)+'</span>':'Очки: <span id="gsc">'+GM.score+'</span> · Жизни: <span id="glf">'+'❤️'.repeat(GM.life)+'</span>'):(GM.msg?esc(GM.msg):'');
+ return '<div class="gm2 wk-gp"><div class="gm2-bar"><div><h1>'+esc(c.hero||'🎮')+' '+esc(c.n||'Игра')+'</h1><small>Игру сделала Лиза. '+(x?'Рекорды: '+wkGLine(x):'')+'</small></div><span class="sp"></span><button class="chip" data-wkgpx="1">← Назад</button></div>'
+  +'<div class="gm2-mid"><div class="gm2-cv" id="gm2cv"><canvas id="gcv" width="'+MW+'" height="'+MH+'"></canvas><div class="gm2-q" id="gm2q"'+(GM2.q?'':' hidden')+'>'+gm2QHtml()+'</div></div>'
+  +'<div class="gm2-ctl">'+(GM.play?'<button class="go" data-gstop>Стоп</button>':'<button class="go" data-gplay>Играть</button>')+'<b class="gsc">'+stat+'</b></div>'
+  +(c.type==='maze'&&GM.play?'<div class="gpad"><button data-gmv="-1:0">▲</button><div><button data-gmv="0:-1">◀</button><button data-gmv="1:0">▼</button><button data-gmv="0:1">▶</button></div></div>':'')
+  +'<p class="gm2-hint">'+({catch:'Води героя пальцем или стрелками.',maze:'Нажимай на соседние клетки или стрелки.',jump:'Нажми на поле или пробел, чтобы прыгнуть.',quiz:'Нажимай на ответ.'})[c.type]+'</p></div></div>'}
+function wkGClick(d){
+ if(d.wkgp){wkGPlay(d.wkgp);return true}
+ if(d.wkgpx){var b=WKS.gp?WKS.gp.back:'';WKS.gp=null;GM.play=0;clearInterval(WKS.gw);view=b||(FRM?'friend':'circle');render();scrollTo(0,0);return true}
+ if(d.wkgmake){view='studio';MV.tab='games';render();scrollTo(0,0);return true}
+ if(d.wkgsend!==undefined&&d.wkgsend!==''){var g=(S.games||[])[+d.wkgsend];if(!g)return true;var cfg=JSON.parse(JSON.stringify(g)),o=crOther();if(JSON.stringify(cfg).length>40000){delete cfg.heroArt}
+  crPost(o,'msg','',{game:{gid:'g'+Date.now(),cfg:cfg}}).then(function(){try{sfx.great();toast2('Игра отправлена '+crF(o,'е')+'!')}catch(_){}crRefresh()}).catch(function(){try{toast2('Не отправилось, попробуй ещё раз')}catch(_){}});return true}
+ if(d.go&&WKS.gp){WKS.gp=null;clearInterval(WKS.gw)}
+ return false}
+(function(){var _x=x2Click;x2Click=function(d){return wkGClick(d)||_x(d)}})();

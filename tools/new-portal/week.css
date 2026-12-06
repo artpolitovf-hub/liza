@@ -52,3 +52,10 @@
 .wk-fbe img{position:absolute;inset:0;width:100%;height:100%;opacity:.25;pointer-events:none}
 .wk-fbe canvas{position:relative;display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
 .wk-fb .cr-tools{margin-top:10px}
+.wk-gm{display:flex;align-items:center;gap:10px;background:#f1ebff;border-radius:16px;padding:8px 10px;margin-bottom:6px;min-width:220px}
+.wk-gm>span{font-size:30px}
+.wk-gm>div{flex:1;min-width:0}
+.wk-gm b{display:block;font-weight:800}
+.wk-gm small{color:var(--mute);font-weight:600}
+.wk-gsend{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.wk-gp .gm2-mid{max-width:900px;margin:0 auto}

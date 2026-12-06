@@ -99,7 +99,7 @@ s=rep(s,"else if(MV.tab==='draw')bindStudio()}","else if(MV.tab==='draw'){bindSt
 gcs=open('games2.css',encoding='utf-8').read()
 i=s.index('</style>');s=s[:i]+gcs+s[i:]
 s=rep(s,"const plural=(n,a,b,c)=>",open('games2.js',encoding='utf-8').read()+"\nconst plural=(n,a,b,c)=>")
-s=rep(s,"if(MV.tab==='games')return shell(`${STABS()}${gmView()}`,'studio');","if(MV.tab==='games')return shell(`${STABS()}${gmView2()}`,'studio');")
+s=rep(s,"if(MV.tab==='games')return shell(`${STABS()}${gmView()}`,'studio');","if(MV.tab==='games')return shell(`${WKS.gp?wkGuestView():STABS()+gmView2()}`,'studio');")
 s=rep(s,"if(it.bad){GM.life--;sfx.no();GM.flash=.3}else{GM.score++;sfx.tap&&sfx.tap();GM.pop={x:it.x,y:it.y,t:.5}}const a=document.getElementById('gsc'),l=document.getElementById('glf');if(a)a.textContent=GM.score;if(l)l.textContent='❤️'.repeat(Math.max(0,GM.life));","gmRule(it.bad?'bad':'good',it.x,it.y);")
 s=rep(s,"if(o.bad){GM.life--;sfx.no();GM.flash=.3}else{GM.score++;sfx.tap&&sfx.tap();GM.pop={x:o.x,y:oy,t:.5}}const a=document.getElementById('gsc'),l=document.getElementById('glf');if(a)a.textContent=GM.score;if(l)l.textContent='❤️'.repeat(Math.max(0,GM.life));","gmRule(o.bad?'bad':'good',o.x,oy);")
 s=rep(s,"if(GM.play){GM.t+=dt;if(GM.keys)","if(GM.play&&!GM.pz){GM.t+=dt;if(GM.keys)")
