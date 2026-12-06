@@ -105,4 +105,11 @@ s=rep(s,"if(o.bad){GM.life--;sfx.no();GM.flash=.3}else{GM.score++;sfx.tap&&sfx.t
 s=rep(s,"if(GM.play){GM.t+=dt;if(GM.keys)","if(GM.play&&!GM.pz){GM.t+=dt;if(GM.keys)")
 s=rep(s,"if(GM.play){GM.t+=dt;const sp=","if(GM.play&&!GM.pz){GM.t+=dt;const sp=")
 s=rep(s,"x.fillText(c.hero,","gmHeroDraw(x,c,",3)
+mcs=open('mult2.css',encoding='utf-8').read()
+i=s.index('</style>');s=s[:i]+mcs+s[i:]
+s=rep(s,"const plural=(n,a,b,c)=>",open('mult2.js',encoding='utf-8').read()+"\nconst plural=(n,a,b,c)=>")
+s=rep(s,'<div class="mult">','<div class="mult mv2">')
+s=rep(s,'<div class="mwrap"><div class="mstage">','<div class="mwrap mv2w"><nav class="mv2-rail">${mv2Rail(P)}</nav><div class="mstage">')
+s=rep(s,"""<div class="mtabs">${[['bg','Фон'],['draw','Рисовать'],['hero','Герои'],['move','Движение'],['say','Слова']].map(([k,n])=>`<button class="${P===k?'on':''}" data-mpanel="${k}">${n}</button>`).join('')}</div>""","${mv2Head(P)}")
+s=rep(s,"""data-mdelsc>🗑 Убрать сцену</button>`:''}</div></div>""","""data-mdelsc>🗑 Убрать сцену</button>`:''}</div>${mv2Tracks()}${mv2Secret()}</div>""")
 open(sys.argv[2],'w',encoding='utf-8').write(s)

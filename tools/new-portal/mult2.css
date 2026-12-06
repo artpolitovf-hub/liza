@@ -1,0 +1,31 @@
+/* Мультстудия 2.0 */
+.mult.mv2 .mwrap.mv2w{grid-template-columns:84px minmax(0,1fr) 330px;display:grid;gap:14px;align-items:start}
+.mv2-rail{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:22px;padding:8px;box-shadow:var(--sh);position:sticky;top:90px}
+.mv2-rail button{border:0;background:none;border-radius:16px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:11.5px;color:var(--mute);cursor:pointer}
+.mv2-rail svg{width:34px;height:34px}.mv2-rail button.on{background:#f3ecff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--vio)}
+.mv2-ph{display:flex;align-items:center;gap:8px;margin-bottom:4px}.mv2-ph svg{width:30px;height:30px}.mv2-ph b{font:800 16px "Unbounded",sans-serif}
+.mv2-en{background:#fff3c4;border-radius:14px;padding:8px 10px;margin:4px 0 8px}.mv2-en small{font-weight:800;color:#8a5a00}
+.mv2-en div{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.mv2-en button{border:0;background:#fff;border-radius:10px;padding:5px 8px;font:700 15px "Caveat",cursive;color:var(--wine);cursor:pointer}
+.mult.mv2 .mscenes{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#241a3d;border-radius:18px;position:relative}
+.mult.mv2 .mscenes::before,.mult.mv2 .mscenes::after{content:"";position:absolute;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,transparent 0 8px,#fff3 8px 16px)}
+.mult.mv2 .mscenes::before{top:2px}.mult.mv2 .mscenes::after{bottom:2px}
+.mult.mv2 .msc{flex:none;background:#fff;border-radius:12px;min-width:104px}.mult.mv2 .msc.on{box-shadow:0 0 0 3px var(--lime)}
+.mult.mv2 .msc.add{background:#3a2f66;color:#fff}
+.mv2-tl{background:#fff;border-radius:20px;padding:12px 14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.mv2-tlh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.mv2-tlh b{font:800 15px "Unbounded",sans-serif}.mv2-tlh small{color:var(--mute);font-weight:700}
+.mv2-tr{display:flex;align-items:center;gap:8px;border:0;background:none;padding:2px 0;cursor:pointer;width:100%;text-align:left;color:var(--ink)}
+.mv2-who{width:34px;flex:none;font-size:24px;text-align:center}.mv2-pic{display:inline-block;width:24px;height:24px;border-radius:50%;background:#ffd1e1}
+.mv2-line{flex:1;position:relative;height:30px;border-radius:10px;background:#f4eefb}
+.mv2-bar{position:absolute;inset:3px;border-radius:8px;background:color-mix(in srgb,var(--vio) 22%,#fff);font:800 12px "Manrope",sans-serif;font-style:normal;color:#5a2bd6;display:flex;align-items:center;padding-left:8px}
+.mv2-tr.on .mv2-bar{background:var(--vio);color:#fff}
+.mv2-say{position:absolute;top:-4px;font-style:normal;background:var(--pink);color:#fff;border-radius:9px 9px 9px 2px;padding:2px 7px;font-weight:800;font-size:11px;white-space:nowrap;max-width:60%;overflow:hidden;text-overflow:ellipsis}
+.mv2-mus .mv2-bar{background:#fff3c4;color:#8a5a00}.mv2-mus .mv2-who{color:#e0a100;font-weight:800}
+.mv2-ticks{display:flex;gap:8px}.mv2-ticks .mv2-line{height:16px;background:none}.mv2-ticks .mv2-line span{position:absolute;transform:translateX(-50%);font-size:11px;font-weight:800;color:var(--mute)}
+.mv2-ticks .mv2-line span:first-child{transform:none}.mv2-ticks .mv2-line span:last-child{transform:translateX(-100%)}
+.mv2-empty{margin:4px 0;color:var(--mute);font-weight:700;font-size:13.5px}
+.mv2-sec{display:flex;gap:12px;align-items:flex-start;background:#241a3d;color:#fff;border-radius:20px;padding:14px;margin-top:10px}
+.mv2-sec small{font:800 12px "Unbounded",sans-serif;color:var(--lime)}.mv2-sec b{display:block;font-size:16px;margin:2px 0}
+.mv2-sec p{margin:0;font-weight:600;font-size:14px;line-height:1.45;opacity:.92}.mv2-sec em{font:700 20px "Caveat",cursive;color:#ffb3c9}
+.mv2-sec>div{flex:1}.mv2-sg{flex:none;background:#fff;border-radius:16px;padding:4px}
+@media(max-width:1000px){.mult.mv2 .mwrap.mv2w{grid-template-columns:minmax(0,1fr)}.mv2-rail{flex-direction:row;position:static;overflow-x:auto}.mv2-rail button{flex:1;min-width:64px}}
+@media(max-width:560px){.mv2-sec{flex-wrap:wrap}}

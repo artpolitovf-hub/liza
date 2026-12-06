@@ -1068,6 +1068,37 @@ body.gtalk .gfull.g2 .garm{animation-duration:1.6s}
 .gm2-code code{font:700 12.5px ui-monospace,Menlo,monospace;background:rgba(255,255,255,.08);border-radius:8px;padding:6px 8px;overflow-wrap:anywhere;color:#bff0d6}
 @media(max-width:1000px){.gm2-wrap{grid-template-columns:minmax(0,1fr)}.gm2-types{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.gm2-types svg{width:44px;height:44px}.gm2-types small{display:none}}
+/* Мультстудия 2.0 */
+.mult.mv2 .mwrap.mv2w{grid-template-columns:84px minmax(0,1fr) 330px;display:grid;gap:14px;align-items:start}
+.mv2-rail{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:22px;padding:8px;box-shadow:var(--sh);position:sticky;top:90px}
+.mv2-rail button{border:0;background:none;border-radius:16px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:11.5px;color:var(--mute);cursor:pointer}
+.mv2-rail svg{width:34px;height:34px}.mv2-rail button.on{background:#f3ecff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--vio)}
+.mv2-ph{display:flex;align-items:center;gap:8px;margin-bottom:4px}.mv2-ph svg{width:30px;height:30px}.mv2-ph b{font:800 16px "Unbounded",sans-serif}
+.mv2-en{background:#fff3c4;border-radius:14px;padding:8px 10px;margin:4px 0 8px}.mv2-en small{font-weight:800;color:#8a5a00}
+.mv2-en div{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.mv2-en button{border:0;background:#fff;border-radius:10px;padding:5px 8px;font:700 15px "Caveat",cursive;color:var(--wine);cursor:pointer}
+.mult.mv2 .mscenes{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#241a3d;border-radius:18px;position:relative}
+.mult.mv2 .mscenes::before,.mult.mv2 .mscenes::after{content:"";position:absolute;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,transparent 0 8px,#fff3 8px 16px)}
+.mult.mv2 .mscenes::before{top:2px}.mult.mv2 .mscenes::after{bottom:2px}
+.mult.mv2 .msc{flex:none;background:#fff;border-radius:12px;min-width:104px}.mult.mv2 .msc.on{box-shadow:0 0 0 3px var(--lime)}
+.mult.mv2 .msc.add{background:#3a2f66;color:#fff}
+.mv2-tl{background:#fff;border-radius:20px;padding:12px 14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.mv2-tlh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.mv2-tlh b{font:800 15px "Unbounded",sans-serif}.mv2-tlh small{color:var(--mute);font-weight:700}
+.mv2-tr{display:flex;align-items:center;gap:8px;border:0;background:none;padding:2px 0;cursor:pointer;width:100%;text-align:left;color:var(--ink)}
+.mv2-who{width:34px;flex:none;font-size:24px;text-align:center}.mv2-pic{display:inline-block;width:24px;height:24px;border-radius:50%;background:#ffd1e1}
+.mv2-line{flex:1;position:relative;height:30px;border-radius:10px;background:#f4eefb}
+.mv2-bar{position:absolute;inset:3px;border-radius:8px;background:color-mix(in srgb,var(--vio) 22%,#fff);font:800 12px "Manrope",sans-serif;font-style:normal;color:#5a2bd6;display:flex;align-items:center;padding-left:8px}
+.mv2-tr.on .mv2-bar{background:var(--vio);color:#fff}
+.mv2-say{position:absolute;top:-4px;font-style:normal;background:var(--pink);color:#fff;border-radius:9px 9px 9px 2px;padding:2px 7px;font-weight:800;font-size:11px;white-space:nowrap;max-width:60%;overflow:hidden;text-overflow:ellipsis}
+.mv2-mus .mv2-bar{background:#fff3c4;color:#8a5a00}.mv2-mus .mv2-who{color:#e0a100;font-weight:800}
+.mv2-ticks{display:flex;gap:8px}.mv2-ticks .mv2-line{height:16px;background:none}.mv2-ticks .mv2-line span{position:absolute;transform:translateX(-50%);font-size:11px;font-weight:800;color:var(--mute)}
+.mv2-ticks .mv2-line span:first-child{transform:none}.mv2-ticks .mv2-line span:last-child{transform:translateX(-100%)}
+.mv2-empty{margin:4px 0;color:var(--mute);font-weight:700;font-size:13.5px}
+.mv2-sec{display:flex;gap:12px;align-items:flex-start;background:#241a3d;color:#fff;border-radius:20px;padding:14px;margin-top:10px}
+.mv2-sec small{font:800 12px "Unbounded",sans-serif;color:var(--lime)}.mv2-sec b{display:block;font-size:16px;margin:2px 0}
+.mv2-sec p{margin:0;font-weight:600;font-size:14px;line-height:1.45;opacity:.92}.mv2-sec em{font:700 20px "Caveat",cursive;color:#ffb3c9}
+.mv2-sec>div{flex:1}.mv2-sg{flex:none;background:#fff;border-radius:16px;padding:4px}
+@media(max-width:1000px){.mult.mv2 .mwrap.mv2w{grid-template-columns:minmax(0,1fr)}.mv2-rail{flex-direction:row;position:static;overflow-x:auto}.mv2-rail button{flex:1;min-width:64px}}
+@media(max-width:560px){.mv2-sec{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -1685,6 +1716,39 @@ function gm2Click(d){if(view!=='studio'||MV.tab!=='games')return false;
  return false}
 var _x2g=x2Click;x2Click=function(d){return gm2Click(d)||_x2g(d)};
 window.studioGames=function(){return (S.games||[]).map(function(g,i){return {id:'g'+i,title:g.n||'Моя игра',type:g.type||'catch',hero:g.hero||'⭐',bg:g.bg||'',thumb:null,play:function(){GM.cfg=JSON.parse(JSON.stringify(S.games[i]));GM.g=null;GM.msg='';view='studio';MV.tab='games';gmStart();GM.big=1;GM.pz=0;GM2.q=null;render();scrollTo(0,0)}}})};
+
+/* ---------- Мультстудия 2.0: панель инструментов, дорожки сцены, секрет мультипликатора ---------- */
+var MV2={tip:-1};
+var MV2RAIL=[['bg','Фон','<rect x="5" y="7" width="30" height="24" rx="5" fill="#bfe9ff"/><path d="M5 26l9-9 7 7 5-4 9 8v3H5z" fill="#1fb36b"/><circle cx="27" cy="14" r="3.5" fill="#ffd84d"/>'],
+ ['hero','Герои','<circle cx="20" cy="21" r="13" fill="#ffd84d"/><circle cx="15" cy="19" r="2" fill="#241a3d"/><circle cx="25" cy="19" r="2" fill="#241a3d"/><path d="M14 25q6 5 12 0" stroke="#241a3d" stroke-width="2.2" fill="none" stroke-linecap="round"/>'],
+ ['move','Движение','<path d="M6 32Q10 10 20 20T34 8" stroke="#ff2e6e" stroke-width="3" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/><circle cx="6" cy="32" r="3.5" fill="#ff2e6e"/><circle cx="34" cy="8" r="3.5" fill="#ff2e6e"/>'],
+ ['draw','Кисть','<path d="M8 32l14-14 4 4-14 14H8z" fill="#ff8a3d"/><path d="M24 16l6-6 4 4-6 6z" fill="#7b3dff"/>'],
+ ['say','Слова','<path d="M6 8h28a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H16l-7 6v-6H6a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z" fill="#3d8bff"/><path d="M11 16h18M11 21h12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>']];
+var MV2TIPS=[['Сжатие и растяжение','Когда мячик падает, он сплющивается, а когда взлетает, вытягивается. Так он кажется живым. Попробуй сделать героя больше и меньше.','bounce — прыгать мячиком'],
+ ['Сначала замах','Перед прыжком герой немного приседает. Зритель успевает понять, что сейчас будет. Поставь паузу перед большим движением.','jump — прыгать'],
+ ['Медленно в начале и в конце','Настоящие предметы разгоняются и тормозят плавно. Путь пальцем рисуй медленно у краёв и быстрее в середине.','slow — медленно'],
+ ['Одна сцена, одна мысль','В каждой сцене пусть происходит одно главное событие. Три сцены: начало, приключение, конец. Это уже история!','story — история'],
+ ['Слова и движение вместе','Пусть герой говорит в тот момент, когда двигается. Поставь реплику на ту секунду, где начинается прыжок.','talk — говорить'],
+ ['Крупный и мелкий план','Важного героя сделай большим, а далёкого маленьким. Так в мультике появляется глубина.','big — большой, small — маленький']];
+var MV2SAY=['Hello!','I can jump!','Look at me!','Good morning!','Let’s go!','Thank you!','I am happy!','Good night!'];
+function mv2Rail(P){return MV2RAIL.map(function(r){return '<button class="'+(P===r[0]?'on':'')+'" data-mpanel="'+r[0]+'"><svg viewBox="0 0 40 40" aria-hidden="true">'+r[2]+'</svg><span>'+r[1]+'</span></button>'}).join('')}
+function mv2Head(P){var r=MV2RAIL.find(function(x){return x[0]===P})||MV2RAIL[0];
+ return '<div class="mv2-ph"><svg viewBox="0 0 40 40" aria-hidden="true">'+r[2]+'</svg><b>'+r[1]+'</b></div>'+(P==='say'?'<div class="mv2-en"><small>Скажи по-английски</small><div>'+MV2SAY.map(function(w){return '<button data-mv2say="'+esc(w)+'">'+esc(w)+'</button>'}).join('')+'</div></div>':'')}
+function mv2Tracks(){var sc=mSc();if(!sc)return '';var dur=sc.dur||6,mus=(MMUS.find(function(m){return m[0]===MV.mus})||['','Тишина'])[1];
+ var rows=sc.a.map(function(a,i){var an=(MANIM.find(function(m){return m[0]===a.anim})||['','Стоит',''])[1],p=a.say?Math.min(92,Math.max(0,(a.sayAt||0)/dur*100)):0;
+  return '<button class="mv2-tr'+(MV.sel===i?' on':'')+'" data-mv2sel="'+i+'"><span class="mv2-who">'+(a.e?esc(a.e):'<i class="mv2-pic"></i>')+'</span><span class="mv2-line"><i class="mv2-bar">'+an+'</i>'+(a.say?'<i class="mv2-say" style="left:'+p+'%">'+esc(String(a.say).slice(0,22))+'</i>':'')+'</span></button>'}).join('');
+ var ticks='';for(var t=0;t<=dur;t+=2)ticks+='<span style="left:'+(t/dur*100)+'%">'+t+' с</span>';
+ return '<div class="mv2-tl"><div class="mv2-tlh"><b>Дорожки сцены '+(MV.cur+1)+'</b><small>'+dur+' секунд · нажми на героя, чтобы его настроить</small></div><div class="mv2-ticks"><span class="mv2-who"></span><span class="mv2-line">'+ticks+'</span></div>'
+ +(rows||'<p class="mv2-empty">Добавь героев во вкладке «Герои», и здесь появятся их дорожки.</p>')
+ +'<div class="mv2-tr mv2-mus"><span class="mv2-who">♪</span><span class="mv2-line"><i class="mv2-bar">Музыка: '+esc(mus)+'</i></span></div></div>'}
+function mv2Secret(){var n=MV2TIPS.length,i=MV2.tip<0?Math.abs([...today].reduce(function(a,c){return a+c.charCodeAt(0)},0))%n:MV2.tip%n,t=MV2TIPS[i];
+ return '<div class="mv2-sec"><span class="mv2-sg">'+GFACE(48)+'</span><div><small>Секрет мультипликатора</small><b>'+t[0]+'</b><p>'+t[1]+'</p><em>'+t[2]+'</em></div><button class="chip" data-mv2tip>Ещё секрет</button></div>'}
+function mv2Click(d){if(view!=='studio'||MV.tab!=='mult')return false;
+ if(d.mv2tip!==undefined){var n=MV2TIPS.length;MV2.tip=(MV2.tip<0?Math.abs([...today].reduce(function(a,c){return a+c.charCodeAt(0)},0))%n:MV2.tip)+1;render();return true}
+ if(d.mv2sel!==undefined){MV.sel=+d.mv2sel;if(MV.panel!=='move'&&MV.panel!=='say')MV.panel='move';render();return true}
+ if(d.mv2say){var s=MV.sel!=null&&mSc().a[MV.sel];if(!s){try{toast2('Сначала выбери героя на сцене или в дорожках')}catch(e){}return true}var inp=document.getElementById('msay');if(inp){inp.value=(inp.value?inp.value+' ':'')+d.mv2say;inp.focus()}return true}
+ return false}
+var _x2m=x2Click;x2Click=function(d){return mv2Click(d)||_x2m(d)};
 
 const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m===1?a:m>1&&m<5?b:c};
 function streak(){let n=0;const d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(S.days[k]){n++;d.setDate(d.getDate()-1)}else break}return n}
@@ -2414,15 +2478,15 @@ function multView(){const sc=mSc(),a=MV.sel!=null?sc.a[MV.sel]:null;
  :(a?`<div class="mselh"><span>${a.e||'🖼️'}</span><b>Что скажет герой?</b></div><div class="dadr"><input id="msay" maxlength="80" placeholder="Привет! Я…" value="${esc(a.say||'')}"><button class="chip" data-mdict>🎤</button></div><button class="act b" data-msayok>Сохранить реплику</button>
   <h4>Когда скажет: на ${(a.sayAt||0).toFixed(1)} сек</h4><input type="range" min="0" max="${Math.max(1,(sc.dur||6)-1)}" step="0.5" value="${a.sayAt||0}" data-msayat class="mrange"><p class="hint">Реплику озвучит голос Джинна.</p>`:'<p class="hint">Выбери героя на сцене, и он что-нибудь скажет.</p>');
  const saved=ONLINE?[]:MSAVED();
- return `<div class="mult">
+ return `<div class="mult mv2">
  <div class="mtop"><input id="mtitle" class="mtitle" maxlength="40" value="${esc(MV.title)}" aria-label="Название мультика"><span class="sp"></span>${MV.msg?`<span class="mmsg">${esc(MV.msg)}</span>`:''}<button class="chip" data-mnew>Новый</button><button class="chip pri" data-msave>💾 Сохранить</button><button class="chip" data-mvid>🎬 Скачать видео</button></div>
  <div class="mideas"><button class="mbig idea" data-midea><span>💡</span><b>Идея от Джинна</b><small>подскажу тему</small></button><button class="mbig auto" data-mauto><span>✨</span><b>Оживить всех</b><small>движения сами</small></button><button class="mbig free" data-mnew><span>🎨</span><b>Свободная тема</b><small>чистая сцена</small></button></div>
  ${MV.idea!=null?(()=>{const t=MIDEA[MV.idea];return `<div class="midea"><span class="mi-g">${GFACE(54)}</span><div><small>Джинн предлагает тему</small><b>«${esc(t[0])}»</b><span class="mi-h">${t[2].join(' ')} ${(t[3]||[]).join('')} · ${(MBG.find(b=>b[0]===t[1])||['','',''])[1]}</span></div><div class="mi-a"><button class="go sm" data-mplot>🪄 Собрать мультик сам</button><button class="chip" data-mstart1>Сделаю сама</button><button class="chip" data-midea>Другая идея</button></div></div>`})():''}
  <div class="mstories"><b>Готовые истории:</b>${MSTORY.map((s,i)=>`<button data-mstory="${i}"><span>${s.e}</span>${s.n}</button>`).join('')}</div>
- <div class="mwrap"><div class="mstage"><div class="mcvw"><canvas id="mcv" width="${MW}" height="${MH}"></canvas>${MV.play===2?`<div class="mprogw"><i id="mprog"></i></div>`:''}</div>
+ <div class="mwrap mv2w"><nav class="mv2-rail">${mv2Rail(P)}</nav><div class="mstage"><div class="mcvw"><canvas id="mcv" width="${MW}" height="${MH}"></canvas>${MV.play===2?`<div class="mprogw"><i id="mprog"></i></div>`:''}</div>
   <div class="mctrl">${MV.play?`<button class="go" data-mstop>■ Стоп</button>`:`<button class="go" data-mplayall>▶ Смотреть мультик</button><button class="chip" data-mplay1>▶ Эту сцену</button>`}</div>
-  <div class="mscenes">${MV.sc.map((s,i)=>`<button class="msc ${i===MV.cur?'on':''}" data-msc="${i}"><span>${(MBG.find(b=>b[0]===s.bg)||['','',''])[2]}</span>Сцена ${i+1}<small>${s.a.map(q=>q.e||'🎨').slice(0,4).join('')}</small></button>`).join('')}<button class="msc add" data-maddsc>＋ Сцена</button>${MV.sc.length>1?`<button class="msc add" data-mdelsc>🗑 Убрать сцену</button>`:''}</div></div>
- <aside class="mpanel"><div class="mtabs">${[['bg','Фон'],['draw','Рисовать'],['hero','Герои'],['move','Движение'],['say','Слова']].map(([k,n])=>`<button class="${P===k?'on':''}" data-mpanel="${k}">${n}</button>`).join('')}</div>${panel}</aside></div>
+  <div class="mscenes">${MV.sc.map((s,i)=>`<button class="msc ${i===MV.cur?'on':''}" data-msc="${i}"><span>${(MBG.find(b=>b[0]===s.bg)||['','',''])[2]}</span>Сцена ${i+1}<small>${s.a.map(q=>q.e||'🎨').slice(0,4).join('')}</small></button>`).join('')}<button class="msc add" data-maddsc>＋ Сцена</button>${MV.sc.length>1?`<button class="msc add" data-mdelsc>🗑 Убрать сцену</button>`:''}</div>${mv2Tracks()}${mv2Secret()}</div>
+ <aside class="mpanel">${mv2Head(P)}${panel}</aside></div>
  ${MV.pad?`<div class="mpadw"><div class="mpadb"><h3>Нарисуй своего героя</h3><p class="hint">Рисуй на прозрачном листе — фон не нужен. Потом герой оживёт!</p><canvas id="mpad" width="420" height="420"></canvas>${mPenTools()}<div class="row"><button class="go" data-mpaddone>Готово — на сцену!</button><button class="chip" data-mpadx>Отмена</button></div></div></div>`:''}
  ${saved.length?`<div class="sec"><h2>Мои мультики</h2><span>${saved.length}</span></div><div class="mlib">${saved.map((m,i)=>`<div class="mli"><button data-mopen="${i}"><span>${(MBG.find(b=>b[0]===m.sc[0].bg)||['','','🎬'])[2]}</span><b>${esc(m.title)}</b><small>${m.sc.length} ${plural(m.sc.length,'сцена','сцены','сцен')} · ${esc(m.d||'')}</small></button><button class="mlx" data-mrm="${i}" aria-label="Удалить">✕</button></div>`).join('')}</div>`:''}
  </div>`}
