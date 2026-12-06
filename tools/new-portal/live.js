@@ -77,7 +77,7 @@ function lvView(){var R=LV.room;if(R&&R.g==='mk'&&R.st==='go'&&!(R.left&&R.left[
  var body=R.st==='wait'?'<div class="lv-wait"><div class="lv-spin">'+g[0]+'</div><b>Ждём '+esc(crF(peer,'у'))+'…</b><p>Приглашение отправлено. Как только '+esc(peer)+' нажмёт «Играем!», игра начнётся.</p></div>'
   :R.st==='no'?'<div class="lv-wait"><b>'+esc(peer)+' сейчас не может.</b><p>Попробуйте чуть позже.</p><button class="b2" data-lvquit="1">Хорошо</button></div>'
   :left?'<div class="lv-wait"><b>'+esc(peer)+' вышла из игры.</b><button class="b2" data-lvquit="1">Выйти</button></div>'
-  :'<div class="lv-stage" id="lvst">'+(R.g==='draw'?lvDrawHtml():R.g==='five'?'<div id="lvfive"></div>':'<div id="lvpong"></div>')+'<div class="lv-cur" id="lvcur"><i></i><span>'+esc(peer)+'</span></div></div>'
+  :'<div class="lv-stage" id="lvst">'+(lvIsAr(R.g)?lvArHtml(R.g):R.g==='draw'?lvDrawHtml():R.g==='five'?'<div id="lvfive"></div>':'<div id="lvpong"></div>')+'<div class="lv-cur" id="lvcur"><i></i><span>'+esc(peer)+'</span></div></div>'
    +'<div id="lvvo">'+lvVoBar()+'</div>'+'<div class="lv-chat"><div class="cr-st">'+CRST.map(function(s){return '<button data-lvst="'+s+'">'+s+'</button>'}).join('')+'</div><div class="lv-said" id="lvsaid"></div></div>';
  return shell('<div class="h3w du lv">'+head+body+'</div>','duel')}
 function lvOnRoom(p,prev){var R=LV.room;if(!R)return;
@@ -90,7 +90,8 @@ function lvOnRoom(p,prev){var R=LV.room;if(!R)return;
  if(R.g==='five'&&(/^\/m/.test(p)||p==='/'))lvFiveDraw();
  if(R.g==='pong'&&LV.side===0&&/^\/gy/.test(p)){LV.gy=R.gy}
  if(R.g==='pong'&&LV.side===1&&/^\/p/.test(p)){LV.ps=R.p;LV.pst=performance.now()}
- if(/^\/rev/.test(p)&&R.rev&&R.rev!==LV.revSeen){LV.revSeen=R.rev;LV.rec=0;lvBindGame()}}
+ if(lvIsAr(R.g)&&(/^\/ev/.test(p)||p==='/'))lvArPump();
+ if(/^\/rev/.test(p)&&R.rev&&R.rev!==LV.revSeen){LV.revSeen=R.rev;LV.rec=0;if(lvIsAr(R.g)){if(LV.evSeen)LV.evSeen={};lvArPost({lz:'rematch'})}else lvBindGame()}}
 function lvBind(){if(view!=='live'||!LV.room||LV.room.st!=='go')return;var st=document.getElementById('lvst');if(!st)return;
  st.addEventListener('pointermove',function(e){var b=st.getBoundingClientRect(),n=performance.now();if(n-LV.lastCur<90)return;LV.lastCur=n;lvW('rooms/'+LV.id+'/cur/'+lvKey(lvMe()),{x:+((e.clientX-b.left)/b.width).toFixed(3),y:+((e.clientY-b.top)/b.height).toFixed(3)})});
  lvShowCur();lvShowSay();lvBindGame()}
@@ -98,12 +99,12 @@ function lvShowCur(){var R=LV.room,c=document.getElementById('lvcur'),st=documen
  c.style.display='block';c.style.left=(v.x*100)+'%';c.style.top=(v.y*100)+'%'}
 function lvShowSay(){var R=LV.room,s=document.getElementById('lvsaid');if(!R||!s||!R.say)return;var L=Object.keys(R.say).map(function(k){return R.say[k]}).sort(function(a,b){return a.t-b.t}).slice(-6);
  s.innerHTML=L.map(function(x){return '<span class="'+(x.n===lvMe()?'me':'')+'"><small>'+esc(x.n)+'</small>'+esc(x.s)+'</span>'}).join('')}
-function lvBindGame(){var R=LV.room;if(!R)return;if(R.g==='draw')lvDrawBind();else if(R.g==='five')lvFiveDraw();else lvPong()}
+function lvBindGame(){var R=LV.room;if(!R)return;if(lvIsAr(R.g)){LV.evSeen=null;return}if(R.g==='draw')lvDrawBind();else if(R.g==='five')lvFiveDraw();else lvPong()}
 /* запись результата в чемпионат: пишет только сторона a */
 function lvRecord(sa,sb){if(LV.rec)return;LV.rec=1;var R=LV.room,me=lvMe(),w=sa>sb?0:sb>sa?1:-1;
  if(w===(LV.side)){try{sfx.great();confetti()}catch(e){}}
  if(LV.side!==0)return;var X=duX(),peer=LV.peer,pl=(CR.mem||[]).find(function(m){return m.name===(FRM?me:peer)}),lg=FRM?duMyLg():pl&&pl.role==='friend'?'fr':'fam';
- var rec={t:Date.now(),d:today,g:R.g==='five'?'five':'pong',a:R.a,b:R.b,sa:sa,sb:sb,w:w,lg:lg,net:1};X.res.push(rec);save();crPost(peer,'match','',rec).catch(function(){})}
+ var rec={t:Date.now(),d:today,g:lvIsAr(R.g)?R.g:R.g==='five'?'five':'pong',a:R.a,b:R.b,sa:sa,sb:sb,w:w,lg:lg,net:1};X.res.push(rec);save();crPost(peer,'match','',rec).catch(function(){})}
 /* --- рисуем вместе --- */
 var LVSTP=['⭐','❤️','🌸','🐱','🐶','🦄','🌈','☀️','🏠','🌳','🚀','🎈'];
 function lvImgAt(x,im,X,Y,w){var h=w*im.naturalHeight/im.naturalWidth;x.save();x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=10;x.fillStyle='#fff';x.fillRect(X-w/2-6,Y-h/2-6,w+12,h+12);x.shadowBlur=0;x.drawImage(im,X-w/2,Y-h/2,w,h);x.restore()}
@@ -170,7 +171,7 @@ function lvClick(d){
  if(d.lvsz){LV.sz=+d.lvsz;document.querySelectorAll('[data-lvsz]').forEach(function(b){b.classList.toggle('on',b.dataset.lvsz===d.lvsz)});return true}
  if(d.lvclr){lvW('rooms/'+LV.id,{s:null,clr:Date.now()},'PATCH');return true}
  if(d.lvsave){var cv=document.getElementById('lvcv');if(cv&&ONLINE&&!FRM){var u=cv.toDataURL('image/png'),th=document.createElement('canvas');th.width=200;th.height=125;th.getContext('2d').drawImage(cv,0,0,200,125);gs('saveArt',u,'Рисунок с '+crF(LV.peer,'ой'),th.toDataURL('image/jpeg',.7)).then(function(){try{toast2('Сохранено в портфолио!')}catch(e){}}).catch(function(){})}else{try{toast2(FRM?'Рисунок сохранится у Лизы, когда она нажмёт эту кнопку':'Нет связи')}catch(e){}}return true}
- if(d.lvrev){var R=LV.room;if(!R)return true;LV.rec=0;lvW('rooms/'+LV.id,{m:null,p:null,rev:Date.now()},'PATCH');return true}
+ if(d.lvrev){var R=LV.room;if(!R)return true;LV.rec=0;lvW('rooms/'+LV.id,{m:null,p:null,ev:null,rev:Date.now()},'PATCH');return true}
  return false}
 /* подключение */
 XV.live=lvView;V2G.live='duel';
@@ -188,3 +189,25 @@ function lvMkLaunch(){if(!LV.rt||!window.ONLINE)return '';lvStart();var L=lvOnli
  return '<div class="lv-mkl"><b>👫 Сделать игру вместе:</b>'+ppl.map(function(n){var on=L.indexOf(lvKey(n))>=0;return '<button class="'+(on?'b1':'b3')+'" data-lvinv="'+esc(n)+'" data-g="mk"'+(on?'':' disabled title="не в сети"')+'>'+(on?'🟢 ':'')+esc(n)+'</button>'}).join('')+'<small class="cr-mute">'+(L.length?'нажми на того, кто в сети':'позови, когда кто-то будет в портале')+'</small></div>'}
 function lvMkBind(){var st=document.getElementById('lvst');if(!st||!LV.mk)return;lvShowCur();
  st.addEventListener('pointermove',function(e){var b=st.getBoundingClientRect(),n=performance.now();if(n-LV.lastCur<90)return;LV.lastCur=n;lvW('rooms/'+LV.id+'/cur/'+lvKey(lvMe()),{x:+((e.clientX-b.left)/b.width).toFixed(3),y:+((e.clientY-b.top)/b.height).toFixed(3)})})}
+
+/* --- игры Игротеки на двоих через интернет (iframe new/ar/*.html) ---
+ Регистрация (из arcade.js): lvRegisterGame('c4','🔴','Четыре в ряд','ar/c4.html')
+ Протокол postMessage (только с iframe этой комнаты):
+  портал → игра: {lz:'room',side:0|1,me,peer,first:0}  (side 0 — пригласивший, ходит первым; игра сбрасывается)
+                 сразу после 'room' — повтор всех ходов с начала партии ({lz:'msg',d,mine:true} — свои), чтобы восстановить партию после перерисовки
+                 {lz:'msg',d}  — ход/состояние от партнёра; {lz:'rematch'} — начать заново; {lz:'peerLeft'}
+  игра → портал: {lz:'ready'} — после загрузки (портал ответит 'room'); {lz:'send',d} — отправить партнёру (JSON, ≤8 КБ);
+                 {lz:'end',sa,sb} — итог матча (очки стороны 0 и 1), пишется в чемпионат один раз */
+var LVSRC={};
+function lvIsAr(g){return /^ar_/.test(g||'')}
+function lvRegisterGame(id,ic,name,src){id=String(id).replace(/[^a-z0-9]/gi,'');LVG['ar_'+id]=[ic,name];LVSRC['ar_'+id]=src}
+window.lvRegisterGame=lvRegisterGame;
+function lvArHtml(g){return '<iframe id="lvar" class="lv-ar" src="'+esc(LVSRC[g]||'about:blank')+'" allow="autoplay"></iframe>'}
+function lvArWin(){var f=document.getElementById('lvar');return f&&f.contentWindow}
+function lvArPost(o){var w=lvArWin();if(w)try{w.postMessage(o,'*')}catch(e){}}
+function lvArStart(){LV.evSeen={};lvArPost({lz:'room',side:LV.side,me:lvMe(),peer:LV.peer,first:0});lvArPump(1)}
+function lvArPump(all){var R=LV.room;if(!R||!LV.evSeen)return;var E=R.ev||{};Object.keys(E).sort().forEach(function(k){if(LV.evSeen[k])return;LV.evSeen[k]=1;var e=E[k];if(!e)return;if(e.f!==LV.side)lvArPost({lz:'msg',d:e.d});else if(all)lvArPost({lz:'msg',d:e.d,mine:true})})}
+window.addEventListener('message',function(e){var w=lvArWin();if(!w||e.source!==w||!LV.id)return;var m=e.data||{};
+ if(m.lz==='ready'){lvArStart();return}
+ if(m.lz==='send'){var j;try{j=JSON.stringify(m.d)}catch(_){return}if(!j||j.length>8000)return;lvW('rooms/'+LV.id+'/ev',{f:LV.side,d:m.d,t:{'.sv':'timestamp'}},'POST');return}
+ if(m.lz==='end'){lvRecord(+m.sa||0,+m.sb||0)}});

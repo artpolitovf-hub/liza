@@ -47,3 +47,5 @@
 .lv-mkbar b{font:800 16px "Unbounded",Manrope,sans-serif}
 .lv-mkl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border-radius:18px;padding:8px 12px;margin:0 0 10px;box-shadow:var(--sh)}
 .lv-mkl button{padding:6px 12px}
+
+.lv-ar{width:100%;height:min(72vh,640px);border:0;border-radius:18px;background:#fff;display:block}
