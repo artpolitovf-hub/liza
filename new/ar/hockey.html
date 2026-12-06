@@ -37,9 +37,9 @@ function draw(){x.clearRect(0,0,W,H);x.strokeStyle='#bcdcf5';x.lineWidth=4;x.beg
  x.font='800 '+Math.round(W*.12)+'px Manrope,sans-serif';x.textAlign='center';x.globalAlpha=.25;x.fillStyle=DUO.col[1];x.fillText(sc[1],W*.88,H/2-W*.05);x.fillStyle=DUO.col[0];x.fillText(sc[0],W*.88,H/2+W*.14);x.globalAlpha=1;
  if(pk){x.fillStyle='#241a3d';x.beginPath();x.arc(pk.x,pk.y,PR,0,7);x.fill();x.fillStyle='#ffd84d';x.beginPath();x.arc(pk.x,pk.y,PR*.45,0,7);x.fill()}
  for(var i=0;i<2;i++){x.fillStyle=DUO.col[i];x.beginPath();x.arc(M[i].x,M[i].y,R,0,7);x.fill();x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.arc(M[i].x,M[i].y,R*.45,0,7);x.fill()}}
-function loop(){step();step();draw();requestAnimationFrame(loop)}
+
 addEventListener('resize',function(){size();reset()});size();reset();
-DUO.init({id:'hockey',title:'Хоккей на столе',rules:'Отбивай шайбу битой и забей в ворота соперника. Кто первым забьёт '+GOAL+', тот победил. Вдвоём: каждая двигает свою биту пальцем на своей половине.',ai:true,net:false,start:start,apply:function(){},aiMove:function(){return null},result:function(){return 'Счёт '+sc[0]+' : '+sc[1]}});
+DUO.init({id:'hockey',title:'Хоккей на столе',rules:'Отбивай шайбу битой и забей в ворота соперника. Кто первым забьёт '+GOAL+', тот победил. Вдвоём: каждая двигает свою биту пальцем на своей половине.',ai:true,net:false,speeds:[.45,.7,1],start:start,apply:function(){},aiMove:function(){return null},result:function(){return 'Счёт '+sc[0]+' : '+sc[1]}});
 if(!matchMedia('(pointer:coarse)').matches){}else document.getElementById('k').textContent='Каждая двигает свою биту пальцем на своей половине поля.';
-loop();
+DUO.loop(step,draw,120);
 </script></body></html>

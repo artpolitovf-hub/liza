@@ -36,8 +36,8 @@ function draw(){x.clearRect(0,0,cv.width,cv.height);x.fillStyle='rgba(255,255,25
  if(S)S.forEach(function(s,i){x.fillStyle='#fff';x.beginPath();x.arc(s.x*CS+CS/2,s.y*CS+CS/2,CS*.35,0,7);x.fill()});
  x.font='800 '+Math.round(CS*1.6)+'px Manrope,sans-serif';x.textAlign='center';x.fillStyle=DUO.col[0];x.fillText(wins[0],CW*CS*.3,CS*2.2);x.fillStyle=DUO.col[1];x.fillText(wins[1],CW*CS*.7,CS*2.2);
  if(msg||tick<0&&run){x.fillStyle='#fff';x.font='800 '+Math.round(CS*2)+'px Manrope,sans-serif';x.fillText(msg||'Приготовились…',CW*CS/2,CH*CS/2)}}
-function loop(){step();draw();requestAnimationFrame(loop)}
+
 addEventListener('resize',size);size();
-DUO.init({id:'trails',title:'Дорожки',rules:'Каждая оставляет за собой цветную дорожку. Врежешься в стену или в дорожку — раунд проигран. Заставь соперницу врезаться первой! Играем до '+TO+' побед.',ai:true,net:false,start:start,apply:function(){},aiMove:function(){return null},result:function(){return 'Раунды '+wins[0]+' : '+wins[1]}});
-loop();
+DUO.init({id:'trails',title:'Дорожки',rules:'Каждая оставляет за собой цветную дорожку. Врежешься в стену или в дорожку — раунд проигран. Заставь соперницу врезаться первой! Играем до '+TO+' побед.',ai:true,net:false,speeds:[.4,.6,.85],start:start,apply:function(){},aiMove:function(){return null},result:function(){return 'Раунды '+wins[0]+' : '+wins[1]}});
+DUO.loop(step,draw,60);
 </script></body></html>

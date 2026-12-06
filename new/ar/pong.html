@@ -35,8 +35,8 @@ function draw(){x.clearRect(0,0,W,H);x.setLineDash([H*.03,H*.03]);x.strokeStyle=
  x.font='800 '+Math.round(H*.16)+'px Manrope,sans-serif';x.textAlign='center';x.fillStyle='rgba(255,255,255,.18)';x.fillText(sc[0],W*.38,H*.2);x.fillText(sc[1],W*.62,H*.2);
  var px=[W*.04,W-W*.04];for(var i=0;i<2;i++){x.fillStyle=DUO.col[i];x.beginPath();x.roundRect(px[i]-PW,P[i]-PH/2,PW*2,PH,PW);x.fill()}
  if(ball){x.fillStyle='#ffd84d';x.beginPath();x.arc(ball.x,ball.y,BR,0,7);x.fill()}}
-function loop(){step();draw();requestAnimationFrame(loop)}
+
 addEventListener('resize',size);size();newBall(0);
-DUO.init({id:'pong',title:'Теннис на двоих',rules:'Отбивай мячик ракеткой. Если ударить краем ракетки, мяч полетит наискосок. Кто первым наберёт '+GOAL+' очков, тот победил.',ai:true,net:false,start:start,apply:function(){},aiMove:function(){return null},result:function(){return 'Счёт '+sc[0]+' : '+sc[1]}});
-loop();
+DUO.init({id:'pong',title:'Теннис на двоих',rules:'Отбивай мячик ракеткой. Если ударить краем ракетки, мяч полетит наискосок. Кто первым наберёт '+GOAL+' очков, тот победил.',ai:true,net:false,speeds:[.55,.75,1],start:start,apply:function(){},aiMove:function(){return null},result:function(){return 'Счёт '+sc[0]+' : '+sc[1]}});
+DUO.loop(step,draw,60);
 </script></body></html>

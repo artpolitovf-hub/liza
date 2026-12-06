@@ -15,6 +15,7 @@ canvas{display:block;border-radius:16px;background:#120a28;box-shadow:0 0 0 3px 
 .pad button{width:64px;height:64px;border-radius:18px;border:0;background:#3a2670;color:#fff;font-size:28px;font-weight:800}
 .pad button:active{background:#7b3dff}
 .btn{border:0;border-radius:14px;padding:12px 16px;background:#ff2e6e;color:#fff;font:800 16px Manrope,system-ui,sans-serif;cursor:pointer}
+.sp{display:flex;gap:6px;justify-content:center;margin-bottom:14px}.sp button{border:0;border-radius:12px;padding:8px 10px;background:#3a2670;color:#fff;font:800 13px Manrope,system-ui,sans-serif;cursor:pointer}.sp button.on{background:#ffd84d;color:#241a3d}
 .ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(18,10,40,.78)}
 .ov[hidden]{display:none}
 .card{background:#2a1a50;border-radius:24px;padding:26px 28px;text-align:center;max-width:320px}
@@ -34,12 +35,12 @@ canvas{display:block;border-radius:16px;background:#120a28;box-shadow:0 0 0 3px 
  </div>
  <div class="pad"><button data-k="L">◀</button><button data-k="R2">⟳</button><button data-k="D">▼</button><button data-k="H">⤓</button><button data-k="R">▶</button></div>
 </div>
-<div class="ov" id="ov"><div class="card"><h1 id="ot">Блокопад</h1><p id="op">Собирай полные ряды из падающих фигур. Чем больше рядов сразу, тем больше очков!</p><button class="btn" id="go">Играть</button></div></div>
+<div class="ov" id="ov"><div class="card"><h1 id="ot">Блокопад</h1><p id="op">Собирай полные ряды из падающих фигур. Чем больше рядов сразу, тем больше очков!</p><div class="sp" id="spd"><button data-bs="0">🐢 Медленно</button><button data-bs="1">🚶 Нормально</button><button data-bs="2">🐇 Быстро</button></div><button class="btn" id="go">Играть</button></div></div>
 <script>
 /* Правила игры можно менять через адрес (для «Как это сделано»):
    ?cols=10&rows=20&speed=800&faster=0.82&lines=10&pts=100,300,500,800&ghost=1&pieces=0123456 */
 var Q=new URLSearchParams(location.search),qn=function(k,d,a,b){var v=parseFloat(Q.get(k));return isNaN(v)?d:Math.min(b,Math.max(a,v))};
-var COLS=qn('cols',10,4,20)|0,ROWS=qn('rows',20,8,30)|0,CS=30,SPEED=qn('speed',800,100,3000),FASTER=qn('faster',.82,.5,1),UPL=qn('lines',10,1,100)|0,GHOST=Q.get('ghost')!=='0';
+var COLS=qn('cols',10,4,20)|0,ROWS=qn('rows',20,8,30)|0,CS=30,SPEED=qn('speed',800,100,3000),FASTER=qn('faster',.82,.5,1),CUST=Q.has('speed')||Q.has('faster'),BSP=[[1100,.9],[800,.87],[550,.84]],BS=+(localStorage.getItem('ar-bspd')||0),UPL=qn('lines',10,1,100)|0,GHOST=Q.get('ghost')!=='0';
 var PTS=(Q.get('pts')||'100,300,500,800').split(',').map(Number);PTS.unshift(0);
 var C=['#ff2e6e','#ffd84d','#3d8bff','#1fb36b','#ff8a3d','#7b3dff','#3ddcff'];
 var P0=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]]];
@@ -68,7 +69,8 @@ function lock(){cur.m.forEach(function(r,ri){r.forEach(function(v,ci){if(v&&cur.
 function end(){over=true;if(score>best){best=score;localStorage.setItem(BK,best)}ui();
  document.getElementById('ot').textContent='Игра окончена';document.getElementById('op').textContent='Очки: '+score+'. Рядов: '+lines+'. Рекорд: '+best+'.';document.getElementById('go').textContent='Ещё раз';document.getElementById('ov').hidden=false;
  try{parent.postMessage({ar:'score',game:'blocks',score:score},'*')}catch(e){}}
-function start(){G=[];for(var r=0;r<ROWS;r++)G.push(new Array(COLS).fill(-1));score=0;lines=0;level=1;nxt=null;bag=[];fx=[];over=false;paused=false;document.getElementById('ov').hidden=true;spawn();ui()}
+function preset(){if(CUST)return;if(!(BS>=0&&BS<=2))BS=0;SPEED=BSP[BS][0];FASTER=BSP[BS][1];document.querySelectorAll('[data-bs]').forEach(function(b){b.classList.toggle('on',+b.dataset.bs===BS)})}
+function start(){preset();G=[];for(var r=0;r<ROWS;r++)G.push(new Array(COLS).fill(-1));score=0;lines=0;level=1;nxt=null;bag=[];fx=[];over=false;paused=false;document.getElementById('ov').hidden=true;spawn();ui()}
 function ui(){document.getElementById('sc').textContent=score;document.getElementById('lv').textContent=level;document.getElementById('bs').textContent=best}
 function cell(g,X,Y,s,col,a){g.globalAlpha=a==null?1:a;var p=Math.max(1,s*.06),r=s*.22;g.fillStyle=col;rr(g,X+p,Y+p,s-2*p,s-2*p,r);g.fill();g.fillStyle='rgba(255,255,255,.35)';rr(g,X+s*.2,Y+s*.16,s*.32,s*.16,s*.08);g.fill();g.fillStyle='rgba(0,0,0,.18)';rr(g,X+p,Y+s*.7,s-2*p,s*.3-p,r*.6);g.fill();g.globalAlpha=1}
 function rr(g,X,Y,w,h,r){g.beginPath();g.moveTo(X+r,Y);g.arcTo(X+w,Y,X+w,Y+h,r);g.arcTo(X+w,Y+h,X,Y+h,r);g.arcTo(X,Y+h,X,Y,r);g.arcTo(X,Y,X+w,Y,r);g.closePath()}
@@ -80,14 +82,14 @@ function draw(){if(!G)return;x.clearRect(0,0,cv.width,cv.height);
  fx=fx.filter(function(f){f.t+=1;var s=CS*(1+f.t/10);x.globalAlpha=Math.max(0,1-f.t/18);x.fillStyle=f.col;x.font=Math.round(s*.8)+'px sans-serif';x.textAlign='center';x.fillText('✦',f.x*CS+CS/2,f.y*CS+CS*.8-f.t);x.globalAlpha=1;return f.t<18});
  if(paused&&!over){x.fillStyle='rgba(18,10,40,.7)';x.fillRect(0,0,cv.width,cv.height);x.fillStyle='#fff';x.font='800 '+Math.round(CS*1.1)+'px Manrope,sans-serif';x.textAlign='center';x.fillText('Пауза',cv.width/2,cv.height/2)}}
 function drawNext(){nxx.clearRect(0,0,nx.width,nx.height);var m=nxt.m,s=Math.min(nx.width/4.5,nx.height/2.6),ox=(nx.width-m[0].length*s)/2,oy=(nx.height-m.length*s)/2;m.forEach(function(r,ri){r.forEach(function(v,ci){if(v)cell(nxx,ox+ci*s,oy+ri*s,s,C[nxt.k])})})}
-function loop(t){var dt=t-last;last=t;if(!over&&!paused){acc+=dt;var sp=Math.max(60,SPEED*Math.pow(FASTER,level-1));while(acc>sp){acc-=sp;down()}}draw();requestAnimationFrame(loop)}
+function loop(t){var dt=Math.min(250,t-last);last=t;if(!over&&!paused){acc+=dt;var sp=Math.max(60,SPEED*Math.pow(FASTER,level-1));while(acc>sp){acc-=sp;down()}}draw();requestAnimationFrame(loop)}
 var AC=null;function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d+.05);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d+.06)}catch(e){}}
 function act(k){if(over||(paused&&k!=='P'))return;if(k==='L')move(-1);else if(k==='R')move(1);else if(k==='D'){if(down())score+=1;ui()}else if(k==='R2')tryRot();else if(k==='H'){hard();ui()}else if(k==='P')pause();acc=k==='D'?0:acc}
 function pause(){if(over)return;paused=!paused;document.getElementById('pz').textContent=paused?'Дальше':'Пауза'}
 addEventListener('keydown',function(e){var m={ArrowLeft:'L',ArrowRight:'R',ArrowDown:'D',ArrowUp:'R2',' ':'H',p:'P',P:'P','з':'P'}[e.key];if(m){e.preventDefault();act(m)}else if(e.key==='Enter'&&over)start()});
 var rep=null;document.querySelectorAll('.pad button').forEach(function(b){var k=b.dataset.k;b.addEventListener('pointerdown',function(e){e.preventDefault();act(k);if(k==='L'||k==='R'||k==='D'){clearInterval(rep);rep=setInterval(function(){act(k)},110)}});['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,function(){clearInterval(rep)})})});
 var sx,sy,st;cv.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;st=Date.now()});cv.addEventListener('pointerup',function(e){var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)<12&&Math.abs(dy)<12&&Date.now()-st<300)act('R2');else if(Math.abs(dx)>Math.abs(dy)){var n=Math.round(dx/CS);for(var i=0;i<Math.abs(n);i++)act(n<0?'L':'R')}else if(dy>CS*3)act('H');else if(dy>0)act('D')});
-document.getElementById('go').onclick=start;document.getElementById('pz').onclick=pause;
+document.getElementById('go').onclick=start;document.getElementById('spd').onclick=function(e){var b=e.target.closest('button');if(!b)return;BS=+b.dataset.bs;localStorage.setItem('ar-bspd',BS);preset()};if(CUST)document.getElementById('spd').style.display='none';preset();document.getElementById('pz').onclick=pause;
 addEventListener('blur',function(){if(!over&&!paused)pause()});
 addEventListener('resize',fit);fit();G=[];for(var r=0;r<ROWS;r++)G.push(new Array(COLS).fill(-1));nxt=pick();drawNext();requestAnimationFrame(loop);
 </script></body></html>
