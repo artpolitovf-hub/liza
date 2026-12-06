@@ -90,7 +90,7 @@ function crClick(d){
  if(d.crrx){crPost('','react','',{id:d.crrx,s:d.s}).then(crRefresh).catch(function(){});return true}
  if(d.crshare!==undefined){var w=worksAll()[+d.crshare];if(!w)return true;var th=w.th&&w.th.length<40000?w.th:'';crPost('','share',w.t,{id:w.id,th:th,ic:w.ic}).then(function(){try{toast2('Показано!')}catch(_){}render()}).catch(function(){});return true}
  if(d.frcode){frCodeView();return true}
- if(d.go==='pin'&&window.FRM){LG.adult(2);view='pin';render();return true}
+ if(d.go==='pin'&&window.FRM){LG.forget();LG.adult(2);view='pin';render();return true}
  return false}
 /* вход подружки: один раз код на устройстве, дальше — музыкальная игра дня */
 function frBoot(r){FR.name=r.name;FR.on=1;window.FRM=1;window.P_USER=null;

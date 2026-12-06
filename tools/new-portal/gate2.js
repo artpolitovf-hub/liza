@@ -29,7 +29,11 @@ function stop(){tm.forEach(clearTimeout);tm=[];live=0;busy=0}
 function dots(){var d=el('lgdots');if(!d)return;var h='';for(var k=0;k<goal;k++)h+='<i class="'+(k<prog?'lg-on':'')+'"></i>';d.innerHTML=h}
 function setP(n){prog=n;dots()}
 function msg(t){var m=el('lgmsg');if(!m)return;m.textContent=t;m.classList.add('lg-on');clearTimeout(msg.t);msg.t=setTimeout(function(){m.classList.remove('lg-on')},1600)}
-function win(){stop();fan();el('lgwt').textContent=AD?'Добро пожаловать в кабинет!':V[cur].w;el('lgwin').classList.add('lg-on');try{confetti()}catch(e){}window.__hiSaid=1;setTimeout(function(){var t=AD?'Получилось! Добро пожаловать!':'Ура, получилось! Привет, Лиза! С чего начнём?';try{if(typeof genieSay==='function'&&!AD)genieSay(t);else speak(t,{kind:'genie'})}catch(e){}},500);
+function pk(){return 'lzpass'+(AD||0)}
+function td(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function passed(){try{return localStorage.getItem(pk())===td()}catch(e){return false}}
+function forget(){try{['lzpass0','lzpass1','lzpass2'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}}
+function win(){stop();try{localStorage.setItem(pk(),td())}catch(e){}fan();el('lgwt').textContent=AD?'Добро пожаловать в кабинет!':V[cur].w;el('lgwin').classList.add('lg-on');try{confetti()}catch(e){}window.__hiSaid=1;setTimeout(function(){var t=AD?'Получилось! Добро пожаловать!':'Ура, получилось! Привет, Лиза! С чего начнём?';try{if(typeof genieSay==='function'&&!AD)genieSay(t);else speak(t,{kind:'genie'})}catch(e){}},500);
  setTimeout(function(){if(el('lgwin')&&view==='pin'){view=AD===2?'friend':AD?'parent':'home';AD=0;render()}},3200)}
 function wrong(t){oops();var s=el('lgst');s.classList.remove('lg-shake');void s.offsetWidth;s.classList.add('lg-shake');msg(t)}
 function playSeq(){busy=1;pos=0;if(E.reset)E.reset();setP(0);msg('Слушай…');seq.forEach(function(i,k){later(function(){E.show(i);E.snd(i)},700+k*650)});later(function(){busy=0;if(E.home)E.home();msg('Теперь ты!')},700+seq.length*650+200)}
@@ -47,7 +51,7 @@ function view2(){var v=V[cur];
  +'<div class="lg-ctl"><button class="lg-cb" id="lgag">'+(v.id==='rain'?'Колокольчик ещё раз':'Послушать ещё раз')+'</button><div class="lg-dots" id="lgdots"></div></div><div class="lg-msg" id="lgmsg"></div>'
  +'<div class="lg-cover" id="lgcv"><button id="lggo">Сыграть</button></div><div class="lg-win" id="lgwin"><div><b>Получилось!</b><p id="lgwt"></p><button id="lgin">'+(AD===2?'В мой кабинет':AD?'В кабинет родителей':'Войти в портал')+'</button></div></div></section>'
  +'<aside class="lg-side"><div class="lg-gc"><div class="lg-gw">'+GENIE_FULL+'</div><div class="lg-bubl">'+(AD===2?'Привет, '+esc(window.FR&&FR.name||'')+'! Сыграй мелодию дня, как Лиза, — и заходи.':AD?'Вход для взрослых: та же игра дня, что и у Лизы. Сыграйте — и кабинет откроется.':v.g)+'</div></div><div class="lg-in"><h3>'+(AD===2?'Вместе с Лизой':AD?'В кабинете':'Внутри тебя ждут')+'</h3>'+(AD===2?adIn2():AD?adIn():inside())+'</div></aside></div></div></div>'}
-function bind(){stop();var fd=el('lgfd');if(!fd)return;var v=V[cur];E={};
+function bind(){stop();if(passed()){var to=AD===2?'friend':AD?'parent':'home';AD=0;setTimeout(function(){if(view==='pin'){view=to;render()}},0);return}var fd=el('lgfd');if(!fd)return;var v=V[cur];E={};
  if(v.id==='bub')el('lgag').style.display='none';
  if(v.id==='stars'){goal=4;var P=[[12,74],[25,58],[37,66],[50,47],[62,55],[75,38],[87,44]],h='<svg class="lg-lines" viewBox="0 0 100 100" preserveAspectRatio="none" id="lgln"></svg>';
   for(var q=0;q<40;q++)h+='<i style="position:absolute;left:'+R(100)+'%;top:'+R(100)+'%;width:3px;height:3px;border-radius:50%;background:#fff;opacity:'+(.3+Math.random()*.5).toFixed(2)+'"></i>';
@@ -87,5 +91,5 @@ function bind(){stop();var fd=el('lgfd');if(!fd)return;var v=V[cur];E={};
  el('lgag').onclick=function(e){e.stopPropagation();if(!live)return;if(E.again)E.again();else if(!busy)playSeq()};
  fd.onpointerdown=function(e){var b=e.target.closest('button');if(!b||!live)return;e.preventDefault();if(E.tapEl)E.tapEl(b);else if(b.dataset.li!==undefined)E.tap(+b.dataset.li)};
 }
-return {view:view2,bind:bind,stop:stop,pick:function(i){cur=i},adult:function(v){AD=v===2?2:v?1:0}};
+return {view:view2,bind:bind,stop:stop,pick:function(i){cur=i},adult:function(v){AD=v===2?2:v?1:0},forget:forget};
 })();

@@ -34,6 +34,7 @@ s=rep(s," if(d.go){if(d.go!=='secret')",
  " if(d.go&&d.tab){MV.tab=d.tab;MV.play=0;mMusicStop()}\n"
  " if(d.go){if(d.go!=='secret')")
 s=rep(s,"if(d.go==='pin')gateNew();view=d.go;render();return}","if(d.go==='pin')gateNew();view=d.go;render();scrollTo(0,0);return}")
+s=rep(s,"if(d.go==='pin')gateNew();view=d.go;","if(d.go==='pin'){gateNew();LG.forget()}view=d.go;")
 open(sys.argv[2],'w',encoding='utf-8').write(s)
 print('ok',len(s))
 s=open(sys.argv[2],encoding='utf-8').read()
