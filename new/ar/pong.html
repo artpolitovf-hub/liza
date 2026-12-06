@@ -1,42 +1,144 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Теннис на двоих</title>
+<title>Теннис</title>
 <style>
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;background:#fff7f2;font-family:Manrope,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
-.w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px}
-canvas{display:block;border-radius:24px;background:#241a3d;touch-action:none}
-.k{color:#6b6280;font-size:13px;font-weight:700;text-align:center}
+html,body{height:100%;background:#0b2a2e;color:#fff;font-family:Manrope,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.top{position:fixed;bottom:10px;right:10px;display:flex;gap:6px;z-index:5}
+@media (pointer:coarse){.top{top:8px;bottom:auto}}
+.top button{border:0;border-radius:12px;width:40px;height:40px;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer}
+.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(4,20,24,.7);z-index:10;padding:12px}
+.ov[hidden]{display:none}
+.card{background:linear-gradient(160deg,#16606a,#0e3f47);border-radius:28px;padding:22px 22px 18px;text-align:center;max-width:440px;width:100%;box-shadow:0 30px 60px -20px #000,inset 0 1px 0 rgba(255,255,255,.15);max-height:100%;overflow:auto}
+.card h1{font-size:34px;margin-bottom:4px;background:linear-gradient(90deg,#d8ff4d,#ffffff,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card p{color:#cdf3f0;line-height:1.4;margin:6px 0 12px;font-size:15px}
+.card h3{font-size:13px;color:#93d6cf;text-transform:uppercase;letter-spacing:1px;margin:12px 0 6px}
+.row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.ch{border:0;border-radius:14px;padding:9px 12px;background:rgba(255,255,255,.12);color:#fff;font:800 14px Manrope,system-ui,sans-serif;cursor:pointer}
+.ch.on{background:#d8ff4d;color:#123}
+.big{display:block;width:100%;border:0;border-radius:18px;padding:13px;margin:8px 0;font:800 17px Manrope,system-ui,sans-serif;cursor:pointer;color:#fff;background:linear-gradient(90deg,#ff8a3d,#ffb36b);box-shadow:0 5px 0 #b3561a}
+.big.v{background:linear-gradient(90deg,#7b3dff,#9d6bff);box-shadow:0 5px 0 #4a1fb0}
+.big.s{background:rgba(255,255,255,.14);box-shadow:none}
+.big:active{transform:translateY(3px);box-shadow:none}
+.det{margin-top:8px;text-align:left}.det summary{cursor:pointer;color:#d8ff4d;font-weight:800;font-size:14px;text-align:center;list-style:none}
+.hint{font-size:12.5px;color:#93d6cf;line-height:1.5;margin-top:8px}.hint b{color:#fff}
 </style></head><body>
-<div class="w"><div class="duo-bar" id="duo-bar"></div><canvas id="c"></canvas><div class="k">Левая ракетка — клавиши W и S, правая — мышка или стрелки ↑ ↓. На планшете каждая водит пальцем по своей половине.</div></div>
-<script src="duo.js"></script>
+<canvas id="c"></canvas>
+<div class="top"><button id="snd" title="Звук (M)">🔊</button><button id="pz" title="Пауза (P)">⏸</button></div>
+<div class="ov" id="ov"><div class="card" id="card"></div></div>
 <script>
-var cv=document.getElementById('c'),x=cv.getContext('2d'),W,H,PH,PW,BR,GOAL=7,run=false,P=[0,0],sc=[0,0],ball,keys={},ptr={},serve=0,hits=0;
-function size(){var w=innerWidth-16,h=innerHeight-80,s=Math.min(w/16,h/10);W=Math.round(s*16);H=Math.round(s*10);cv.width=W;cv.height=H;PH=H*.2;PW=W*.018;BR=W*.013;P=[H/2,H/2]}
-function newBall(to){hits=0;var a=(Math.random()*.6-.3),sp=W*.006;ball={x:W/2,y:H/2,vx:(to===0?-1:1)*sp*Math.cos(a),vy:sp*Math.sin(a),wait:40}}
-function start(){sc=[0,0];P=[H/2,H/2];newBall(Math.random()<.5?0:1);run=true}
-addEventListener('keydown',function(e){keys[e.key.toLowerCase()]=1;if(/^arrow/i.test(e.key))e.preventDefault()});addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=0});
-cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);pm(e)});cv.addEventListener('pointermove',pm);cv.addEventListener('pointerup',function(e){delete ptr[e.pointerId]});
-function pm(e){var r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width,py=(e.clientY-r.top)*H/r.height;var i;if(e.pointerType==='mouse')i=DUO.mode==='ai'?0:1;else{i=ptr[e.pointerId];if(i==null)i=ptr[e.pointerId]=px<W/2?0:1}if(i===1&&DUO.mode==='ai')return;P[i]=py}
-function clamp(i){P[i]=Math.max(PH/2,Math.min(H-PH/2,P[i]))}
-function step(){if(!run||DUO.over||!DUO.mode)return;var sp=H*.018;
- if(keys.w||keys['ц'])P[0]-=sp;if(keys.s||keys['ы'])P[0]+=sp;
- if(DUO.mode==='ai'){if(keys.arrowup)P[0]-=sp;if(keys.arrowdown)P[0]+=sp;var t=ball.vx>0?ball.y:H/2,lim=H*(DUO.lvl?.016:.009);P[1]+=Math.max(-lim,Math.min(lim,t-P[1]))}else{if(keys.arrowup)P[1]-=sp;if(keys.arrowdown)P[1]+=sp}
- clamp(0);clamp(1);
- if(ball.wait>0){ball.wait--;return}
- ball.x+=ball.vx;ball.y+=ball.vy;if(ball.y<BR){ball.y=BR;ball.vy=-ball.vy;DUO.beep(300,.03)}if(ball.y>H-BR){ball.y=H-BR;ball.vy=-ball.vy;DUO.beep(300,.03)}
- var px0=W*.04,px1=W-W*.04;
- if(ball.vx<0&&ball.x-BR<px0+PW&&ball.x>px0-PW&&Math.abs(ball.y-P[0])<PH/2+BR)hit(0,px0+PW+BR);
- if(ball.vx>0&&ball.x+BR>px1-PW&&ball.x<px1+PW&&Math.abs(ball.y-P[1])<PH/2+BR)hit(1,px1-PW-BR);
- if(ball.x<0)point(1);if(ball.x>W)point(0)}
-function hit(i,nx){var off=(ball.y-P[i])/(PH/2),sp=Math.min(W*.016,Math.hypot(ball.vx,ball.vy)*1.06),a=off*1.0;ball.vx=(i===0?1:-1)*sp*Math.cos(a);ball.vy=sp*Math.sin(a);ball.x=nx;hits++;DUO.beep(520+hits*10,.04)}
-function point(p){sc[p]++;DUO.beep(880,.15);if(sc[p]>=GOAL){run=false;DUO.end(p);return}newBall(1-p)}
-function draw(){x.clearRect(0,0,W,H);x.setLineDash([H*.03,H*.03]);x.strokeStyle='rgba(255,255,255,.2)';x.lineWidth=4;x.beginPath();x.moveTo(W/2,0);x.lineTo(W/2,H);x.stroke();x.setLineDash([]);
- x.font='800 '+Math.round(H*.16)+'px Manrope,sans-serif';x.textAlign='center';x.fillStyle='rgba(255,255,255,.18)';x.fillText(sc[0],W*.38,H*.2);x.fillText(sc[1],W*.62,H*.2);
- var px=[W*.04,W-W*.04];for(var i=0;i<2;i++){x.fillStyle=DUO.col[i];x.beginPath();x.roundRect(px[i]-PW,P[i]-PH/2,PW*2,PH,PW);x.fill()}
- if(ball){x.fillStyle='#ffd84d';x.beginPath();x.arc(ball.x,ball.y,BR,0,7);x.fill()}}
-
-addEventListener('resize',size);size();newBall(0);
-DUO.init({id:'pong',title:'Теннис на двоих',rules:'Отбивай мячик ракеткой. Если ударить краем ракетки, мяч полетит наискосок. Кто первым наберёт '+GOAL+' очков, тот победил.',ai:true,net:false,speeds:[.55,.75,1],start:start,apply:function(){},aiMove:function(){return null},result:function(){return 'Счёт '+sc[0]+' : '+sc[1]}});
-DUO.loop(step,draw,60);
+/* Корт в своих единицах: длина CL (вдоль полёта мяча), ширина 1. Шаг физики постоянный — скорость не зависит от экрана. */
+var CL=1.6,BR=.024,PX=.07,PT=.03,STEP=1/120;
+var DIF=[{n:'🐣 Лёгкий',ph:.15,b0:.55,bmax:1.15,ai:.55,err:.09},{n:'🙂 Средний',ph:.12,b0:.7,bmax:1.6,ai:.85,err:.05},{n:'🔥 Трудный',ph:.1,b0:.85,bmax:2.1,ai:1.25,err:.02}];
+var dif=+(localStorage.getItem('ar-tdif')||0);if(!(dif>=0&&dif<=2))dif=0;
+var goals=+(localStorage.getItem('ar-tgoals')||5);if([5,7,11].indexOf(goals)<0)goals=5;
+var mute=localStorage.getItem('ar-tmute')==='1';
+var PC=['#ff8a3d','#7b3dff'],NAMES=['Оранжевая','Фиолетовая'];
+var cv=document.getElementById('c'),X=cv.getContext('2d'),VW,VH,DPR,S,OX,OY,PORT=false;
+var MODE=null,running=false,paused=false,ball,P,sc,rally=0,best=0,trail=[],parts=[],banner=null,flash=0,freeze=0,keys={},ptr={},mouse=null,acc=0,lt=0,shake=0;
+var NET={on:false,side:0,peer:'',mid:0,last:null,tgt:null,sendT:0,wins:[0,0]};
+var AC=null;function tone(f,d,type,vol,when){if(mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol||.07,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+var SFX={hit:function(n){tone(440+Math.min(n,20)*25,.08,'square',.035);tone(220,.1,'triangle',.06)},wall:function(){tone(260,.05,'sine',.05)},
+ point:function(){[659,784,988].forEach(function(f,i){tone(f,.25,'triangle',.06,i*.08)})},whistle:function(){tone(2200,.12,'sine',.05);tone(2400,.18,'sine',.05,.14)},
+ win:function(){[523,659,784,1047,784,1047,1319].forEach(function(f,i){tone(f,.25,'triangle',.07,i*.11)})}};
+function layout(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;X.setTransform(DPR,0,0,DPR,0,0);
+ PORT=VH>VW*1.1;var top=58,AH=VH-top-16,AW=VW-24;if(PORT)S=Math.min(AW,AH/CL);else S=Math.min(AW/CL,AH);
+ if(PORT){OX=(VW-S)/2;OY=top+(AH-S*CL)/2}else{OX=(VW-S*CL)/2;OY=top+(AH-S)/2}}
+function mir(){return MODE==='net'&&NET.side===1}
+/* x — вдоль корта (0 — моя сторона), y — поперёк */
+function toScr(x,y){if(mir()){x=CL-x;y=1-y}if(PORT)return [OX+y*S,OY+(CL-x)*S];return [OX+x*S,OY+y*S]}
+function toCourt(px,py){var x,y;if(PORT){y=(px-OX)/S;x=CL-(py-OY)/S}else{x=(px-OX)/S;y=(py-OY)/S}if(mir()){x=CL-x;y=1-y}return [x,y]}
+function serve(to){var D=DIF[dif],a=(Math.random()-.5)*.8;ball={x:CL/2,y:.5,vx:(to===0?-1:1)*D.b0*Math.cos(a),vy:D.b0*Math.sin(a)};rally=0;trail=[];freeze=1}
+function startMatch(m){MODE=m;sc=[0,0];P=[{y:.5,ty:.5,v:0},{y:.5,ty:.5,v:0}];serve(Math.random()<.5?0:1);running=true;paused=false;freeze=1.2;banner={t:'Подача!',life:1.2,c:'#fff'};SFX.whistle();document.getElementById('ov').hidden=true;document.getElementById('pz').textContent='⏸';layout();
+ if(m==='net'&&NET.side===0){NET.mid=Date.now()%100000;netSend({t:'start',m:NET.mid,dif:dif,goals:goals})}}
+function movP(i,mx,dt){var p=P[i],ph=DIF[dif].ph,o=p.y,d=p.ty-p.y,s=mx*dt;p.y+=Math.abs(d)>s?Math.sign(d)*s:d;p.y=Math.max(ph,Math.min(1-ph,p.y));p.v=(p.y-o)/dt}
+function aiThink(dt){var D=DIF[dif],b=ball;if(!aiThink.t||aiThink.t<=0){aiThink.t=.15;aiThink.e=(Math.random()-.5)*D.err*4}aiThink.t-=dt;
+ var ty=.5;if(b.vx>0){var t=(CL-PX-b.x)/b.vx,y=b.y+b.vy*t;while(y<0||y>1){if(y<0)y=-y;if(y>1)y=2-y}ty=y+aiThink.e}P[1].ty=ty}
+function kb(i,up,dn,lf,rt){var d=PORT?(keys[rt]?1:0)-(keys[lf]?1:0):(keys[dn]?1:0)-(keys[up]?1:0);if(PORT&&!d)d=(keys[dn]?1:0)-(keys[up]?1:0);if(!d)return;if(mouse&&mouse.i===i)mouse=null;if(mir())d=-d;P[i].ty=Math.max(0,Math.min(1,P[i].y+d*.06))}
+function physics(dt){var D=DIF[dif];
+ if(MODE==='ai'){kb(0,'w','s','a','d');kb(0,'arrowup','arrowdown','arrowleft','arrowright');aiThink(dt);movP(1,D.ai,dt)}else if(MODE==='hot'){kb(0,'w','s','a','d');kb(1,'arrowup','arrowdown','arrowleft','arrowright');movP(1,2.4,dt)}else{kb(0,'w','s','a','d');kb(0,'arrowup','arrowdown','arrowleft','arrowright');if(NET.tgt)P[1].ty=NET.tgt;movP(1,2.4,dt)}
+ movP(0,2.4,dt);if(freeze>0){freeze-=dt;return}
+ var b=ball;b.x+=b.vx*dt;b.y+=b.vy*dt;
+ if(b.y<BR){b.y=BR;b.vy=Math.abs(b.vy);SFX.wall()}if(b.y>1-BR){b.y=1-BR;b.vy=-Math.abs(b.vy);SFX.wall()}
+ for(var i=0;i<2;i++){var px=i===0?PX:CL-PX,dir=i===0?1:-1,p=P[i];if((i===0&&b.vx<0&&b.x-BR<px+PT/2&&b.x>px-PT)||(i===1&&b.vx>0&&b.x+BR>px-PT/2&&b.x<px+PT)){if(Math.abs(b.y-p.y)<D.ph+BR){
+   var off=(b.y-p.y)/(D.ph+BR),sp=Math.min(D.bmax,Math.hypot(b.vx,b.vy)*1.05),a=off*1.05;b.vx=dir*sp*Math.cos(a);b.vy=sp*Math.sin(a)+p.v*.25;b.x=px+dir*(PT/2+BR);rally++;if(rally>best)best=rally;SFX.hit(rally);burst(b.x,b.y,PC[i],8+Math.min(10,rally));if(sp>1.2)shake=3;
+   if(rally>0&&rally%5===0)banner={t:'Серия '+rally+'!',life:1,c:'#d8ff4d'}}}}
+ if(b.x<-BR*2)point(1);else if(b.x>CL+BR*2)point(0)}
+function burst(x,y,c,n){for(var k=0;k<n;k++){var a=Math.random()*7,v=.2+Math.random()*.7;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c:Math.random()<.5?c:'#fff',s:.006+Math.random()*.008})}}
+function point(w){sc[w]++;SFX.point();flash=.8;shake=6;banner={t:'Очко!',life:1.2,c:PC[w]};var bx=w===0?CL:0;for(var k=0;k<40;k++){var a=Math.random()*7,v=.3+Math.random()*.9;parts.push({x:bx,y:ball.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1.3,c:['#d8ff4d','#ff8a3d','#7b3dff','#fff'][k%4],s:.01})}
+ if(MODE==='net'&&NET.side===0)netSend({t:'g',w:w,sc:sc,m:NET.mid});
+ if(sc[w]>=goals){freeze=99;ball.vx=ball.vy=0;setTimeout(function(){endMatch(w)},1300);return}serve(1-w)}
+function endMatch(w){running=false;SFX.win();if(MODE==='ai'&&w===0){try{parent.postMessage({ar:'score',game:'pong',score:sc[0]},'*')}catch(e){}}
+ if(MODE==='net'){NET.wins[w]++;if(NET.side===0){netSend({t:'end',w:w,m:NET.mid});up({lz:'end',sa:w===0?1:0,sb:w===1?1:0})}}
+ var t=MODE==='ai'?(w===0?'Ты победила! 🎉':'Компьютер выиграл'):MODE==='net'?(w===NET.side?'Ты победила! 🎉':(NET.peer||'Подружка')+' победила!'):NAMES[w]+' победила! 🎉';
+ card('<h1>'+t+'</h1><p>Счёт <b>'+sc[0]+' : '+sc[1]+'</b><br>Самая длинная серия: '+best+(MODE==='net'?'<br>Партий: '+NET.wins[NET.side]+' : '+NET.wins[1-NET.side]:'')+'</p><button class="big" data-again="1">Ещё раз</button>'+(MODE==='net'?'':'<button class="big s" data-menu="1">Меню</button>'))}
+function rr(x,y,w,h,r){X.beginPath();X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);X.arcTo(x+w,y+h,x,y+h,r);X.arcTo(x,y+h,x,y,r);X.arcTo(x,y,x+w,y,r);X.closePath()}
+function line(x1,y1,x2,y2){var a=toScr(x1,y1),b=toScr(x2,y2);X.beginPath();X.moveTo(a[0],a[1]);X.lineTo(b[0],b[1]);X.stroke()}
+function draw(t){var g=X.createLinearGradient(0,0,VW,VH);g.addColorStop(0,'#0f3b40');g.addColorStop(1,'#08201f');X.fillStyle=g;X.fillRect(0,0,VW,VH);
+ for(var i=0;i<20;i++){X.fillStyle='rgba(216,255,77,'+(.03+.03*Math.sin(t/900+i*1.7))+')';X.beginPath();X.arc((i*97)%VW,(i*173)%VH,40+i%5*10,0,7);X.fill()}
+ X.save();if(shake>.3){X.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.85}
+ var a=toScr(0,0),b=toScr(CL,1),x0=Math.min(a[0],b[0]),y0=Math.min(a[1],b[1]),W=Math.abs(b[0]-a[0]),H=Math.abs(b[1]-a[1]);
+ X.shadowColor='rgba(0,0,0,.5)';X.shadowBlur=30;X.fillStyle='#1d7f6e';rr(x0-16,y0-16,W+32,H+32,22);X.fill();X.shadowBlur=0;
+ var cg=X.createLinearGradient(x0,y0,x0+W,y0+H);cg.addColorStop(0,'#2b8fd6');cg.addColorStop(1,'#1f6fb8');X.fillStyle=cg;rr(x0,y0,W,H,10);X.fill();
+ X.strokeStyle='rgba(255,255,255,.85)';X.lineWidth=Math.max(2,S*.008);X.strokeRect(x0+3,y0+3,W-6,H-6);X.lineWidth=Math.max(1,S*.004);X.globalAlpha=.6;line(0,.5,CL,.5);X.globalAlpha=1;
+ X.save();X.strokeStyle='rgba(255,255,255,.9)';X.lineWidth=Math.max(3,S*.012);line(CL/2,-.03,CL/2,1.03);X.strokeStyle='rgba(255,255,255,.25)';X.lineWidth=1;for(var k=0;k<=20;k++){var yy=k/20;var p1=toScr(CL/2-.012,yy),p2=toScr(CL/2+.012,yy);X.beginPath();X.moveTo(p1[0],p1[1]);X.lineTo(p2[0],p2[1]);X.stroke()}X.restore();
+ if(rally>=3){X.font='900 '+Math.round(S*.09)+'px Manrope,sans-serif';X.textAlign='center';X.fillStyle='rgba(255,255,255,.18)';var cp=toScr(CL/2,.5);X.fillText(rally,cp[0],cp[1]+S*.03)}
+ var D=DIF[dif];if(P)for(i=0;i<2;i++){var px=i===0?PX:CL-PX,c1=toScr(px-PT/2,P[i].y-D.ph),c2=toScr(px+PT/2,P[i].y+D.ph),rx=Math.min(c1[0],c2[0]),ry=Math.min(c1[1],c2[1]),rw=Math.abs(c2[0]-c1[0]),rh=Math.abs(c2[1]-c1[1]);
+  X.shadowColor=PC[i];X.shadowBlur=18;var pg=X.createLinearGradient(rx,ry,rx+rw,ry+rh);pg.addColorStop(0,'#fff');pg.addColorStop(.35,PC[i]);pg.addColorStop(1,PC[i]);X.fillStyle=pg;rr(rx,ry,rw,rh,Math.min(rw,rh)/2);X.fill();X.shadowBlur=0}
+ trail.forEach(function(q,k){var p=toScr(q[0],q[1]);X.globalAlpha=k/trail.length*.4;X.fillStyle='#d8ff4d';X.beginPath();X.arc(p[0],p[1],BR*S*(.3+.7*k/trail.length),0,7);X.fill()});X.globalAlpha=1;
+ if(ball){var bp=toScr(ball.x,ball.y),R=BR*S;X.shadowColor='#d8ff4d';X.shadowBlur=16;var bg=X.createRadialGradient(bp[0]-R*.3,bp[1]-R*.3,R*.1,bp[0],bp[1],R);bg.addColorStop(0,'#f6ffc2');bg.addColorStop(1,'#b8e01f');X.fillStyle=bg;X.beginPath();X.arc(bp[0],bp[1],R,0,7);X.fill();X.shadowBlur=0;
+  X.strokeStyle='rgba(255,255,255,.8)';X.lineWidth=Math.max(1,R*.15);X.beginPath();X.arc(bp[0]-R*.9,bp[1],R*.8,-.9,.9);X.stroke();X.beginPath();X.arc(bp[0]+R*.9,bp[1],R*.8,Math.PI-.9,Math.PI+.9);X.stroke()}
+ parts=parts.filter(function(q){q.x+=q.vx/60;q.y+=q.vy/60;q.life-=1/45;if(q.life<=0)return false;var p=toScr(q.x,q.y);X.globalAlpha=Math.min(1,q.life);X.fillStyle=q.c;X.beginPath();X.arc(p[0],p[1],q.s*S,0,7);X.fill();return true});X.globalAlpha=1;
+ X.restore();
+ if(flash>0){X.fillStyle='rgba(255,255,255,'+flash*.3+')';X.fillRect(0,0,VW,VH);flash-=.04}
+ if(sc&&MODE){var nm=MODE==='ai'?['Ты','Компьютер']:MODE==='net'?(NET.side===0?['Ты',NET.peer||'Подружка']:[NET.peer||'Подружка','Ты']):NAMES;var l=mir()?1:0,r=1-l,cx=VW/2;
+  X.fillStyle='rgba(255,255,255,.12)';rr(cx-80,8,160,40,14);X.fill();X.font='900 26px Manrope,sans-serif';X.textAlign='center';X.fillStyle=PC[l];X.fillText(sc[l],cx-30,38);X.fillStyle='#fff';X.fillText(':',cx,37);X.fillStyle=PC[r];X.fillText(sc[r],cx+30,38);
+  X.font='800 14px Manrope,sans-serif';X.textAlign='right';X.fillStyle=PC[l];X.fillText(nm[l]+(PORT?' ▼':' ◀'),cx-90,33);X.textAlign='left';X.fillStyle=PC[r];X.fillText((PORT?'▲ ':'▶ ')+nm[r],cx+90,33)}
+ if(banner){banner.life-=1/60;if(banner.life<=0)banner=null;else{var k2=Math.min(1,banner.life*2),z=1+(1-Math.min(1,banner.life))*.2,fs=Math.round(Math.min(S*.18,(PORT?S:S*CL)*1.4/banner.t.length)*z);X.globalAlpha=k2;X.font='900 '+fs+'px Manrope,sans-serif';X.textAlign='center';X.lineWidth=fs*.12;X.strokeStyle='#fff';var cp2=toScr(CL/2,.5);X.strokeText(banner.t,cp2[0],cp2[1]+fs*.35);X.fillStyle=banner.c;X.fillText(banner.t,cp2[0],cp2[1]+fs*.35);X.globalAlpha=1}}
+ if(paused&&running){X.fillStyle='rgba(4,20,24,.55)';X.fillRect(0,0,VW,VH);X.fillStyle='#fff';X.font='900 42px Manrope,sans-serif';X.textAlign='center';X.fillText('Пауза',VW/2,VH/2)}}
+function loop(t){if(!lt)lt=t;var dt=Math.min(.1,(t-lt)/1000);lt=t;
+ if(running&&!paused&&MODE){if(mouse)P[mouse.i].ty=toCourt(mouse.x,mouse.y)[1];if(MODE==='net'&&NET.side===1)guest(dt);else{acc+=dt;while(acc>=STEP){physics(STEP);acc-=STEP}trail.push([ball.x,ball.y]);if(trail.length>12)trail.shift()}if(MODE==='net')netTick(dt)}
+ draw(t);requestAnimationFrame(loop)}
+/* управление: в игре вдвоём мышка у правой (фиолетовой), W/S у левой (оранжевой) */
+function mouseI(){return MODE==='hot'?1:MODE==='net'?NET.side:0}
+cv.addEventListener('pointermove',function(e){if(!running)return;if(e.pointerType==='mouse'){mouse={x:e.clientX,y:e.clientY,i:mouseI()};return}var i=ptr[e.pointerId];if(i==null)return;P[i].ty=toCourt(e.clientX,e.clientY)[1]});
+cv.addEventListener('pointerdown',function(e){if(AC&&AC.state==='suspended')AC.resume();if(!running||e.pointerType==='mouse')return;var c=toCourt(e.clientX,e.clientY),i=MODE==='hot'?(c[0]<CL/2?0:1):MODE==='net'?NET.side:0;ptr[e.pointerId]=i;P[i].ty=c[1]});
+['pointerup','pointercancel'].forEach(function(ev){cv.addEventListener(ev,function(e){delete ptr[e.pointerId]})});
+var KM={'ц':'w','ы':'s','ф':'a','в':'d'};addEventListener('keydown',function(e){var k=e.key.toLowerCase();if(k==='p'||k==='з'||k==='escape'){pause();return}if(k==='m'||k==='ь'){toggleMute();return}k=KM[k]||k;keys[k]=1;if(/^arrow/.test(k))e.preventDefault()});
+addEventListener('keyup',function(e){var k=e.key.toLowerCase();keys[KM[k]||k]=0});
+function pause(){if(!running||MODE==='net')return;paused=!paused;document.getElementById('pz').textContent=paused?'▶':'⏸'}
+function toggleMute(){mute=!mute;localStorage.setItem('ar-tmute',mute?'1':'0');document.getElementById('snd').textContent=mute?'🔇':'🔊'}
+document.getElementById('pz').onclick=function(){pause();this.blur()};document.getElementById('snd').onclick=function(){toggleMute();this.blur()};document.getElementById('snd').textContent=mute?'🔇':'🔊';
+addEventListener('blur',function(){keys={};if(running&&!paused&&MODE!=='net')pause()});
+function card(h){document.getElementById('card').innerHTML=h;document.getElementById('ov').hidden=false}
+function rows(){return '<h3>Сложность</h3><div class="row">'+DIF.map(function(d,i){return '<button class="ch'+(dif===i?' on':'')+'" data-dif="'+i+'">'+d.n+'</button>'}).join('')+'</div><h3>Играем до</h3><div class="row">'+[5,7,11].map(function(n){return '<button class="ch'+(goals===n?' on':'')+'" data-goals="'+n+'">'+n+' очков</button>'}).join('')+'</div>'}
+function menu(){running=false;if(NET.on){card('<h1>Теннис по сети</h1><p>Играем с '+(NET.peer||'подружкой')+'.</p>'+(NET.side===0?rows()+'<button class="big" data-go="net">▶ Начать</button>':'<p>Ждём, когда подружка начнёт…</p>'));return}MODE=null;
+ card('<h1>Теннис</h1><p>Отбивай мячик ракеткой. Ударишь краем — мяч полетит наискосок. С каждым ударом он летит чуть быстрее!</p>'+rows()+'<button class="big" data-go="ai">🤖 Против компьютера</button><button class="big v" data-go="hot">👭 Вдвоём за одним экраном</button>'
+  +'<details class="det"><summary>🎮 Как управлять?</summary><p class="hint"><b>Одна:</b> мышка, стрелки или W и S.<br><b>Вдвоём:</b> оранжевая ракетка — W и S, фиолетовая — мышка или стрелки.<br><b>Планшет:</b> каждая водит пальцем свою ракетку на своей половине.<br>🌍 Через интернет: «Вместе» → «Играть через интернет».</p></details>')}
+document.getElementById('card').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;if(AC&&AC.state==='suspended')AC.resume();
+ if(d.dif){dif=+d.dif;localStorage.setItem('ar-tdif',dif);menu();return}
+ if(d.goals){goals=+d.goals;localStorage.setItem('ar-tgoals',goals);menu();return}
+ if(d.go){best=0;startMatch(d.go);return}
+ if(d.again){best=0;if(MODE==='net'){if(NET.side===0)startMatch('net');else{netSend({t:'again'});card('<h1>Ждём подружку…</h1>')}}else startMatch(MODE);return}
+ if(d.menu)menu()});
+function up(o){try{parent.postMessage(o,'*')}catch(e){}}
+function netSend(d){if(NET.on)up({lz:'send',d:d})}
+var r3=function(v){return Math.round(v*1000)/1000};
+function netTick(dt){NET.sendT-=dt;if(NET.sendT>0)return;NET.sendT=.1;if(NET.side===0)netSend({t:'s',m:NET.mid,b:[r3(ball.x),r3(ball.y),r3(ball.vx),r3(ball.vy)],a:r3(P[0].y),r:rally,fz:freeze>0?1:0});else netSend({t:'b',y:r3(P[1].ty)})}
+function guest(dt){kb(1,'w','s','a','d');kb(1,'arrowup','arrowdown','arrowleft','arrowright');movP(1,2.4,dt);var L=NET.last;if(!L)return;var age=Math.min(.25,(performance.now()-L.at)/1000),tx=L.b[0]+(L.fz?0:L.b[2]*age),ty=L.b[1]+(L.fz?0:L.b[3]*age);
+ ball.x+=(tx-ball.x)*.4;ball.y+=(Math.max(0,Math.min(1,ty))-ball.y)*.4;P[0].y+=(L.a-P[0].y)*.4;rally=L.r;trail.push([ball.x,ball.y]);if(trail.length>12)trail.shift();if(L.r!==guest.r){if(L.r>0)SFX.hit(L.r);guest.r=L.r}}
+addEventListener('message',function(e){var o=e.data;if(!o||!o.lz)return;
+ if(o.lz==='room'){NET.on=true;NET.side=o.side===1?1:0;NET.peer=o.peer&&(o.peer.n||o.peer.name||(typeof o.peer==='string'?o.peer:''))||'';MODE='net';running=false;NET.roomAt=performance.now();menu();return}
+ if(o.lz==='rematch'){if(NET.side===0)startMatch('net');return}
+ if(o.lz==='peerLeft'&&MODE==='net'){running=false;card('<h1>Подружка вышла</h1><p>Матч закончился.</p>');return}
+ if(o.lz!=='msg'||!NET.on||o.mine)return;var d=o.d||{};
+ if(NET.side===0){if(d.t==='b')NET.tgt=d.y;if(d.t==='again')startMatch('net');return}
+ if(performance.now()-(NET.roomAt||0)<700&&(d.t==='start'||d.t==='g'||d.t==='end'))return;
+ if(d.t==='start'){NET.mid=d.m;dif=d.dif;goals=d.goals;NET.last=null;MODE='net';sc=[0,0];P=[{y:.5,ty:.5,v:0},{y:.5,ty:.5,v:0}];ball={x:CL/2,y:.5,vx:0,vy:0};running=true;paused=false;best=0;banner={t:'Подача!',life:1.2,c:'#fff'};SFX.whistle();document.getElementById('ov').hidden=true;layout()}
+ if(d.m!==NET.mid)return;
+ if(d.t==='s')NET.last={b:d.b,a:d.a,r:d.r,fz:d.fz,at:performance.now()};
+ if(d.t==='g'){sc=d.sc;SFX.point();flash=.8;banner={t:'Очко!',life:1.2,c:PC[d.w]}}
+ if(d.t==='end')setTimeout(function(){endMatch(d.w)},1200)});
+addEventListener('resize',layout);layout();P=[{y:.5,ty:.5,v:0},{y:.5,ty:.5,v:0}];ball={x:CL/2,y:.5,vx:0,vy:0};menu();requestAnimationFrame(loop);up({lz:'ready'});
 </script></body></html>
