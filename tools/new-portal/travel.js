@@ -58,6 +58,7 @@ function tInfo(){var i=TV.info;if(!i)return '';var c=TCO[i.co];if(!c&&i.pv==null
  if(c)h+=(i.pv!=null?'<hr>':'')+'<div class="tinf-c"><span class="tfl">'+c[0]+'</span><div><div class="tinf-k">Страна</div><h3>'+c[1]+'</h3></div></div><p>'+c[5]+'</p><div class="tinf-g"><span>Столица<b>'+c[2]+'</b></span><span>Язык<b>'+c[3]+'</b></span><span>«Привет»<b>'+c[4]+'</b></span></div><button class="chip" data-nsay="'+esc(c[1]+'. Столица — '+c[2]+'. '+c[5])+'">🔊 Послушать</button>';
  return h+'</section>'}
 function trvView(){T1();var M=window.TMAP;if(!M)tLoad();
+ if(TV.tab&&TV.tab!=='map'){var X={diary:diaryView,great:greatView,week:weekView,pass:passView}[TV.tab];return shell('<div class="h3w"><section class="gph tgph"><div><h1>Путешествия</h1></div><span class="gi">'+thumb('world')+'</span></section>'+tTabs()+'<div class="tpane">'+X()+'</div></div>','travel')}
  var P=tPins(),vis=M?tProvVisited():{},nv=P.reduce(function(a,p){return a+(p.v||1)},0),np=Object.keys(vis).length;
  var head='<section class="gph"><div><h1>Путешествия</h1><p>Карта наших поездок и география. Ставь булавку там, где ты была, и узнавай, кто живёт по соседству.</p></div><span class="gi">'+thumb('world')+'</span></section>';
  var stat='<div class="tst"><span><b>'+P.length+'</b>'+plural(P.length,'место','места','мест')+'</span><span><b>'+nv+'</b>'+plural(nv,'посещение','посещения','посещений')+'</span><span><b>'+np+'</b>из 77 провинций</span><span><b>1</b>страна</span></div>';
@@ -67,8 +68,8 @@ function trvView(){T1();var M=window.TMAP;if(!M)tLoad();
  var list=P.slice().sort(function(a,b){return (b.v||1)-(a.v||1)||String(b.d).localeCompare(String(a.d))});
  var mine='<section class="tmy"><div class="shh"><h2>Мои места</h2><em>'+(P.length?'нажми, чтобы найти на карте':'')+'</em></div>'+(P.length?'<div class="tml">'+list.map(function(p){return '<button class="tmi'+(TV.sel===p.id?' on':'')+'" data-tpin="'+p.id+'"><span class="tmi-e">'+esc(p.em||'📍')+'</span><span class="tmi-t"><b>'+esc(p.n)+'</b><small>'+(p.t?esc(p.t.slice(0,70)):'')+'</small></span><span class="tmi-v">×'+(p.v||1)+'</span></button>'}).join('')+'</div>':'<p class="wempty">Пока ни одной булавки. Нажми «Поставить булавку» и коснись карты, или найди место в поиске.</p>')+'</section>';
  var side='<div class="tside">'+tEditor()+tInfo()+mine+'</div>';
- var soon='<section class="shelf"><div class="shh"><h2>Скоро в Путешествиях</h2><em>место уже готово</em></div><div class="tg2">'+[['photo','Дневник путешественницы','Фото, наклейки и новые слова из поездки'],['read','Великие путешествия','Одиссей, Марко Поло, Магеллан, Гагарин'],['world','Страна недели','Флаг, животные, еда и штамп в паспорт']].map(function(t){return tileBtn([t[0],t[1],t[2],'soon',''])}).join('')+'</div></section>';
- return shell('<div class="h3w">'+head+stat+bar+'<div class="tlay">'+map+side+'</div>'+soon+'</div>','travel')}
+ var soon='<section class="shelf"><div class="shh"><h2>Ещё в Путешествиях</h2></div><div class="tg2">'+[['photo','Дневник путешественницы','Фото, наклейки и новые слова из поездки','diary'],['read','Великие путешествия','Одиссей, Марко Поло, Магеллан, Гагарин','great'],['world','Страна недели','Флаг, животные, еда и штамп в паспорт','week'],['portfolio','Паспорт','Штампы за страны и путешествия','pass']].map(function(t){return '<button class="tl2" data-ttab="'+t[3]+'">'+thumb(t[0])+'<span class="tt"><b>'+t[1]+'</b><small>'+t[2]+'</small></span></button>'}).join('')+'</div></section>';
+ return shell('<div class="h3w">'+head+tTabs()+stat+bar+'<div class="tlay">'+map+side+'</div>'+soon+'</div>','travel')}
 function tSetZ(z){var M=TMAP,w=Math.max(M.W/12,Math.min(M.W*1.1,z[2])),h=w*M.H/M.W;var cx=z[0]+z[2]/2,cy=z[1]+z[3]/2;var x=Math.max(-w*.4,Math.min(M.W-w*.6,cx-w/2)),y=Math.max(-h*.4,Math.min(M.H-h*.6,cy-h/2));TV.z=[x,y,w,h];var s=document.getElementById('tmap');if(s){s.setAttribute('viewBox',TV.z.map(function(v){return v.toFixed(1)}).join(' '));tScalePins(s)}}
 function tScalePins(s){var z=TV.z||[0,0,TMAP.W,TMAP.H],r=s.getBoundingClientRect(),k=r.width?Math.max(z[2]/r.width,z[3]/r.height)*1.05:1;k=Math.max(.15,Math.min(3,k));s.style.setProperty('--pk',k);s.querySelectorAll('.tps').forEach(function(g){g.setAttribute('transform','scale('+k.toFixed(3)+')')});s.classList.toggle('zin',(TV.z?TV.z[2]:TMAP.W)<TMAP.W/2.4)}
 function tZoom(f,cx,cy){var z=TV.z||[0,0,TMAP.W,TMAP.H];if(cx==null){cx=z[0]+z[2]/2;cy=z[1]+z[3]/2}var w=z[2]/f,h=z[3]/f;tSetZ([cx-(cx-z[0])/f,cy-(cy-z[1])/f,w,h])}
@@ -82,7 +83,7 @@ function tTap(s,e){var pin=e.target.closest&&e.target.closest('[data-pin]');
   TV.f={id:'',n:near?near[0]:(pi>=0?TMAP.pv[pi].n:''),em:near?near[3]:'📍',v:1,t:'',lat:near?near[1]:+ll[0].toFixed(4),lon:near?near[2]:+ll[1].toFixed(4)};
   if(pi<0&&tCountry(q[0],q[1])==='')toast2('Это море! Но если ты была на корабле, булавка тоже подойдёт ⛵');render();tShow();setTimeout(function(){var i=document.getElementById('trv-n');if(i&&!TV.f.n)i.focus()},50);return}
  var pi2=tProv(q[0],q[1]),co=pi2>=0?'THA':tCountry(q[0],q[1]);TV.info=co||pi2>=0?{co:co,pv:pi2>=0?pi2:null}:null;if(!TV.info)return;TV.f=null;TV.sel=null;render();tShow()}
-function trvBind(){if(view!=='travel')return;var s=document.getElementById('tmap'),q=document.getElementById('trv-q');
+function trvBind(){if(view!=='travel')return;trvBind2();var s=document.getElementById('tmap'),q=document.getElementById('trv-q');
  if(q)q.oninput=function(){TV.q=q.value;var p=q.selectionStart;render();var n=document.getElementById('trv-q');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}};
  var n=document.getElementById('trv-n'),t=document.getElementById('trv-t');if(n)n.oninput=function(){if(TV.f)TV.f.n=n.value};if(t)t.oninput=function(){if(TV.f)TV.f.t=t.value};
  if(!s)return;tScalePins(s);var pts={},st=null,moved=0;
@@ -98,7 +99,7 @@ function trvBind(){if(view!=='travel')return;var s=document.getElementById('tmap
 function tSave(){var f=TV.f;if(!f)return;var nm=String(f.n||'').trim();if(!nm){toast2('Напиши, как называется место');var i=document.getElementById('trv-n');if(i)i.focus();return}var T=T1(),isNew=!f.id;
  var id=f.id||('p'+Date.now().toString(36));T.p[id]={id:id,n:nm.slice(0,60),em:f.em||'📍',v:Math.max(1,f.v|0),t:String(f.t||'').slice(0,600),lat:f.lat,lon:f.lon,d:(T.p[id]&&T.p[id].d)||today,u:today};
  if(isNew){addStar(1,'trv:'+id);sfx.great();toast2('Булавка стоит! 📍')}else{sfx.ok();toast2('Сохранила')}save();TV.f=null;TV.sel=id;TV.del=0;render()}
-function trvClick(d){if(view!=='travel')return false;
+function trvClick(d){if(view!=='travel')return false;if(trvClick2(d))return true;
  if(d.tadd!==undefined){TV.add=TV.add?0:1;TV.f=null;TV.info=null;TV.sel=null;render();return true}
  if(d.tz!==undefined){var v=+d.tz;if(!window.TMAP)return true;if(v===0){TV.z=null;tSetZ([0,0,TMAP.W,TMAP.H])}else tZoom(v>0?1.5:1/1.5);return true}
  if(d.tem){if(TV.f){TV.f.em=d.tem;render()}return true}

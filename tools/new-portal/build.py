@@ -115,9 +115,9 @@ s=rep(s,"""data-mdelsc>🗑 Убрать сцену</button>`:''}</div></div>"""
 s=rep(s,"mBg(x,sc.bg,opt.bgt!=null?opt.bgt:t);","mv2Bg(x,sc,opt.bgt!=null?opt.bgt:t);")
 open(sys.argv[2],'w',encoding='utf-8').write(s)
 s=open(sys.argv[2],encoding='utf-8').read()
-tcs=open('travel.css',encoding='utf-8').read()
+tcs=open('travel.css',encoding='utf-8').read()+open('travel2.css',encoding='utf-8').read()
 i=s.index('</style>');s=s[:i]+tcs+s[i:]
-s=rep(s,"const plural=(n,a,b,c)=>",open('travel.js',encoding='utf-8').read()+"\nconst plural=(n,a,b,c)=>")
+s=rep(s,"const plural=(n,a,b,c)=>",open('travel.js',encoding='utf-8').read()+open('travel2.js',encoding='utf-8').read()+"\nconst plural=(n,a,b,c)=>")
 s=rep(s," if(x2Click(d))return;"," if(x2Click(d))return;\n if(trvClick(d))return;")
 s=rep(s,"if(view==='train')bindTrain();","if(view==='train')bindTrain();\n if(view==='travel')trvBind();")
 acs=open('arcade.css',encoding='utf-8').read()
