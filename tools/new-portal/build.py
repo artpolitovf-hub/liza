@@ -41,7 +41,7 @@ s=s.replace('<div class="logo"><i></i><span style="margin-left:14px">liza</span>
 s=s.replace('<div class="logo"><i></i><span style="margin-left:14px">liza · родители</span></div>','<div class="logo lgx">${LOGO2}<span>Портал Лизы · родителям</span></div>')
 open(sys.argv[2],'w',encoding='utf-8').write(s)
 s=open(sys.argv[2],encoding='utf-8').read()
-js2=open('new2.js',encoding='utf-8').read()+'\n'+open('arcade.js',encoding='utf-8').read()+'\n'+open('duel.js',encoding='utf-8').read()+'\n'+open('circle.js',encoding='utf-8').read()+'\n'+open('live.js',encoding='utf-8').read()+'\n'+open('week.js',encoding='utf-8').read()
+js2=open('new2.js',encoding='utf-8').read()+'\n'+open('arcade.js',encoding='utf-8').read()+'\n'+open('duel.js',encoding='utf-8').read()+'\n'+open('circle.js',encoding='utf-8').read()+'\n'+open('live.js',encoding='utf-8').read()+'\n'+open('week.js',encoding='utf-8').read()+'\n'+open('day2.js',encoding='utf-8').read()
 s=rep(s,"const plural=(n,a,b,c)=>",js2+"\nconst plural=(n,a,b,c)=>")
 s=rep(s,"view==='home'?homeView():GROUPS[view]?groupView(view):","view==='home'?homeView():GROUPS[view]?groupView(view):XV[view]?XV[view]():")
 s=rep(s,"const b=e.target.closest('button');if(!b)return;const d=b.dataset;","const b=e.target.closest('button');if(!b)return;const d=b.dataset;\n if(x2Click(d))return;")
