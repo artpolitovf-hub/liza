@@ -86,4 +86,9 @@ s=rep(s,"— ${n.subj.toLowerCase()}. Я тихонько напомню за 10
 s=re.sub(r"<p>Почему, как, сколько, что значит\. Джинн объяснит просто и подскажет, но домашку за тебя не сделает [^<]*</p>","<p>Спрашивай что хочешь: почему, как, сколько, что значит. Я объясню просто, а с домашкой помогу подсказкой, ведь ты и сама справишься 😉</p>",s,count=1)
 s=rep(s,"<span class=\"kick\">Джинн из лампы</span><h2>Спроси о чём угодно</h2>","<span class=\"kick\">Джинн из лампы</span><h2>Спроси меня о чём угодно</h2>")
 s=rep(s,"speak('Привет, Лиза! Добро пожаловать на сцену!',{rate:.95})","speak('Ура, получилось! Дверь открыта!',{rate:.95})")
+lgc=open('gate2.css',encoding='utf-8').read()
+i=s.index('</style>');s=s[:i]+lgc+s[i:]
+s=rep(s,"const plural=(n,a,b,c)=>",open('gate2.js',encoding='utf-8').read()+"\nconst plural=(n,a,b,c)=>")
+s=rep(s,"function pinView(){","function pinView(){return LG.view();")
+s=rep(s,"if(view==='train')bindTrain();","if(view==='train')bindTrain();\n if(view==='pin')LG.bind();else LG.stop();")
 open(sys.argv[2],'w',encoding='utf-8').write(s)
