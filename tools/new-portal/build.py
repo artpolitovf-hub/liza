@@ -46,7 +46,7 @@ s=rep(s,"const plural=(n,a,b,c)=>",js2+"\nconst plural=(n,a,b,c)=>")
 s=rep(s,"view==='home'?homeView():GROUPS[view]?groupView(view):","view==='home'?homeView():GROUPS[view]?groupView(view):XV[view]?XV[view]():")
 s=rep(s,"const b=e.target.closest('button');if(!b)return;const d=b.dataset;","const b=e.target.closest('button');if(!b)return;const d=b.dataset;\n if(x2Click(d))return;")
 s=rep(s,"function render(){\n clearInterval(timer);","function render(){\n clearInterval(timer);if(view!=='sing'&&SG.mic)sgStop();if(view!=='read'&&RS.line>=0){RS.line=-1;try{speechSynthesis.cancel()}catch(e){}}")
-s=rep(s,"<script>window.LIZA_API=","<script src=\"news.js\"></script><script>window.LIZA_API=")
+s=rep(s,"<script>window.LIZA_API=","<script src=\"news.js\"></script><script src=\"kino.js\"></script><script>window.LIZA_API=")
 open(sys.argv[2],'w',encoding='utf-8').write(s)
 import urllib.parse,json as _j
 s=open(sys.argv[2],encoding='utf-8').read()

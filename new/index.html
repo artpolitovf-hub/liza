@@ -749,6 +749,7 @@ body{background:var(--bg);color:var(--ink)}
 .kim img{width:100%;height:100%;object-fit:cover;display:block}
 .kim .kd{position:absolute;right:8px;bottom:8px;background:rgba(36,26,61,.85);color:#fff;font-weight:800;font-size:12px;padding:3px 7px;border-radius:8px}
 .kim .ks{position:absolute;left:8px;top:8px;background:#dcf5e8;color:#0d7a48;font-weight:800;font-size:11px;padding:3px 7px;border-radius:8px}
+.kim .ks.kn{background:#ffd84d;color:#6b4200}
 .kl{display:flex;gap:6px;padding:0 4px}.kl button{padding:6px 10px;border-radius:10px;background:#f7f3ee;font-size:15px;font-weight:800}.kl button.on{background:#ffe1ea}
 .ksrc{background:#fff;border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}.ksrc>small{color:var(--mute);font-weight:600}
 .ksrc>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
@@ -1103,7 +1104,7 @@ body.gtalk .gfull.g2 .garm{animation-duration:1.6s}
 </head>
 <body>
 <div id="root"></div>
-<script src="news.js"></script><script>window.LIZA_API='https:/'+'/script.google.com/macros/s/AKfycbxhZNXe4JbLA4c7oJt549-qxB3zDY3r0eQpXKYaHkqlthymAbUgcCLjRA0IgmLoByM/exec';</script><script>
+<script src="news.js"></script><script src="kino.js"></script><script>window.LIZA_API='https:/'+'/script.google.com/macros/s/AKfycbxhZNXe4JbLA4c7oJt549-qxB3zDY3r0eQpXKYaHkqlthymAbUgcCLjRA0IgmLoByM/exec';</script><script>
 {
 /* ---------- данные (в портале придут из таблицы «Портал Лизы») ---------- */
 const SYL={"в начале":["РА","РО","РУ","РЫ","РЭ"],"в конце":["АР","ОР","УР","ЫР"],"в середине":["АРА","ОРО","УРУ","ЫРЫ"],"с согласной":["ТРА","ДРА","КРА","ГРА","ПРА","БРА"]};
@@ -1328,29 +1329,23 @@ SHELF.watch=[['video','Кинозал','Научпоп, музыка, интер
 SHELF.create[4]=['sing','Пение','Распевки и «попади в ноту»','sing',''];
 GPH.watch=['Смотрю и читаю','Хорошие видео, истории и новости. Папа задаёт правила, а подборка подстраивается под тебя.','video'];
 function X2(){S.kino=S.kino||{};['off','like','seen','hide'].forEach(function(k){S.kino[k]=S.kino[k]||{}});S.rd=S.rd||{};S.rd.done=S.rd.done||{};S.sg=S.sg||{};return S}
-/* Кинозал: [id, название, канал, рубрика, минуты] */
-var KV=[
- ['P1Tbebrf39Q','Магнит','Фиксики','sci',6],['XYbvkthFEv4','Батарейки','Фиксики','sci',6],['y0zO94xueno','Телескоп','Фиксики','space',6],['ux2DQ0CxCH4','Калейдоскоп','Фиксики','sci',6],['mpLSR2U9nCc','Солнечная батарея','Фиксики','sci',6],
- ['fehjAHNJ36s','Почему?','Смешарики. Пин-код','sci',13],['XFyLQc_ejxU','Титаны древности','Смешарики. Пин-код','sci',13],['egv-mJeZtps','Метод Ёжика','Смешарики. Пин-код','sci',14],['F0rXcAO6mLA','Перемотка','Смешарики. Пин-код','sci',14],
- ['E509gEyCkVg','Про динозавров','Умные Пластилинки','sci',5],['F3KgFyuRghg','Почему день сменяет ночь','Умные Пластилинки','space',2],['kTzQ2q9SwlQ','Планеты Солнечной системы','Умные Пластилинки','space',6],['TezM_MZboVQ','Музыкальные инструменты и их звуки','Умные Пластилинки','music',5],
- ['fYpsZvj0yss','Если бы планеты стояли по размеру','Шаранутый Космос','space',9],
- ['BLlPqPZ3n0Q','Эксперимент: закон Архимеда','Галилео','sci',5],['wYlnzjuKp9E','Эксперимент: закон Бернулли','Галилео','sci',4],['yD5hAXXCoqM','Увлекательные опыты','Простая наука','sci',1],
- ['MKlXoiSo-VU','Песенка мамонтёнка','Гостелерадиофонд','music',1],['CsTbvpKgi_8','Фиксипелки: Батарейки','Фиксики','music',2],['UmoZNL-LBKA','«Карнавал животных» Сен-Санса','Classical Relaxation','music',22],['PQwFr_rIGbk','Щелкунчик (музыка Чайковского)','Золотая коллекция Союзмультфильма','music',26],
- ['kcinaQXzTlU','Винни-Пух идёт в гости','Золотая коллекция Союзмультфильма','cart',10],['MFeg3iVcfw0','Мама для мамонтёнка','Золотая коллекция Союзмультфильма','cart',8],['qPROIYI9Oxs','Ребятам о зверятах: тупики','Ребятам о зверятах','cart',21],
- ['cXclqZG393E','Numberblocks: The Pyramid of Puzzles','Numberblocks','en',5],['VxBEmaaSh1c','Alphablocks: One Syllable Words','Alphablocks','en',23],['LrAtBtQnvCE','Five Little Ducks + songs','Super Simple Songs','en',70],
- ['GBPrVhWdORg','How to draw a snowman','Art for Kids Hub','draw',9],['aVmlAbhZ0Po','How to draw a spring tree house','Art for Kids Hub','draw',13],['ekUbBot8tDA','5 простых опытов дома','Mark Rober','sci',12]];
-var KCAT={all:'Всё',sci:'Наука',space:'Космос',cart:'Мультфильмы',music:'Музыка',en:'English',draw:'Рисуем'};
+/* Кинозал: список роликов и рубрик — в new/kino.js (пополняется раз в неделю) */
+var KV=window.LZ_KINO||[];
+var KCAT=window.LZ_KINO_CAT||{all:'Всё'};
+/* свежесть: новинка +3, через неделю +2, через три недели 0 — старое сползает вниз плавно */
+function kAge(v){var d=v[5]?Date.parse(v[5]):0;return d?Math.max(0,(Date.now()-d)/864e5):99}
+function kNew(v){return kAge(v)<8}
 var KS={cat:'all',open:null,src:0};
 function kScore(v){var k=S.kino,s=0;if(k.like[v[0]]===1)s+=3;if(k.like[v[0]]===-1)s-=6;
- KV.forEach(function(w){var l=k.like[w[0]];if(!l||w[0]===v[0])return;if(w[2]===v[2])s+=l*1.5;if(w[3]===v[3])s+=l});if(k.seen[v[0]])s-=1.2;return s}
+ KV.forEach(function(w){var l=k.like[w[0]];if(!l||w[0]===v[0])return;if(w[2]===v[2])s+=l*1.5;if(w[3]===v[3])s+=l});if(k.seen[v[0]])s-=1.2;s+=Math.max(0,3-kAge(v)/7);return s}
 function kList(){X2();var k=S.kino;return KV.filter(function(v){return !k.hide[v[0]]&&!k.off[v[2]]&&(KS.cat==='all'||v[3]===KS.cat)}).map(function(v,i){return [kScore(v)-i*0.01,v]}).sort(function(a,b){return b[0]-a[0]}).map(function(x){return x[1]})}
 function kinoView(){X2();var k=S.kino,L=kList(),chans=[];KV.forEach(function(v){if(chans.indexOf(v[2])<0)chans.push(v[2])});
- var card=function(v){var l=k.like[v[0]];return '<div class="kc"><button class="kim" data-kv="'+v[0]+'"><img src="https:/'+'/i.ytimg.com/vi/'+v[0]+'/mqdefault.jpg" alt=""><span class="kd">'+v[4]+' мин</span>'+(k.seen[v[0]]?'<span class="ks">смотрела</span>':'')+'</button><b>'+esc(v[1])+'</b><small>'+esc(v[2])+' · '+KCAT[v[3]]+'</small><span class="kl"><button class="'+(l===1?'on':'')+'" data-klike="'+v[0]+':1" aria-label="Нравится">👍</button><button class="'+(l===-1?'on':'')+'" data-klike="'+v[0]+':-1" aria-label="Не нравится">👎</button>'+(window.P_PCODE?'<button data-khide="'+v[0]+'">Убрать</button>':'')+'</span></div>'};
+ var card=function(v){var l=k.like[v[0]];return '<div class="kc"><button class="kim" data-kv="'+v[0]+'"><img src="https:/'+'/i.ytimg.com/vi/'+v[0]+'/mqdefault.jpg" alt=""><span class="kd">'+v[4]+' мин</span>'+(k.seen[v[0]]?'<span class="ks">смотрела</span>':kNew(v)?'<span class="ks kn">новинка</span>':'')+'</button><b>'+esc(v[1])+'</b><small>'+esc(v[2])+' · '+(KCAT[v[3]]||'')+'</small><span class="kl"><button class="'+(l===1?'on':'')+'" data-klike="'+v[0]+':1" aria-label="Нравится">👍</button><button class="'+(l===-1?'on':'')+'" data-klike="'+v[0]+':-1" aria-label="Не нравится">👎</button>'+(window.P_PCODE?'<button data-khide="'+v[0]+'">Убрать</button>':'')+'</span></div>'};
  var nOff=Object.keys(k.off).filter(function(c){return k.off[c]}).length;
  var src=KS.src?'<section class="ksrc"><b>Мои источники</b><small>Выключи канал, и его ролики пропадут из подборки. Включить можно в любой момент.</small><div>'+chans.map(function(c){var on=!k.off[c],n=KV.filter(function(v){return v[2]===c}).length;return '<button class="'+(on?'on':'')+'" data-ksrc="'+esc(c)+'"><i></i>'+esc(c)+' <small>'+n+'</small></button>'}).join('')+'</div></section>':'';
  var cur=KS.open?KV.find(function(v){return v[0]===KS.open}):null;
  var pl=cur?'<div class="kpw"><div class="kp"><div class="kph"><b>'+esc(cur[1])+'</b><small>'+esc(cur[2])+'</small><span class="sp"></span><button class="chip" data-kclose>✕ Закрыть</button></div><div class="kfr"><iframe src="https:/'+'/www.youtube-nocookie.com/embed/'+cur[0]+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="'+esc(cur[1])+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="kpa"><span>Понравилось?</span><button class="b3" data-klike="'+cur[0]+':1">👍 Да</button><button class="b3" data-klike="'+cur[0]+':-1">👎 Не очень</button></div></div></div>':'';
- return shell('<div class="h3w"><section class="gph"><div><h1>Кинозал</h1><p>Научпоп, музыка, мультфильмы и English из разных каналов. Ставь 👍 и 👎, и подборка подстроится под тебя.</p></div><span class="gi">'+thumb('video')+'</span></section>'
+ return shell('<div class="h3w"><section class="gph"><div><h1>Кинозал</h1><p>Мультфильмы, научпоп, природа, музыка, мастерим и English из разных каналов. Новинки — первыми. Ставь 👍 и 👎, и подборка подстроится под тебя.'+(KV.filter(kNew).length?' <b>Новых роликов: '+KV.filter(kNew).length+'</b>':'')+'</p></div><span class="gi">'+thumb('video')+'</span></section>'
   +'<div class="kbar">'+Object.keys(KCAT).map(function(c){return '<button class="chip '+(KS.cat===c?'on':'')+'" data-kcat="'+c+'">'+KCAT[c]+'</button>'}).join('')+'<span class="sp"></span><button class="chip '+(KS.src?'on':'')+'" data-kpanel>Источники'+(nOff?' · выкл '+nOff:'')+'</button></div>'+src
   +(L.length?'<div class="kg">'+L.map(card).join('')+'</div>':'<p class="wempty">Здесь пусто: включи источники или выбери другую рубрику.</p>')+'</div>'+pl,'kino')}
 /* Уголок чтения: свои короткие истории */
