@@ -107,11 +107,10 @@ function wkGRes(gid){var b={};CR.feed.forEach(function(x){if(x.k==='result'&&x.d
 function wkGLine(x){var g=x.data.game,b=wkGRes(g.gid),ks=Object.keys(b),lo=g.cfg.type==='maze';ks.sort(function(a,c){return lo?b[a]-b[c]:b[c]-b[a]});
  return ks.length?ks.slice(0,3).map(function(n,i){return (['🥇','🥈','🥉'][i])+' '+esc(n)+' '+b[n]+(lo?' сек':'')}).join(' · '):'рекордов пока нет'}
 function wkGameMini(x){var g=x.data.game;return '<div class="wk-gm"><span>'+esc(g.cfg.hero||'🎮')+'</span><div><b>'+esc(g.cfg.n||'Игра')+'</b><small>'+wkGLine(x)+'</small></div><button class="b1" data-wkgp="'+x.id+'">Играть</button></div>'}
-function wkGShelf(o){if(CR.off||!o)return '';var L=wkGames(o).slice(-6).reverse(),mine=!FRM?(S.games||[]):[];
- if(FRM&&!L.length)return '';
- return '<section class="cr-card wk-gs"><div class="cr-h"><b>🎮 '+(FRM?'Игры от Лизы':'Мои игры для '+esc(wkOf(o)))+'</b><span class="cr-mute">'+(FRM?'Лиза сделала их сама. Побей рекорд!':'сделай в Студии игродела и отправь')+'</span></div>'
+function wkGShelf(o){if(CR.off||!o)return '';var L=wkGames(o).slice(-6).reverse(),mine=S.games||[];
+ return '<section class="cr-card wk-gs"><div class="cr-h"><b>🎮 Игры друг для друга</b><span class="cr-mute">сделай игру в Студии и отправь '+esc(crF(o,'е'))+'</span></div>'
   +(L.length?L.map(wkGameMini).join(''):'')
-  +(!FRM?(mine.length?'<div class="wk-gsend">'+mine.map(function(g,i){return '<button class="b3" data-wkgsend="'+i+'">'+esc(g.hero||'⭐')+' '+esc(g.n||'Моя игра')+' →</button>'}).join('')+'</div>':'<p class="cr-mute">Пока нет своих игр. <button class="b3" data-wkgmake="1">Сделать игру</button></p>'):'')+'</section>'}
+  +((mine.length?'<div class="wk-gsend">'+mine.map(function(g,i){return '<button class="b3" data-wkgsend="'+i+'">'+esc(g.hero||'⭐')+' '+esc(g.n||'Моя игра')+' →</button>'}).join('')+'</div>':'<p class="cr-mute">Пока нет своих игр. <button class="b3" data-wkgmake="1">Сделать игру</button></p>'))+'</section>'}
 function wkGPlay(id){var x=CR.feed.find(function(y){return y.id===id});if(!x)return;if(FRM){try{if(GL.list===null)GL.list=[]}catch(_){}}var g=x.data.game;WKS.gp={id:id,gid:g.gid,from:x.from,cfg:g.cfg,back:view,best:null};
  GM.cfg=JSON.parse(JSON.stringify(g.cfg));GM.g=null;GM.msg='';GM.play=0;MV.tab='games';view='studio';render();scrollTo(0,0);wkGWatch()}
 function wkGWatch(){clearInterval(WKS.gw);var was=0;WKS.gw=setInterval(function(){if(!WKS.gp||view!=='studio'){clearInterval(WKS.gw);return}
@@ -119,7 +118,7 @@ function wkGWatch(){clearInterval(WKS.gw);var was=0;WKS.gw=setInterval(function(
   if(s!=null&&(t==='maze'||s>0)){var me=crMe(),b=wkGRes(WKS.gp.gid)[me],lo=t==='maze';if(b==null||(lo?s<b:s>b)){var to=WKS.gp.from===me?'':WKS.gp.from;crPost(to||crOther(),'result','',{gid:WKS.gp.gid,s:s,low:lo?1:0}).then(function(){try{toast2('Новый рекорд: '+s+(lo?' сек':'')+'!')}catch(_){}}).catch(function(){})}}}},300)}
 function wkGuestView(){var c=GM.cfg,x=CR.feed.find(function(y){return y.id===WKS.gp.id});c.type=c.type||'catch';
  var stat=GM.play?(c.type==='quiz'?'Отвечай на вопросы!':c.type==='maze'?'Жизни: <span id="glf">'+'❤️'.repeat(GM.life)+'</span>':'Очки: <span id="gsc">'+GM.score+'</span> · Жизни: <span id="glf">'+'❤️'.repeat(GM.life)+'</span>'):(GM.msg?esc(GM.msg):'');
- return '<div class="gm2 wk-gp"><div class="gm2-bar"><div><h1>'+esc(c.hero||'🎮')+' '+esc(c.n||'Игра')+'</h1><small>Игру сделала Лиза. '+(x?'Рекорды: '+wkGLine(x):'')+'</small></div><span class="sp"></span><button class="chip" data-wkgpx="1">← Назад</button></div>'
+ return '<div class="gm2 wk-gp"><div class="gm2-bar"><div><h1>'+esc(c.hero||'🎮')+' '+esc(c.n||'Игра')+'</h1><small>Игру сделал'+(x&&/а$/.test(x.from)?'а':'')+' '+esc(x?x.from:'')+'. '+(x?'Рекорды: '+wkGLine(x):'')+'</small></div><span class="sp"></span><button class="chip" data-wkgpx="1">← Назад</button></div>'
   +'<div class="gm2-mid"><div class="gm2-cv" id="gm2cv"><canvas id="gcv" width="'+MW+'" height="'+MH+'"></canvas><div class="gm2-q" id="gm2q"'+(GM2.q?'':' hidden')+'>'+gm2QHtml()+'</div></div>'
   +'<div class="gm2-ctl">'+(GM.play?'<button class="go" data-gstop>Стоп</button>':'<button class="go" data-gplay>Играть</button>')+'<b class="gsc">'+stat+'</b></div>'
   +(c.type==='maze'&&GM.play?'<div class="gpad"><button data-gmv="-1:0">▲</button><div><button data-gmv="0:-1">◀</button><button data-gmv="1:0">▼</button><button data-gmv="0:1">▶</button></div></div>':'')

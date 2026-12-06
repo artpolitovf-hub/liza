@@ -57,7 +57,7 @@ function sgLoop(){var f=sgPitch(),t=NOTES[SG.tg2][1],el=document.getElementById(
  else{tx.textContent='Спой «а-а-а» в эту ноту'}SG.raf=requestAnimationFrame(sgLoop)}
 function sgMic(){if(SG.mic){sgStop();render();return}try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}
  navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){SG.st=st;SG.mic=1;var s=AC.createMediaStreamSource(st);SG.an=AC.createAnalyser();SG.an.fftSize=2048;SG.buf=new Float32Array(2048);s.connect(SG.an);render();tone(NOTES[SG.tg2][1],700);SG.raf=requestAnimationFrame(sgLoop)}).catch(function(){toast2('Нет доступа к микрофону')})}
-function singView(){X2();var n=S.sg['sg:'+today]||0;
+function singView(){X2();if(SG.tg2==null||!NOTES[SG.tg2])SG.tg2=2;var n=S.sg['sg:'+today]||0;
  return shell('<div class="h3w"><section class="gph"><div><h1>Пение</h1><p>Распевка из лесенок и «Попади в ноту»: послушай ноту, спой её, и стрелка покажет, выше нужно или ниже. Три пойманные ноты в день = +2 👏.</p></div><span class="gi">'+thumb('sing')+'</span></section>'
   +'<section class="wk"><div class="shh"><h2>Распевка</h2><em>слушай и повторяй</em></div><div class="sgk">'+NOTES.map(function(x,i){return '<button data-sn="'+i+'" data-snote="'+i+'"><b>'+x[0]+'</b></button>'}).join('')+'</div><div class="sgw">'+SGW.map(function(w,i){return '<button class="b3" data-sgw="'+i+'">▶ '+w[0]+'</button>'}).join('')+'</div></section>'
   +'<section class="wk"><div class="shh"><h2>Попади в ноту</h2><em>'+(n?'сегодня поймано: '+n:'нужен микрофон')+'</em></div><div class="sgk sm">'+NOTES.slice(0,6).map(function(x,i){return '<button class="'+(SG.tg2===i?'on':'')+'" data-sgt="'+i+'"><b>'+x[0]+'</b></button>'}).join('')+'</div>'
