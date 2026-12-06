@@ -91,4 +91,9 @@ i=s.index('</style>');s=s[:i]+lgc+s[i:]
 s=rep(s,"const plural=(n,a,b,c)=>",open('gate2.js',encoding='utf-8').read()+"\nconst plural=(n,a,b,c)=>")
 s=rep(s,"function pinView(){","function pinView(){return LG.view();")
 s=rep(s,"if(view==='train')bindTrain();","if(view==='train')bindTrain();\n if(view==='pin')LG.bind();else LG.stop();")
+dcs=open('draw2.css',encoding='utf-8').read()
+i=s.index('</style>');s=s[:i]+dcs+s[i:]
+s=rep(s,"const plural=(n,a,b,c)=>",open('draw2.js',encoding='utf-8').read()+"\nconst plural=(n,a,b,c)=>")
+s=rep(s,"if(MV.tab==='mult')return shell(`${STABS()}${multView()}`,'studio');","if(MV.tab==='mult')return shell(`${STABS()}${multView()}`,'studio');return shell(`${STABS()}${drawView2()}`,'studio');")
+s=rep(s,"else if(MV.tab==='draw')bindStudio()}","else if(MV.tab==='draw'){bindStudio();bindDraw2()}else bindDraw2()}")
 open(sys.argv[2],'w',encoding='utf-8').write(s)
