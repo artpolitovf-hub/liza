@@ -1,0 +1,16 @@
+{
+ "name": "Портал Лизы",
+ "short_name": "Лиза",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f7f3ee",
+ "theme_color": "#ff2e6e",
+ "icons": [{"src": "../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}],
+ "share_target": {
+  "action": "./share",
+  "method": "POST",
+  "enctype": "multipart/form-data",
+  "params": {"title": "title", "text": "text", "files": [{"name": "photos", "accept": ["image/*", "video/*"]}]}
+ }
+}

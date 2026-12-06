@@ -127,4 +127,7 @@ i=s.index('</style>');s=s[:i]+pcs+s[i:]
 s=rep(s,"const plural=(n,a,b,c)=>",open('parent2.js',encoding='utf-8').read()+"\nconst plural=(n,a,b,c)=>")
 s=rep(s,'<div class="pgrid"><div class="card2"><h3>Неделя</h3>','${pv2Top()}<div class="pgrid"><div class="card2"><h3>Неделя</h3>')
 s=rep(s,"S.kino.seen[d.kv]=1;","S.kino.seen[d.kv]=1;S.kino.hist=(S.kino.hist||[]).filter(function(h){return h[0]!==d.kv}).concat([[d.kv,Date.now()]]).slice(-60);")
+s=rep(s,"const plural=(n,a,b,c)=>",open('share2.js',encoding='utf-8').read()+"\nconst plural=(n,a,b,c)=>")
+s=rep(s,"if(view==='pin')LG.bind();else LG.stop();","if(view==='pin')LG.bind();else LG.stop();\n if(view!=='pin'&&view!=='loading'&&view!=='setup')shrCheck();")
+s=rep(s,"</head>",'<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ff2e6e">\n</head>')
 open(sys.argv[2],'w',encoding='utf-8').write(s)
