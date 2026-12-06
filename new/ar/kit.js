@@ -100,3 +100,23 @@ GM.tbar=function(){var t=document.querySelector('body>.top');if(!t){t=document.c
  m.onclick=function(e){e.stopPropagation();var on=!GM.mOn();try{localStorage.setItem('ar-music',on?'1':'0')}catch(_){}m.classList.toggle('off',!on);if(on)GM.mStart();else GM.mStop();m.blur()};
  v.onclick=function(e){e.stopPropagation();var on=!GM.V();try{localStorage.setItem('ar-voice',on?'1':'0')}catch(_){}v.classList.toggle('off',!on);if(on)GM.say('Я снова с тобой!');else try{speechSynthesis.cancel()}catch(_){}v.blur()}};
 document.addEventListener('DOMContentLoaded',GM.tbar);
+/* ---------- Красивый итог игры: кубок/рукопожатие, конфетти, звёзды из копилки ---------- */
+GM.mood=function(t){if(/Ничья|Поровну/i.test(t))return 'draw';if(/Компьютер (победил|выиграл|собрал)|Ходов больше нет|проиграла|Попробуй ещё/i.test(t))return 'lose';
+ if(/победил|выиграл|Ура|пройден|Готово|Отличн|команда|Рекорд|Молодец|собрала/i.test(t))return 'win';return 'mid'};
+GM.confetti=function(){var c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,P=[],C=['#ff4fa3','#ffd23f','#3ddcff','#7b3dff','#1fb36b','#ff8a3d'];c.className='gm-cf';document.body.appendChild(c);
+ for(var i=0;i<140;i++)P.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,a:Math.random()*6,va:(Math.random()-.5)*.3,c:C[i%C.length]});
+ var t0=performance.now();(function f(t){var k=(t-t0)/1000;x.clearRect(0,0,W,H);P.forEach(function(p){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=Math.max(0,1-k/2.6);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});
+  if(k<2.6)requestAnimationFrame(f);else c.remove()})(t0)};
+GM.got=null;
+GM.chips=function(){var s=document.getElementById('gmrs'),g=GM.got;if(!s||!g||performance.now()-g.t>9000||s.dataset.n)return;s.dataset.n=1;
+ var h='';if(g.n>0)h+='<span class="gm-chip">+'+g.n+' ⭐</span>';(g.b||[]).forEach(function(b){h+='<span class="gm-chip gm-cb">'+b[0]+' '+b[1]+'</span>'});s.innerHTML=h};
+GM.scan=function(){[].forEach.call(document.querySelectorAll('.ov'),function(o){if(o.hidden||getComputedStyle(o).display==='none')return;var c=o.querySelector('.card');if(!c||c.querySelector('.gm-hd'))return;var h1=c.querySelector('h1');if(!h1)return;
+  var md=GM.mood(c.textContent),r=c.querySelector('.gm-rh');if(md==='mid')return;
+  if(!r){r=document.createElement('div');r.className='gm-rh';c.insertBefore(r,c.firstChild);var s=document.createElement('div');s.id='gmrs';s.className='gm-rs';h1.parentNode.insertBefore(s,h1.nextSibling)}
+  var key=md+'|'+h1.textContent+'|'+(c.textContent.length);if(r.dataset.k===key)return;r.dataset.k=key;r.className='gm-rh gm-'+md;r.textContent=md==='win'?'🏆':md==='draw'?'🤝':'💪';c.classList.add('gm-res');
+  var s2=document.getElementById('gmrs');if(s2){s2.innerHTML='';delete s2.dataset.n}
+  r.style.animation='none';void r.offsetWidth;r.style.animation='';if(md==='win')GM.confetti();setTimeout(GM.chips,300)})};
+new MutationObserver(function(){clearTimeout(GM.sct);GM.sct=setTimeout(GM.scan,60)}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','style']});
+addEventListener('message',function(e){var m=e.data;if(!m||m.ar!=='got')return;GM.got={n:m.n|0,b:m.badges||[],t:performance.now()};setTimeout(GM.chips,50)});
+/* если внизу есть сенсорные кнопки (#pad), поднимаем панель 🎵🗣️🔊 над ними */
+setInterval(function(){var p=document.getElementById('pad');document.body.classList.toggle('gm-pad',!!p&&p.style.display!=='none'&&p.offsetHeight>0)},400);

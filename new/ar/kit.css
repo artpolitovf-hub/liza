@@ -82,3 +82,17 @@ body>.top button{border:0!important;border-radius:12px!important;min-width:38px!
 @keyframes gmTk{to{transform:scaleY(1.7)}}
 .gm-tg.off{opacity:.45;filter:grayscale(1)}
 .top .gm-tg.btn{min-width:0;padding-left:10px;padding-right:10px}
+/* итог игры */
+.ov .card.gm-res{padding-top:58px!important;position:relative;overflow:visible}
+.gm-rh{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:52px;background:radial-gradient(circle at 35% 30%,#fff6c2,#ffd23f 65%,#f0a500);box-shadow:0 12px 26px -10px rgba(0,0,0,.45),inset 0 -6px 0 rgba(0,0,0,.12);animation:gmPop .6s cubic-bezier(.3,1.7,.5,1)}
+.gm-rh.gm-draw{background:radial-gradient(circle at 35% 30%,#e6f7ff,#8fd3ff 65%,#3d8bff)}
+.gm-rh.gm-lose{background:radial-gradient(circle at 35% 30%,#ffe9f2,#ffb0cc 65%,#ff4fa3)}
+.gm-rs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 6px;min-height:0}
+.gm-chip{background:#fff6d1;color:#8a5a00;border-radius:14px;padding:6px 12px;font:800 16px Manrope,system-ui,sans-serif;animation:gmPop2 .5s cubic-bezier(.3,1.7,.5,1) both}
+.gm-chip.gm-cb{background:#f1e9ff;color:#5b2bd6;animation-delay:.25s}
+.gm-cf{position:fixed;inset:0;pointer-events:none;z-index:97}
+@keyframes gmPop{from{transform:translate(-50%,-50%) scale(.2);opacity:0}}
+.gm-chip{transform-origin:center}
+@keyframes gmPop2{from{transform:scale(.2);opacity:0}}
+@media (max-width:500px){.gm-st{width:58px;height:58px}.gm-bub{font-size:14px;margin-bottom:34px;padding:8px 12px}.gm-rh{width:80px;height:80px;font-size:44px}.ov .card.gm-res{padding-top:48px!important}}
+body.gm-pad>.top{top:8px!important;bottom:auto!important;right:6px!important;flex-wrap:wrap!important;width:76px!important;gap:4px!important;justify-content:flex-end}body.gm-pad>.top button{min-width:34px!important;height:34px!important;font-size:15px!important;padding:0!important}
