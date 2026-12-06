@@ -1,0 +1,42 @@
+import re,sys
+src=open(sys.argv[1],encoding='utf-8').read()
+css=open('new.css',encoding='utf-8').read()
+js=open('thumbs.js',encoding='utf-8').read()+open('new.js',encoding='utf-8').read()
+hr=open('home_ret.js',encoding='utf-8').read()
+def rep(s,a,b,cnt=1):
+    n=s.count(a)
+    assert n==cnt,(a[:60],n)
+    return s.replace(a,b)
+s=src
+s=rep(s,'<title>Портал Лизы</title><link rel="icon" href="favicon.svg"','<title>Портал Лизы · новый</title><link rel="icon" href="../favicon.svg"')
+s=rep(s,'<link rel="icon" href="favicon.ico"','<link rel="icon" href="../favicon.ico"')
+s=rep(s,'<link rel="apple-touch-icon" href="apple-touch-icon.png"','<link rel="apple-touch-icon" href="../apple-touch-icon.png"')
+s=rep(s,'<meta name="theme-color" content="#f4f3ef">','<meta name="theme-color" content="#f7f3ee">')
+s=rep(s,'<meta name="theme-color" content="#ff2e6e">','')
+s=s.replace('family=Unbounded:wght@600;700;800','family=Unbounded:wght@500;600;700;800',1)
+i=s.index('</style>');s=s[:i]+css+s[i:]
+# shell
+m=re.search(r'function shell\(inner,cur\)\{\n.*?\n.*?</main></div>`\}\n',s)
+assert m; s=s[:m.start()]+js+s[m.end():]
+# topbar -> пусто (шапка уже в каркасе)
+m=re.search(r'function topbar\(\)\{.*?\n return `<div class="top">.*?</div>`\}\n',s)
+assert m; s=s[:m.start()]+"function topbar(){return ''}\n"+s[m.end():]
+# главная
+m=re.search(r' return shell\(`\$\{topbar\(\)\}<div class="home2">.*?\n.*?\'home\'\)\}\n',s)
+assert m; s=s[:m.start()]+hr+s[m.end():]
+s=rep(s,"view==='home'?homeView():","view==='home'?homeView():GROUPS[view]?groupView(view):")
+s=rep(s,"if(view==='studio')render()","if(view==='studio'||view==='works'||view==='home')render()",3)
+s=rep(s,"if(view==='album')render()","if(view==='album'||view==='works'||view==='home')render()",2)
+s=rep(s," if(d.go){if(d.go!=='secret')",
+ " if(d.ws!==undefined){if(!S.done['ws:'+today]){addStar(5,'ws:'+today);sfx.great();confetti()}render();return}\n"
+ " if(d.soon){toast2('«'+d.soon+'» скоро откроется');return}\n"
+ " if(d.wopen){const p=d.wopen.indexOf(':'),w=d.wopen.slice(0,p),id=d.wopen.slice(p+1);if(w==='album'){view='album';AL.mode='grid';alClick({alopen:id})}else{view='studio';MV.tab='gal';galClick({glopen:id})}scrollTo(0,0);return}\n"
+ " if(d.go&&d.tab){MV.tab=d.tab;MV.play=0;mMusicStop()}\n"
+ " if(d.go){if(d.go!=='secret')")
+s=rep(s,"if(d.go==='pin')gateNew();view=d.go;render();return}","if(d.go==='pin')gateNew();view=d.go;render();scrollTo(0,0);return}")
+open(sys.argv[2],'w',encoding='utf-8').write(s)
+print('ok',len(s))
+s=open(sys.argv[2],encoding='utf-8').read()
+s=s.replace('<div class="logo"><i></i><span style="margin-left:14px">liza</span></div>','<div class="logo lgx">${LOGO2}<span>Портал Лизы</span></div>')
+s=s.replace('<div class="logo"><i></i><span style="margin-left:14px">liza · родители</span></div>','<div class="logo lgx">${LOGO2}<span>Портал Лизы · родителям</span></div>')
+open(sys.argv[2],'w',encoding='utf-8').write(s)
