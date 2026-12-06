@@ -1,0 +1,38 @@
+/* ---------- живые комнаты (lv-) ---------- */
+.lv-pp{display:flex;flex-direction:column;gap:8px}
+.lv-p{display:flex;align-items:center;gap:10px;background:var(--panel2);border-radius:16px;padding:10px 12px;flex-wrap:wrap}
+.lv-p b{display:flex;align-items:center;gap:8px;min-width:90px}
+.lv-p b i{width:10px;height:10px;border-radius:50%;background:#c9c2d6}
+.lv-p.on b i{background:#1fb36b;box-shadow:0 0 0 4px rgba(31,179,107,.2)}
+.lv-p small{color:var(--mute);font-weight:600;flex:1}
+.lv-gs{display:flex;gap:6px}
+.lv-gs button{width:40px;height:40px;border-radius:12px;background:#fff;font-size:20px;box-shadow:var(--sh)}
+.lv-gs button[disabled]{opacity:.35;box-shadow:none}
+.lv-hint{margin:8px 0 0}
+.lv-live{color:#1fb36b;font-weight:800}
+.lv-wait{background:#fff;border-radius:24px;padding:40px 24px;text-align:center;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;gap:10px}
+.lv-wait b{font:800 20px "Unbounded",Manrope,sans-serif}
+.lv-wait p{color:var(--mute);font-weight:600;margin:0;max-width:420px}
+.lv-spin{font-size:56px;animation:lvb 1.2s ease-in-out infinite}
+@keyframes lvb{50%{transform:translateY(-10px) scale(1.08)}}
+.lv-stage{position:relative;background:#fff;border-radius:24px;overflow:hidden;box-shadow:var(--sh);touch-action:none}
+.lv-stage canvas{display:block;width:100%;height:auto;touch-action:none}
+#lvcv{cursor:crosshair}
+.lv-tools{padding:10px 12px}
+.lv-cur{position:absolute;display:none;pointer-events:none;z-index:4;transition:left .1s linear,top .1s linear}
+.lv-cur i{display:block;width:18px;height:18px;border-radius:50% 50% 50% 0;background:#3d8bff;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transform:translate(-2px,-2px) rotate(0deg)}
+.lv-cur span{position:absolute;left:16px;top:14px;background:#3d8bff;color:#fff;font-weight:800;font-size:12px;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.lv-chat{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.lv-said{display:flex;gap:6px;flex-wrap:wrap}
+.lv-said span{background:#fff;border-radius:14px;padding:4px 10px;font-size:22px;box-shadow:var(--sh);display:flex;align-items:center;gap:4px}
+.lv-said span small{font-size:11px;color:var(--mute);font-weight:700}
+.lv-said span.me{background:#f1ebff}
+.lv-inv{position:fixed;inset:0;z-index:60;background:rgba(36,26,61,.45);display:grid;place-items:center;padding:16px}
+.lv-invb{background:#fff;border-radius:28px;padding:26px;text-align:center;max-width:380px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);animation:lvb 1.4s ease-in-out 2}
+.lv-invi{font-size:56px}
+.lv-invb b{font:800 20px "Unbounded",Manrope,sans-serif;display:block;margin:6px 0}
+.lv-invb p{color:var(--mute);font-weight:600}
+.lv-invb .du-gb{justify-content:center}
+.lv .du-fb{margin:0 auto}
+#lvcv,#lvpc{max-width:calc((100vh - 280px)*1.6);margin:0 auto}
+.lv .du-fb button.o{font-size:clamp(20px,4.4vw,34px)}

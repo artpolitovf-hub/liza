@@ -8,7 +8,7 @@ function crMe(){return FRM?FR.name:'Лиза'}
 function crFriends(){return CR.mem.filter(function(m){return m.role!=='child'&&m.name!==crMe()}).map(function(m){return m.name})}
 function crOther(){if(FRM)return 'Лиза';var f=crFriends();if(!CR.who||f.indexOf(CR.who)<0)CR.who=f[0]||'';return CR.who}
 function crPoll(){if(CR.busy||CR.off||!ONLINE)return Promise.resolve();CR.busy=1;
- return gs('circleFeed',CR.since).then(function(r){CR.busy=0;if(r.members)CR.mem=r.members;(r.list||[]).forEach(function(x){if(!CR.feed.some(function(y){return y.id===x.id}))CR.feed.push(x)});
+ return gs('circleFeed',CR.since).then(function(r){CR.busy=0;if(r.members)CR.mem=r.members;if(r.rt&&window.LV){LV.rt=r.rt;lvStart()}(r.list||[]).forEach(function(x){if(!CR.feed.some(function(y){return y.id===x.id}))CR.feed.push(x)});
   if(CR.feed.length)CR.since=CR.feed[CR.feed.length-1].id;if(CR.feed.length>400)CR.feed=CR.feed.slice(-400);
   if((view==='friend'||view==='circle'||(view==='duel'&&!DU.run&&!DU.g))&&!crTyping())crRefresh()}).catch(function(e){CR.busy=0;if(/Неизвестная функция|не может выполнять/.test(String(e&&e.message||e)))CR.off=1})}
 function crTyping(){var a=document.activeElement;return a&&a.id==='crin'&&a.value}
@@ -63,13 +63,13 @@ function frShell(inner,cur){var k=[['friend','Мой кабинет','🏠'],['d
   +'<main class="main m2">'+inner+'</main><nav class="bnav cr-bn">'+k.map(function(t){return '<button data-go="'+t[0]+'" aria-current="'+(view===t[0])+'"><b>'+t[2]+'</b>'+t[1]+'</button>'}).join('')+'</nav></div>'}
 function frView(){var o='Лиза';
  return shell('<div class="h3w cr"><section class="cr-top"><div><h1>Привет, '+esc(FR.name)+'!</h1><p>Здесь всё, что вы делаете вместе с Лизой: чат, вызовы, общий рисунок и игры.</p></div><span class="gnav cr-gn">'+GENIE_FULL+'</span></section>'
-  +'<div class="cr-grid"><div>'+crChat(o)+crDraw(o)+'</div><div>'+crCh(o)+'<section class="cr-card"><div class="cr-h"><b>🖼 Работы Лизы</b><span class="cr-mute">поставь наклейку</span></div>'+crShares()+'</section>'
+  +'<div class="cr-grid"><div>'+crChat(o)+crDraw(o)+'</div><div>'+(LV.rt?lvOnCard():'')+crCh(o)+'<section class="cr-card"><div class="cr-h"><b>🖼 Работы Лизы</b><span class="cr-mute">поставь наклейку</span></div>'+crShares()+'</section>'
   +'<section class="cr-card"><div class="cr-h"><b>🏓 Сыграть вдвоём</b></div><p class="cr-mute">Когда вы вместе — на одном экране. Матчи идут в «Чемпионат подружек».</p><div class="du-gb"><button class="b2" data-go="duel">Игры вдвоём</button><button class="b3" data-go="arcade">Игротека</button></div></section></div></div></div>','friend')}
 /* у Лизы: «Подружки» */
 function crView(){var F=crFriends(),o=crOther();
  if(!F.length)return shell('<div class="h3w cr"><button class="du-bk" data-go="duel">← Вместе</button><section class="cr-top"><div><h1>Мой круг</h1><p>Когда папа добавит родных или подружку, здесь появится ваш чат, вызовы и общий рисунок.</p></div></section></div>','circle');
  return shell('<div class="h3w cr"><button class="du-bk" data-go="duel">← Вместе</button><section class="cr-top"><div><h1>Мой круг</h1><div class="du-chips">'+F.map(function(f){return '<button class="'+(f===o?'on':'')+'" data-crwho="'+esc(f)+'">'+esc(f)+'</button>'}).join('')+'</div></div><span class="gnav cr-gn">'+GENIE_FULL+'</span></section>'
-  +'<div class="cr-grid"><div>'+crChat(o)+crDraw(o)+'</div><div>'+crCh(o)+'<section class="cr-card"><div class="cr-h"><b>🖼 Показать кругу</b><span class="cr-mute">родные и подружки поставят наклейку</span></div>'+crShareMine()+crShares()+'</section></div></div></div>','circle')}
+  +'<div class="cr-grid"><div>'+crChat(o)+crDraw(o)+'</div><div>'+(LV.rt?lvOnCard():'')+crCh(o)+'<section class="cr-card"><div class="cr-h"><b>🖼 Показать кругу</b><span class="cr-mute">родные и подружки поставят наклейку</span></div>'+crShareMine()+crShares()+'</section></div></div></div>','circle')}
 function crHomeCard(){if(FRM||!crFriends().length)return '';var o=crOther(),n=CR.feed.filter(function(x){return x.to==='Лиза'&&!CR.seen[x.id]&&x.k!=='react'}).length;
  return '<section class="cr-hc"><b>👭 Мой круг</b><span>'+esc(crFriends().join(', '))+(n?' · новое: '+n:'')+'</span><button class="b1" data-go="circle">Открыть</button></section>'}
 function crBind(){if(!ONLINE)return;if(!CR.p0){CR.p0=1;crPoll()}if(!CR.iv)CR.iv=setInterval(function(){if(view==='friend'||view==='circle'||view==='duel')crPoll();else{clearInterval(CR.iv);CR.iv=0}},20000);
@@ -94,7 +94,7 @@ function crClick(d){
  return false}
 /* вход подружки: один раз код на устройстве, дальше — музыкальная игра дня */
 function frBoot(r){FR.name=r.name;FR.on=1;window.FRM=1;window.P_USER=null;
- return gs('friendBoot').then(function(b){if(b.members)CR.mem=b.members;LG.adult(2);view='pin';render();crPoll()}).catch(function(e){SETMSG='Не получилось загрузить кабинет: '+(e&&e.message||e);view='setup';render()})}
+ return gs('friendBoot').then(function(b){if(b.members)CR.mem=b.members;if(b.rt){LV.rt=b.rt;lvStart()}LG.adult(2);view='pin';render();crPoll()}).catch(function(e){SETMSG='Не получилось загрузить кабинет: '+(e&&e.message||e);view='setup';render()})}
 function frCodeView(){var c=prompt('Твой код (его даёт папа Лизы):');if(!c)return;c=c.trim();
  google.script.run.withSuccessHandler(function(r){if(r&&r.ok&&r.role!=='child'){try{localStorage.setItem('pcode',c);localStorage.setItem('lzmember','1')}catch(_){}window.P_CODE=c;frBoot(r)}else{try{toast2('Код не подошёл')}catch(_){}}}).withFailureHandler(function(){try{toast2('Сервер не ответил')}catch(_){}}).login(c)}
 /* подключение */
