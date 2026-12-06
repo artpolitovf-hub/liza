@@ -30,14 +30,16 @@ canvas{display:block;border-radius:18px}
 <script>
 /* Уровни придуманы генератором и проверены решателем: каждый проходится. */
 var LV=[["######", "#   ##", "#.$. #", "#@$  #", "# #  #", "######"], ["#######", "#  .$ #", "# # @.#", "#  #$ #", "#     #", "#######"], ["#######", "#     #", "#     #", "# # $.#", "#@  $##", "#.   ##", "#######"], ["#######", "# $.  #", "#  @  #", "#. $ ##", "# # $ #", "##.  ##", "#######"], ["########", "#   .  #", "#  @#  #", "# $    #", "# $$#..#", "#      #", "########"], ["########", "##   # #", "# .   .#", "#  # $ #", "#   #$ #", "#   $  #", "####.@ #", "########"], ["########", "#  @## #", "#$$#  .#", "#      #", "#  # $ #", "#  # # #", "#.    .#", "########"], ["########", "#      #", "# $###$#", "#@ #.  #", "#      #", "# #  #.#", "# $   .#", "########"], ["#########", "#.# $.###", "#$  .   #", "#  #   ##", "#   #   #", "## $  # #", "#@$    .#", "#########"], ["#########", "#      ##", "#$# # $ #", "#     @ #", "# . $$# #", "# ##  ###", "#.      #", "#.   .# #", "#########"], ["#########", "#@ #.   #", "##$   #$#", "#  #.$  #", "#$   #  #", "# $  .#.#", "#   # ###", "#.      #", "#########"], ["##########", "#       ##", "# $ ##  ##", "#        #", "# # ##  .#", "#  #.   .#", "# # # $$$#", "#..    $@#", "##########"]];
+/* Свой уровень через адрес (для «Как это сделано»): ?lv=строки через «/», пол — «_» */
+var QL=new URLSearchParams(location.search).get('lv'),OWN=!!QL;if(OWN){LV=[QL.split('/').map(function(r){return r.replace(/_/g,' ')})]}
 var cv=document.getElementById('c'),x=cv.getContext('2d'),CS=48,L,W,H,walls,goals,boxes,pl,steps,hist,cur=0;
-var done=JSON.parse(localStorage.getItem('ar-boxes')||'{}');
+var done=OWN?{}:JSON.parse(localStorage.getItem('ar-boxes')||'{}');
 function load(i){cur=i;var m=LV[i];H=m.length;W=Math.max.apply(0,m.map(function(r){return r.length}));walls={};goals={};boxes={};hist=[];steps=0;
  m.forEach(function(r,y){for(var x0=0;x0<W;x0++){var ch=r[x0]||' ',k=x0+','+y;if(ch==='#')walls[k]=1;if('.*+'.indexOf(ch)>=0)goals[k]=1;if('$*'.indexOf(ch)>=0)boxes[k]=1;if('@+'.indexOf(ch)>=0)pl=[x0,y]}});
  fit();ui();lvls()}
 function fit(){var mw=Math.min(innerWidth-20,640),mh=innerHeight-(matchMedia('(pointer:coarse)').matches?260:190);CS=Math.max(20,Math.floor(Math.min(mw/W,mh/H)));cv.width=W*CS;cv.height=H*CS;draw()}
 function ui(){document.getElementById('ln').textContent=(cur+1)+' из '+LV.length;document.getElementById('st').textContent=steps;document.getElementById('un').disabled=!hist.length}
-function lvls(){var h='';for(var i=0;i<LV.length;i++){var open=i===0||done[i-1]||done[i];h+='<button data-i="'+i+'" class="'+(done[i]?'d ':'')+(i===cur?'c':'')+'"'+(open?'':' disabled')+'>'+(i+1)+'</button>'}document.getElementById('lv').innerHTML=h}
+function lvls(){if(OWN){document.getElementById('lv').innerHTML='';return}var h='';for(var i=0;i<LV.length;i++){var open=i===0||done[i-1]||done[i];h+='<button data-i="'+i+'" class="'+(done[i]?'d ':'')+(i===cur?'c':'')+'"'+(open?'':' disabled')+'>'+(i+1)+'</button>'}document.getElementById('lv').innerHTML=h}
 function rr(X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
 function draw(){if(!walls)return;x.clearRect(0,0,cv.width,cv.height);var s=CS;
  for(var y=0;y<H;y++)for(var X=0;X<W;X++){var k=X+','+y,px=X*s,py=y*s;
@@ -50,10 +52,10 @@ function mv(d){if(!document.getElementById('ov').hidden)return;var v={L:[-1,0],R
  var snap={p:pl.slice(),b:Object.assign({},boxes),s:steps};
  if(boxes[k]){var k2=(nx+v[0])+','+(ny+v[1]);if(walls[k2]||boxes[k2]){beep(150,.05);return}delete boxes[k];boxes[k2]=1;beep(goals[k2]?880:330,.06)}
  hist.push(snap);if(hist.length>500)hist.shift();pl=[nx,ny];steps++;ui();draw();
- if(Object.keys(boxes).every(function(b){return goals[b]})){done[cur]=Math.min(done[cur]||1e9,steps);localStorage.setItem('ar-boxes',JSON.stringify(done));lvls();
+ if(Object.keys(boxes).every(function(b){return goals[b]})){done[cur]=Math.min(done[cur]||1e9,steps);if(!OWN)localStorage.setItem('ar-boxes',JSON.stringify(done));lvls();
   [660,880,1175].forEach(function(f,i){setTimeout(function(){beep(f,.15)},i*110)});
-  try{parent.postMessage({ar:'win',game:'boxes',level:cur+1},'*')}catch(e){}
-  setTimeout(function(){document.getElementById('op').textContent='Уровень '+(cur+1)+' пройден за '+steps+' шагов.'+(cur+1<LV.length?'':' Это был последний, ты прошла все!');document.getElementById('nx').textContent=cur+1<LV.length?'Следующий уровень':'Ура!';document.getElementById('ov').hidden=false},250)}}
+  try{parent.postMessage({ar:'win',game:OWN?'boxes-own':'boxes',level:cur+1},'*')}catch(e){}
+  setTimeout(function(){document.getElementById('op').textContent='Уровень '+(cur+1)+' пройден за '+steps+' шагов.'+(OWN?' Твой уровень проходится!':cur+1<LV.length?'':' Это был последний, ты прошла все!');document.getElementById('nx').textContent=cur+1<LV.length?'Следующий уровень':'Ура!';document.getElementById('ov').hidden=false},250)}}
 function undo(){var h=hist.pop();if(!h)return;pl=h.p;boxes=h.b;steps=h.s;ui();draw()}
 document.getElementById('nx').onclick=function(){document.getElementById('ov').hidden=true;load(Math.min(cur+1,LV.length-1))};
 document.getElementById('un').onclick=undo;document.getElementById('rs').onclick=function(){load(cur)};

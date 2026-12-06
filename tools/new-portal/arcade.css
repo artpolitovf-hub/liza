@@ -15,3 +15,24 @@
 .ar-fr iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 .ar-tab{text-align:center;color:var(--mute);font-size:13px}.ar-tab a{color:var(--vio);font-weight:700}
 @media (max-width:640px){.ar-g{grid-template-columns:1fr 1fr;gap:10px}.ar-c{flex-direction:column;align-items:flex-start}.ar-i{width:100%;height:76px}.ar-h{display:none}.ar-fr{height:calc(100dvh - 300px);min-height:400px;border-radius:18px}}
+/* Как это сделано (hz-) */
+.hz{display:flex;flex-direction:column;gap:12px}
+.hz-say{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:20px;padding:12px 14px}
+.hz-gf{flex:none;width:52px;height:52px}.hz-say p{flex:1;font-weight:600;line-height:1.4}
+.hz-snd{border:0;background:var(--panel2);border-radius:12px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.hz-cols{display:grid;grid-template-columns:minmax(300px,1fr) 1.2fr;gap:12px;align-items:start}
+.hz-l{background:var(--panel);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.hz-rs{display:flex;flex-direction:column;gap:10px}
+.hz-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px;border-radius:14px;background:var(--panel2)}
+.hz-w{font-weight:700}
+.hz-o{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 10px;font:700 14px inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+.hz-o.on{background:var(--vio);border-color:var(--vio);color:#fff}
+.hz-act{display:flex;gap:8px;flex-wrap:wrap}.hz-b{border:0;border-radius:14px;padding:11px 16px;font:800 14px inherit;font-family:inherit;cursor:pointer}
+.hz-tools{display:flex;gap:6px;flex-wrap:wrap}
+.hz-grid{display:grid;gap:3px;max-width:420px}
+.hz-cl{aspect-ratio:1;border:0;border-radius:8px;background:#fff7f2;font-size:clamp(14px,3vw,24px);cursor:pointer;padding:0}
+.hz-cl.wl{background:#8a6bd6}
+.hz-msg{font-weight:700;color:var(--vio)}
+.hz-fr{background:#120a28;border-radius:22px;overflow:hidden;height:calc(100dvh - 300px);min-height:460px}
+.hz-fr iframe{width:100%;height:100%;border:0;display:block}
+@media (max-width:820px){.hz-cols{grid-template-columns:1fr}.hz-fr{height:70dvh;min-height:420px}}

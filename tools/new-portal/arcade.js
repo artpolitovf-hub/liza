@@ -37,7 +37,7 @@ function arcadeView(){arX();
  var my='<section class="shelf"><div class="shh"><h2>Сделала сама</h2><em>'+(mine.length?mine.length+' '+plural(mine.length,'игра','игры','игр'):'')+'</em><span class="sp"></span><button class="more" data-go="studio" data-tab="games">Сделать новую →</button></div>'
   +(mine.length?'<div class="ar-g">'+mine.map(arMineCard).join('')+'</div>':'<p class="wempty">Здесь будут твои игры из Студии игродела. Сделай первую, и в неё можно будет играть с подружками!</p>')+'</section>';
  var chips='<div class="ar-ch">'+ARC.map(function(c){return '<button class="chip'+(AR.cat===c[0]?' on':'')+'" data-arc="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div>';
- return shell('<div class="h3w">'+head+my+'<section class="shelf"><div class="shh"><h2>Хорошие игры</h2><em>'+L.length+'</em></div>'+chips+'<div class="ar-g">'+L.map(arCard).join('')+'</div></section></div>','arcade')}
+ return shell('<div class="h3w">'+head+my+'<section class="shelf"><div class="shh"><h2>Хорошие игры</h2><em>'+L.length+'</em><span class="sp"></span><button class="more" data-go="howto">Как это сделано →</button></div>'+chips+'<div class="ar-g">'+L.map(arCard).join('')+'</div></section></div>','arcade')}
 function arClick(d){
  if(d.arp){var g=ARG.find(function(x){return x.id===d.arp});if(!g)return true;arX().last[g.id]=today;save();if(g.tab){window.open(g.u,'_blank','noopener');return true}AR.open=g.id;render();scrollTo(0,0);return true}
  if(d.arx){AR.open=null;render();return true}
@@ -54,3 +54,59 @@ XV.arcade=arcadeView;V2G.arcade='create';
 (function(){var _x=x2Click;x2Click=function(d){return arClick(d)||_x(d)}})();
 if(!SHELF.create.some(function(t){return t[3]==='arcade'}))SHELF.create.splice(4,0,['games','Игротека','Головоломки, код, музыка, опыты','arcade','']);
 if(SNAV.create&&!SNAV.create.some(function(t){return t[0]==='arcade'}))SNAV.create.splice(3,0,['arcade','Игротека','games']);
+
+/* ---------- «Как это сделано»: разбираем игры по правилам «когда… то…» (view 'howto', префикс hz-) ---------- */
+var HW={g:null,v:{},n:0,tip:'',tool:'#',msg:''};
+var HWG={
+ blocks:{t:'Блокопад',ic:'🧱',u:'ar/blocks.html',intro:'Любая игра — это набор правил «когда… то…». Вот правила Блокопада. Поменяй одно и посмотри, что случится!',
+  r:[{k:'cols',w:'Когда игра начинается,',t:'клеток в ширину',o:[['6','6'],['10','10'],['14','14']],d:'10',tip:'Узкое поле — труднее: фигурам тесно. Широкое — легче, но ряд собирать дольше.'},
+   {k:'rows',w:'и',t:'клеток в высоту',o:[['12','12'],['20','20'],['26','26']],d:'20',tip:'Чем ниже поле, тем быстрее оно заполняется. Это тоже делает игру труднее.'},
+   {k:'speed',w:'Каждые',t:'фигура падает на клетку',o:[['1500','1,5 секунды'],['800','0,8 секунды'],['300','0,3 секунды']],d:'800',tip:'Скорость — главная ручка сложности. Почти все игры становятся быстрее, когда ты играешь лучше.'},
+   {k:'lines',w:'Когда собрано',t:'рядов, уровень +1 и всё быстрее',o:[['3','3'],['10','10'],['30','30']],d:'10',tip:'Так игра растёт вместе с тобой: сначала легко, потом всё труднее.'},
+   {k:'pts',w:'Когда ряд исчезает,',t:'очков за ряд',o:[['10,30,50,80','10'],['100,300,500,800','100'],['1000,3000,5000,8000','1000']],d:'100,300,500,800',tip:'Очки сами по себе ничего не меняют, но за ними интересно гнаться. А за 4 ряда сразу дают больше, чем за 4 по одному!'},
+   {k:'pieces',w:'Сверху падают',t:'',o:[['0123456','все 7 фигур'],['01','палки и квадраты'],['1','только квадраты'],['56','только змейки']],d:'0123456',tip:'Если падают только квадраты, игра становится совсем лёгкой. А одни змейки — очень трудной!'},
+   {k:'ghost',w:'Когда фигура падает, внизу',t:'',o:[['1','видна её тень'],['0','тени нет']],d:'1',tip:'Тень — подсказка, куда упадёт фигура. Хорошие игры помогают игроку, но не играют за него.'}]},
+ '2048':{t:'2048',ic:'🔢',u:'ar/2048.html',intro:'В 2048 всего несколько правил, но из них получается целая игра. Поменяй правило и сыграй!',
+  r:[{k:'n',w:'Поле размером',t:'клеток',o:[['3','3 × 3'],['4','4 × 4'],['5','5 × 5']],d:'4',tip:'На маленьком поле тесно, и проиграть легко. На большом места много.'},
+   {k:'goal',w:'Ты побеждаешь, когда собрала',t:'',o:[['128','128'],['512','512'],['2048','2048']],d:'2048',tip:'Цель — то, ради чего играют. Маленькая цель — быстрая игра.'},
+   {k:'four',w:'Когда ты делаешь ход, появляется новая плитка, и это «4»',t:'',o:[['0','никогда'],['0.1','иногда'],['0.5','через раз']],d:'0.1',tip:'Случайность делает каждую игру другой. Попробуй «никогда» и «через раз»: чувствуешь разницу?'},
+   {k:'start',w:'В начале на поле',t:'плитки',o:[['1','1'],['2','2'],['4','4']],d:'2',tip:'С чего начинается игра, тоже правило.'}]},
+ boxes:{t:'Ящики',ic:'📦',u:'ar/boxes.html',intro:'В Ящиках главное не правила, а уровни. Их придумывают отдельно. Нарисуй свой уровень, проверь, что он проходится, и сыграй!',r:[]}};
+function hwX(){var a=arX();a.lv=a.lv||null;return a}
+function hwUrl(){var g=HWG[HW.g];if(HW.g==='boxes')return HW.play?g.u+'?lv='+encodeURIComponent(HW.play):g.u;var q=[];g.r.forEach(function(r){var v=HW.v[r.k];if(v!=null&&v!==r.d)q.push(r.k+'='+encodeURIComponent(v))});return g.u+(q.length?'?'+q.join('&'):'')}
+function hwGrid(){var a=hwX();if(!a.lv){var W=8,H=7,L=[];for(var y=0;y<H;y++){var r='';for(var x=0;x<W;x++)r+=(y===0||y===H-1||x===0||x===W-1)?'#':' ';L.push(r)}a.lv=L}return a.lv}
+function hwSolve(L){var W=L[0].length,walls={},goals=[],bx=[],p=null;L.forEach(function(r,y){for(var x=0;x<W;x++){var c=r[x],k=y*W+x;if(c==='#')walls[k]=1;if('.*+'.indexOf(c)>=0)goals.push(k);if('$*'.indexOf(c)>=0)bx.push(k);if('@+'.indexOf(c)>=0)p=k}});
+ if(p==null)return 'Поставь героя.';if(!bx.length)return 'Поставь хотя бы один ящик.';if(bx.length!==goals.length)return 'Ящиков '+bx.length+', а кружков '+goals.length+'. Их должно быть поровну.';
+ var G=goals.slice().sort().join(','),D=[-1,1,-W,W],st=p+'|'+bx.slice().sort().join(','),seen={},q=[[p,bx,0]];seen[st]=1;
+ for(var i=0;i<q.length;i++){var s=q[i];if(s[1].slice().sort().join(',')===G)return s[2];if(i>150000)return 'Уровень слишком большой, я не успел проверить.';
+  for(var d=0;d<4;d++){var n=s[0]+D[d];if(walls[n])continue;var b=s[1],j=b.indexOf(n);if(j>=0){var n2=n+D[d];if(walls[n2]||b.indexOf(n2)>=0)continue;b=b.slice();b[j]=n2}var key=n+'|'+b.slice().sort().join(',');if(!seen[key]){seen[key]=1;q.push([n,b,s[2]+1])}}}
+ return 'Этот уровень пройти нельзя. Подвинь ящики или стены.'}
+function hwRule(r){var cur=HW.v[r.k]!=null?HW.v[r.k]:r.d;return '<div class="hz-r"><span class="hz-w">'+esc(r.w)+'</span>'+r.o.map(function(o){return '<button class="hz-o'+(o[0]===cur?' on':'')+'" data-hwr="'+r.k+':'+o[0]+'">'+esc(o[1])+'</button>'}).join('')+(r.t?'<span class="hz-w">'+esc(r.t)+'</span>':'')+'</div>'}
+function hwEditor(){var L=hwGrid(),T=[['#','Стена','🧱'],['$','Ящик','📦'],['.','Кружок','⭕'],['@','Герой','🙂'],[' ','Стёрка','🧽']],ic={'#':'🧱','$':'📦','.':'⭕','@':'🙂','*':'✅','+':'🙂',' ':''};
+ return '<div class="hz-tools">'+T.map(function(t){return '<button class="hz-o'+(HW.tool===t[0]?' on':'')+'" data-hwt="'+(t[0]===' '?'_':t[0])+'">'+t[2]+' '+t[1]+'</button>'}).join('')+'</div>'
+  +'<div class="hz-grid" style="grid-template-columns:repeat('+L[0].length+',1fr)">'+L.map(function(r,y){return r.split('').map(function(c,x){return '<button class="hz-cl'+(c==='#'?' wl':'')+'" data-hwc="'+x+','+y+'">'+ic[c]+'</button>'}).join('')}).join('')+'</div>'
+  +'<div class="hz-act"><button class="b1 hz-b" data-hwchk="1">Проверить и сыграть</button><button class="b3 hz-b" data-hwclr="1">Очистить</button></div>'+(HW.msg?'<p class="hz-msg">'+esc(HW.msg)+'</p>':'')}
+function howtoView(){
+ if(!HW.g){var cards=Object.keys(HWG).map(function(k){var g=HWG[k];return '<button class="ar-c" data-hwg="'+k+'"><span class="ar-i" style="background:#f1ecf6">'+g.ic+'</span><span class="ar-t"><b>'+esc(g.t)+'</b><small>'+(k==='boxes'?'Придумай свой уровень':'Поменяй правила')+'</small></span></button>'}).join('');
+  return shell('<div class="h3w"><section class="gph"><div><h1>Как это сделано</h1><p>Разбираем настоящие игры: из каких правил они состоят. Меняй правила и смотри, что получится.</p></div><span class="gi">'+thumb('games')+'</span></section><div class="ar-g">'+cards+'</div></div>','howto')}
+ var g=HWG[HW.g],say=HW.tip||g.intro;
+ var left=HW.g==='boxes'?hwEditor():'<div class="hz-rs">'+g.r.map(hwRule).join('')+'</div><div class="hz-act"><button class="b3 hz-b" data-hwreset="1">Вернуть как было</button><button class="b1 hz-b" data-go="studio" data-tab="games">Собрать свою игру →</button></div>';
+ return shell('<div class="hz"><div class="ar-bar"><button class="ar-bk" data-hwx="1">← Все разборы</button><b>'+g.ic+' Как сделан «'+esc(g.t)+'»</b></div>'
+  +'<div class="hz-say"><span class="hz-gf">'+GFACE(52)+'</span><p>'+esc(say)+'</p><button class="hz-snd" data-hwsay="1" title="Прочитать вслух">🔊</button></div>'
+  +'<div class="hz-cols"><div class="hz-l">'+left+'</div><div class="hz-fr"><iframe src="'+hwUrl()+'" title="'+esc(g.t)+'" sandbox="allow-scripts allow-same-origin"></iframe></div></div></div>','howto')}
+function hwClick(d){
+ if(d.hwg){HW.g=d.hwg;HW.v={};HW.tip='';HW.msg='';HW.play=null;render();scrollTo(0,0);return true}
+ if(d.hwx){HW.g=null;render();return true}
+ if(d.hwsay){try{genieSay(HW.tip||HWG[HW.g].intro)}catch(e){}return true}
+ if(d.hwreset){HW.v={};HW.tip='Всё как было. Сыграй и сравни!';render();return true}
+ if(d.hwr){var p=d.hwr.split(':'),k=p[0],v=p.slice(1).join(':'),r=HWG[HW.g].r.find(function(x){return x.k===k});HW.v[k]=v;HW.tip=r.tip;HW.n++;
+  if(HW.n>=3&&!S.done['hw:'+today]){addStar(2,'hw:'+today);try{toast2('+2 👏 ты настоящий игродел!')}catch(e){}}render();return true}
+ if(d.hwt){HW.tool=d.hwt==='_'?' ':d.hwt;render();return true}
+ if(d.hwc){var xy=d.hwc.split(',').map(Number),L=hwGrid(),t=HW.tool;if(t==='@')L.forEach(function(r,i){L[i]=r.replace('@',' ').replace('+','.')});
+  var row=L[xy[1]].split(''),c=row[xy[0]];row[xy[0]]=t==='.'?(c==='$'?'*':c==='@'?'+':'.'):t==='$'?(c==='.'?'*':'$'):t==='@'?(c==='.'?'+':'@'):t;L[xy[1]]=row.join('');HW.msg='';save();render();return true}
+ if(d.hwclr){arX().lv=null;hwGrid();HW.msg='';HW.play=null;save();render();return true}
+ if(d.hwchk){var L2=hwGrid(),res=hwSolve(L2);if(typeof res==='number'){HW.msg='Проходится! Самый короткий путь — '+res+' '+plural(res,'шаг','шага','шагов')+'. Играй справа →';HW.play=L2.map(function(r){return r.replace(/ /g,'_')}).join('/');sfx.ok()}else{HW.msg=res;HW.play=null;sfx.no()}render();return true}
+ return false}
+XV.howto=howtoView;V2G.howto='create';
+(function(){var _x=x2Click;x2Click=function(d){return hwClick(d)||_x(d)}})();
+if(!SHELF.create.some(function(t){return t[3]==='howto'}))SHELF.create.splice(5,0,['games','Как это сделано','Разбираем игры по правилам','howto','']);
