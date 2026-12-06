@@ -45,7 +45,7 @@ function duelView(){var X=duX();
   :'<button class="b3 du-addb" data-duadd="1">+ Добавить игрока</button>';
  var plh='<div class="du-pls">'+pl.map(function(p){return '<span class="du-pl">'+p.e+' '+esc(p.n)+(par?'<button data-dudel="'+esc(p.n)+'" title="Убрать">✕</button>':'')+'</span>'}).join('')+adder+'</div>';
  return shell('<div class="h3w du"><section class="du-top"><div><h1>Вместе</h1><p>Играй с семьёй и подружками. Кто больше наберёт очков за месяц, тот чемпион!</p></div><span class="gnav du-gn">'+GENIE_FULL+'</span></section>'
-  +'<section class="shelf"><div class="shh"><h2>Игры вдвоём</h2><em>на одном экране или с Джинном</em></div>'+games+'</section>'+(typeof crHomeCard==='function'?crHomeCard():'')+(window.LV&&LV.rt?lvOnCard():net)
+  +'<section class="shelf"><div class="shh"><h2>Игры вдвоём</h2><em>на одном экране или с Джинном</em></div>'+games+'</section>'+(typeof crHomeCard==='function'?crHomeCard():'')+(typeof wkChCard==='function'?wkChCard():'')+(window.LV&&LV.rt?lvOnCard():net)
   +'<section class="du-ch"><div class="du-tabs">'+(window.FRM?[duMyLg()]:['fam','fr']).map(function(k){return '<button class="'+(lg===k?'on':'')+'" data-dutab="'+k+'">'+(k==='fam'?'👨‍👩‍👧 ':'👭 ')+DUL[k]+'</button>'}).join('')+'</div>'
   +'<p class="du-mute">Сезон: '+new Date().toLocaleDateString('ru-RU',{month:'long'})+'. Победа +3, ничья +1, за каждый матч +1. Лидер недели получает кубок 🏆.</p>'
   +duTableHtml(lg)+plh+'</section><section class="shelf"><div class="shh"><h2>Последние матчи</h2></div>'+duRecent()+'</section></div>','duel')}
