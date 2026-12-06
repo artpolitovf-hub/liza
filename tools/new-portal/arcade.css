@@ -1,0 +1,17 @@
+/* Игротека (префикс ar-) */
+.ar-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.ar-c{display:flex;align-items:center;gap:12px;padding:12px;border:0;border-radius:20px;background:var(--panel);box-shadow:0 1px 0 var(--line),0 10px 24px -18px rgba(36,26,61,.35);text-align:left;cursor:pointer;position:relative;font:inherit;color:var(--ink);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.ar-c:hover{transform:translateY(-3px) rotate(-.5deg)}
+.ar-i{flex:none;width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:34px;overflow:hidden;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.ar-i img{width:100%;height:100%;object-fit:cover}
+.ar-t{display:flex;flex-direction:column;gap:2px;min-width:0}.ar-t b{font-size:16px}.ar-t small{color:var(--mute);font-size:13px}
+.ar-n{position:absolute;top:8px;right:10px;font-size:11px;font-weight:800;color:var(--vio);background:var(--panel2);border-radius:8px;padding:2px 6px}
+.ar-ch{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.ar-pw{display:flex;flex-direction:column;gap:10px}
+.ar-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border-radius:18px;padding:10px 12px}
+.ar-bar b{font-size:18px}.ar-h{flex:1;min-width:200px;color:var(--mute);font-size:14px}
+.ar-bk,.ar-fs{border:0;border-radius:12px;padding:10px 14px;background:var(--panel2);font:800 14px inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+.ar-fr{background:#120a28;border-radius:24px;overflow:hidden;height:calc(100dvh - 240px);min-height:480px}
+.ar-fr iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.ar-tab{text-align:center;color:var(--mute);font-size:13px}.ar-tab a{color:var(--vio);font-weight:700}
+@media (max-width:640px){.ar-g{grid-template-columns:1fr 1fr;gap:10px}.ar-c{flex-direction:column;align-items:flex-start}.ar-i{width:100%;height:76px}.ar-h{display:none}.ar-fr{height:calc(100dvh - 300px);min-height:400px;border-radius:18px}}

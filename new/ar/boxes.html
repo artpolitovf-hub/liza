@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ящики</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#e8f7d9;color:#241a3d;font-family:Manrope,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.box{background:#fff;border-radius:14px;padding:6px 12px;text-align:center}
+.box small{display:block;color:#6b6280;font-weight:700;font-size:12px}.box b{font-size:20px}
+.btn{border:0;border-radius:14px;padding:10px 14px;background:#1fb36b;color:#fff;font:800 15px Manrope,system-ui,sans-serif;cursor:pointer}
+.btn.o{background:#ff8a3d}.btn.v{background:#7b3dff}.btn:disabled{opacity:.35}
+canvas{display:block;border-radius:18px}
+.pad{display:none;gap:8px}.pad button{width:58px;height:58px;border-radius:16px;border:0;background:#fff;font-size:24px;font-weight:800;color:#241a3d}
+.lv{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:520px}
+.lv button{width:40px;height:40px;border-radius:12px;border:0;background:#fff;font:800 15px Manrope,system-ui,sans-serif;color:#241a3d;cursor:pointer}
+.lv button.d{background:#1fb36b;color:#fff}.lv button.c{outline:3px solid #7b3dff}.lv button:disabled{opacity:.35}
+.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(232,247,217,.8)}.ov[hidden]{display:none}
+.card{background:#fff;border-radius:24px;padding:24px;text-align:center;box-shadow:0 20px 50px -20px rgba(36,26,61,.4)}
+.card h1{margin-bottom:8px}.card p{margin-bottom:14px;color:#6b6280}
+@media (pointer:coarse){.pad{display:flex}}
+</style></head><body>
+<div class="w">
+ <div class="top"><div class="box"><small>Уровень</small><b id="ln">1</b></div><div class="box"><small>Шаги</small><b id="st">0</b></div><button class="btn o" id="un">↶ Назад</button><button class="btn v" id="rs">Сначала</button></div>
+ <canvas id="c"></canvas>
+ <div class="pad"><button data-d="L">◀</button><button data-d="U">▲</button><button data-d="D">▼</button><button data-d="R">▶</button></div>
+ <div class="lv" id="lv"></div>
+</div>
+<div class="ov" id="ov" hidden><div class="card"><h1>Готово!</h1><p id="op"></p><button class="btn" id="nx">Следующий уровень</button></div></div>
+<script>
+/* Уровни придуманы генератором и проверены решателем: каждый проходится. */
+var LV=[["######", "#   ##", "#.$. #", "#@$  #", "# #  #", "######"], ["#######", "#  .$ #", "# # @.#", "#  #$ #", "#     #", "#######"], ["#######", "#     #", "#     #", "# # $.#", "#@  $##", "#.   ##", "#######"], ["#######", "# $.  #", "#  @  #", "#. $ ##", "# # $ #", "##.  ##", "#######"], ["########", "#   .  #", "#  @#  #", "# $    #", "# $$#..#", "#      #", "########"], ["########", "##   # #", "# .   .#", "#  # $ #", "#   #$ #", "#   $  #", "####.@ #", "########"], ["########", "#  @## #", "#$$#  .#", "#      #", "#  # $ #", "#  # # #", "#.    .#", "########"], ["########", "#      #", "# $###$#", "#@ #.  #", "#      #", "# #  #.#", "# $   .#", "########"], ["#########", "#.# $.###", "#$  .   #", "#  #   ##", "#   #   #", "## $  # #", "#@$    .#", "#########"], ["#########", "#      ##", "#$# # $ #", "#     @ #", "# . $$# #", "# ##  ###", "#.      #", "#.   .# #", "#########"], ["#########", "#@ #.   #", "##$   #$#", "#  #.$  #", "#$   #  #", "# $  .#.#", "#   # ###", "#.      #", "#########"], ["##########", "#       ##", "# $ ##  ##", "#        #", "# # ##  .#", "#  #.   .#", "# # # $$$#", "#..    $@#", "##########"]];
+var cv=document.getElementById('c'),x=cv.getContext('2d'),CS=48,L,W,H,walls,goals,boxes,pl,steps,hist,cur=0;
+var done=JSON.parse(localStorage.getItem('ar-boxes')||'{}');
+function load(i){cur=i;var m=LV[i];H=m.length;W=Math.max.apply(0,m.map(function(r){return r.length}));walls={};goals={};boxes={};hist=[];steps=0;
+ m.forEach(function(r,y){for(var x0=0;x0<W;x0++){var ch=r[x0]||' ',k=x0+','+y;if(ch==='#')walls[k]=1;if('.*+'.indexOf(ch)>=0)goals[k]=1;if('$*'.indexOf(ch)>=0)boxes[k]=1;if('@+'.indexOf(ch)>=0)pl=[x0,y]}});
+ fit();ui();lvls()}
+function fit(){var mw=Math.min(innerWidth-20,640),mh=innerHeight-(matchMedia('(pointer:coarse)').matches?260:190);CS=Math.max(20,Math.floor(Math.min(mw/W,mh/H)));cv.width=W*CS;cv.height=H*CS;draw()}
+function ui(){document.getElementById('ln').textContent=(cur+1)+' из '+LV.length;document.getElementById('st').textContent=steps;document.getElementById('un').disabled=!hist.length}
+function lvls(){var h='';for(var i=0;i<LV.length;i++){var open=i===0||done[i-1]||done[i];h+='<button data-i="'+i+'" class="'+(done[i]?'d ':'')+(i===cur?'c':'')+'"'+(open?'':' disabled')+'>'+(i+1)+'</button>'}document.getElementById('lv').innerHTML=h}
+function rr(X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function draw(){if(!walls)return;x.clearRect(0,0,cv.width,cv.height);var s=CS;
+ for(var y=0;y<H;y++)for(var X=0;X<W;X++){var k=X+','+y,px=X*s,py=y*s;
+  if(walls[k]){x.fillStyle='#8a6bd6';rr(px+1,py+1,s-2,s-2,s*.18);x.fill();x.fillStyle='#a58bea';rr(px+s*.12,py+s*.1,s*.76,s*.4,s*.12);x.fill();continue}
+  x.fillStyle=(X+y)%2?'#fff7f2':'#fdf0e6';x.fillRect(px,py,s,s);
+  if(goals[k]){x.strokeStyle='#ff2e6e';x.lineWidth=s*.07;x.setLineDash([s*.12,s*.08]);x.beginPath();x.arc(px+s/2,py+s/2,s*.28,0,7);x.stroke();x.setLineDash([])}}
+ for(k in boxes){var p=k.split(',').map(Number),on=goals[k];px=p[0]*s;py=p[1]*s;x.fillStyle=on?'#1fb36b':'#ff8a3d';rr(px+s*.08,py+s*.08,s*.84,s*.84,s*.16);x.fill();x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=s*.07;rr(px+s*.2,py+s*.2,s*.6,s*.6,s*.08);x.stroke();if(on){x.fillStyle='#fff';x.font='800 '+Math.round(s*.42)+'px sans-serif';x.textAlign='center';x.fillText('★',px+s/2,py+s*.66)}}
+ px=pl[0]*s;py=pl[1]*s;x.fillStyle='#3d8bff';x.beginPath();x.arc(px+s/2,py+s*.55,s*.34,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(px+s*.4,py+s*.48,s*.08,0,7);x.arc(px+s*.6,py+s*.48,s*.08,0,7);x.fill();x.fillStyle='#241a3d';x.beginPath();x.arc(px+s*.41,py+s*.49,s*.04,0,7);x.arc(px+s*.61,py+s*.49,s*.04,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=s*.04;x.beginPath();x.arc(px+s/2,py+s*.6,s*.1,.2,2.9);x.stroke()}
+function mv(d){if(!document.getElementById('ov').hidden)return;var v={L:[-1,0],R:[1,0],U:[0,-1],D:[0,1]}[d],nx=pl[0]+v[0],ny=pl[1]+v[1],k=nx+','+ny;if(walls[k])return;
+ var snap={p:pl.slice(),b:Object.assign({},boxes),s:steps};
+ if(boxes[k]){var k2=(nx+v[0])+','+(ny+v[1]);if(walls[k2]||boxes[k2]){beep(150,.05);return}delete boxes[k];boxes[k2]=1;beep(goals[k2]?880:330,.06)}
+ hist.push(snap);if(hist.length>500)hist.shift();pl=[nx,ny];steps++;ui();draw();
+ if(Object.keys(boxes).every(function(b){return goals[b]})){done[cur]=Math.min(done[cur]||1e9,steps);localStorage.setItem('ar-boxes',JSON.stringify(done));lvls();
+  [660,880,1175].forEach(function(f,i){setTimeout(function(){beep(f,.15)},i*110)});
+  try{parent.postMessage({ar:'win',game:'boxes',level:cur+1},'*')}catch(e){}
+  setTimeout(function(){document.getElementById('op').textContent='Уровень '+(cur+1)+' пройден за '+steps+' шагов.'+(cur+1<LV.length?'':' Это был последний, ты прошла все!');document.getElementById('nx').textContent=cur+1<LV.length?'Следующий уровень':'Ура!';document.getElementById('ov').hidden=false},250)}}
+function undo(){var h=hist.pop();if(!h)return;pl=h.p;boxes=h.b;steps=h.s;ui();draw()}
+document.getElementById('nx').onclick=function(){document.getElementById('ov').hidden=true;load(Math.min(cur+1,LV.length-1))};
+document.getElementById('un').onclick=undo;document.getElementById('rs').onclick=function(){load(cur)};
+document.getElementById('lv').onclick=function(e){var b=e.target.closest('button');if(b&&!b.disabled)load(+b.dataset.i)};
+addEventListener('keydown',function(e){var d={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D'}[e.key];if(d){e.preventDefault();mv(d)}else if(e.key==='z'||e.key==='я'||e.key==='Backspace')undo()});
+document.querySelectorAll('.pad button').forEach(function(b){b.addEventListener('pointerdown',function(e){e.preventDefault();mv(b.dataset.d)})});
+var sx,sy;cv.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY});cv.addEventListener('pointerup',function(e){if(sx==null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;mv(Math.abs(dx)>Math.abs(dy)?(dx<0?'L':'R'):(dy<0?'U':'D'))});
+var AC=null;function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.06,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d+.05);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d+.06)}catch(e){}}
+addEventListener('resize',fit);
+var first=0;while(done[first]!=null&&first<LV.length-1)first++;load(first);
+</script></body></html>
