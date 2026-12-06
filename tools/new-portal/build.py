@@ -48,3 +48,13 @@ s=rep(s,"const b=e.target.closest('button');if(!b)return;const d=b.dataset;","co
 s=rep(s,"function render(){\n clearInterval(timer);","function render(){\n clearInterval(timer);if(view!=='sing'&&SG.mic)sgStop();if(view!=='read'&&RS.line>=0){RS.line=-1;try{speechSynthesis.cancel()}catch(e){}}")
 s=rep(s,"<script>window.LIZA_API=","<script src=\"news.js\"></script><script>window.LIZA_API=")
 open(sys.argv[2],'w',encoding='utf-8').write(s)
+import urllib.parse,json as _j
+s=open(sys.argv[2],encoding='utf-8').read()
+thb=_j.loads(open('thumbs.js',encoding='utf-8').read()[len('var THB='):].rstrip().rstrip(';'))
+nj=open('new.js',encoding='utf-8').read()
+for k in ('math','rus','sport','world'):
+    m=re.search(r"THB\."+k+r"='(.*?)';",nj); thb[k]=m.group(1)
+def uri(k): return 'url("data:image/svg+xml,'+urllib.parse.quote(thb[k].replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ',1))+'")'
+stk='.rzh{--stk:%s}.sch-h{--stk:%s}.alh{--stk:%s}\n'%(uri('riddles'),uri('lessons'),uri('photo'))
+i=s.index('</style>');s=s[:i]+stk+s[i:]
+open(sys.argv[2],'w',encoding='utf-8').write(s)

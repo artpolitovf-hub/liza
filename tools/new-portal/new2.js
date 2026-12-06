@@ -47,7 +47,7 @@ function readView(){X2();var dn=S.rd.done,r=RS.open?RD.find(function(x){return x
   +(dn[r.id]?'<p class="rok">Прочитано ✓ Молодец!</p>':all?'<button class="b1" data-rdone>Прочитала! +3 👏</button>':'<p class="wempty">Ответь на все вопросы, и история засчитается.</p>')+'</section></div>','read')}
  var cnt=RD.filter(function(x){return dn[x.id]}).length;
  return shell('<div class="h3w"><section class="gph"><div><h1>Уголок чтения</h1><p>Короткие истории по уровню: читай сама или послушай. После истории ответь на три вопроса. Прочитано: '+cnt+' из '+RD.length+'.</p></div><span class="gi">'+thumb('read')+'</span></section>'
-  +'<div class="tg">'+RD.map(function(x){return '<button class="tl2" data-ropen="'+x.id+'">'+thumb(x.k)+'<span class="tt"><b>'+esc(x.t)+'</b><small>'+'★'.repeat(x.lv)+' · '+x.x.length+' абзаца'+(dn[x.id]?' · прочитано ✓':'')+'</small></span>'+(dn[x.id]?'<span class="st" style="background:#dcf5e8;color:#0d7a48">✓</span>':'')+'</button>'}).join('')+'</div>'
+  +'<div class="tg2">'+RD.map(function(x){return '<button class="tl2" data-ropen="'+x.id+'">'+thumb(x.k)+'<span class="tt"><b>'+esc(x.t)+'</b><small>'+'★'.repeat(x.lv)+' · '+x.x.length+' абзаца'+(dn[x.id]?' · прочитано ✓':'')+'</small></span>'+(dn[x.id]?'<span class="st" style="background:#dcf5e8;color:#0d7a48">✓</span>':'')+'</button>'}).join('')+'</div>'
   +'<section class="wk"><div class="shh"><h2>Книжки на полку</h2><em>почитать с папой и мамой</em></div><div class="paper">'+PAPER.map(function(p){return '<div><b>'+esc(p[0])+'</b><small>'+esc(p[1])+'</small></div>'}).join('')+'</div></section></div>','read')}
 function rSay(){var r=RD.find(function(x){return x.id===RS.open});if(!r)return;var i=0;var nx=function(){if(RS.open!==r.id||i>=r.x.length){RS.line=-1;if(view==='read')render();return}RS.line=i;render();var u=new SpeechSynthesisUtterance(r.x[i]);u.lang='ru-RU';u.rate=.85;u.onend=function(){i++;nx()};try{speechSynthesis.speak(u)}catch(e){}};try{speechSynthesis.cancel()}catch(e){}nx()}
 /* Пение: распевки и «попади в ноту» */
@@ -57,17 +57,17 @@ var SG={tg:2,mic:0,f:0,hit:0,st:null,raf:0,an:null,buf:null};
 function singPlay(seq){seq.forEach(function(n,i){setTimeout(function(){tone(NOTES[n][1],420);var el=document.querySelector('[data-sn="'+n+'"]');if(el){el.classList.add('lit');setTimeout(function(){el.classList.remove('lit')},380)}},i*480)})}
 function sgStop(){if(SG.raf)cancelAnimationFrame(SG.raf);SG.raf=0;if(SG.st){SG.st.getTracks().forEach(function(t){t.stop()});SG.st=null}SG.mic=0}
 function sgPitch(){var a=SG.an,b=SG.buf;a.getFloatTimeDomainData(b);var n=b.length,rms=0;for(var i=0;i<n;i++)rms+=b[i]*b[i];rms=Math.sqrt(rms/n);if(rms<.012)return 0;var sr=AC.sampleRate,best=-1,bc=0;for(var o=Math.floor(sr/1000);o<Math.floor(sr/80);o++){var c=0;for(var j=0;j<n-o;j++)c+=b[j]*b[j+o];if(c>bc){bc=c;best=o}}return best>0?sr/best:0}
-function sgLoop(){var f=sgPitch(),t=NOTES[SG.tg][1],el=document.getElementById('sgn'),tx=document.getElementById('sgt');if(!el){sgStop();return}
+function sgLoop(){var f=sgPitch(),t=NOTES[SG.tg2][1],el=document.getElementById('sgn'),tx=document.getElementById('sgt');if(!el){sgStop();return}
  if(f){while(f>t*1.5)f/=2;while(f<t/1.5)f*=2;var c=1200*Math.log2(f/t);c=Math.max(-300,Math.min(300,c));el.style.left=(50+c/6)+'%';var ok=Math.abs(c)<40;el.classList.toggle('ok',ok);SG.hit=ok?SG.hit+1:Math.max(0,SG.hit-1);tx.textContent=ok?'Попала! Держи…':c<0?'Чуть выше ↑':'Чуть ниже ↓';
-  if(SG.hit>40){SG.hit=0;sfx.great();var k='sg:'+today;S.sg[k]=(S.sg[k]||0)+1;if(S.sg[k]===3){addStar(2,'sing:'+today);confetti()}save();tx.textContent='Ура! Нота «'+NOTES[SG.tg][0]+'» поймана! ('+S.sg[k]+' сегодня)'}}
+  if(SG.hit>40){SG.hit=0;sfx.great();var k='sg:'+today;S.sg[k]=(S.sg[k]||0)+1;if(S.sg[k]===3){addStar(2,'sing:'+today);confetti()}save();tx.textContent='Ура! Нота «'+NOTES[SG.tg2][0]+'» поймана! ('+S.sg[k]+' сегодня)'}}
  else{tx.textContent='Спой «а-а-а» в эту ноту'}SG.raf=requestAnimationFrame(sgLoop)}
 function sgMic(){if(SG.mic){sgStop();render();return}try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}
- navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){SG.st=st;SG.mic=1;var s=AC.createMediaStreamSource(st);SG.an=AC.createAnalyser();SG.an.fftSize=2048;SG.buf=new Float32Array(2048);s.connect(SG.an);render();tone(NOTES[SG.tg][1],700);SG.raf=requestAnimationFrame(sgLoop)}).catch(function(){toast2('Нет доступа к микрофону')})}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){SG.st=st;SG.mic=1;var s=AC.createMediaStreamSource(st);SG.an=AC.createAnalyser();SG.an.fftSize=2048;SG.buf=new Float32Array(2048);s.connect(SG.an);render();tone(NOTES[SG.tg2][1],700);SG.raf=requestAnimationFrame(sgLoop)}).catch(function(){toast2('Нет доступа к микрофону')})}
 function singView(){X2();var n=S.sg['sg:'+today]||0;
  return shell('<div class="h3w"><section class="gph"><div><h1>Пение</h1><p>Распевка из лесенок и «Попади в ноту»: послушай ноту, спой её, и стрелка покажет, выше нужно или ниже. Три пойманные ноты в день = +2 👏.</p></div><span class="gi">'+thumb('sing')+'</span></section>'
   +'<section class="wk"><div class="shh"><h2>Распевка</h2><em>слушай и повторяй</em></div><div class="sgk">'+NOTES.map(function(x,i){return '<button data-sn="'+i+'" data-snote="'+i+'"><b>'+x[0]+'</b></button>'}).join('')+'</div><div class="sgw">'+SGW.map(function(w,i){return '<button class="b3" data-sgw="'+i+'">▶ '+w[0]+'</button>'}).join('')+'</div></section>'
-  +'<section class="wk"><div class="shh"><h2>Попади в ноту</h2><em>'+(n?'сегодня поймано: '+n:'нужен микрофон')+'</em></div><div class="sgk sm">'+NOTES.slice(0,6).map(function(x,i){return '<button class="'+(SG.tg===i?'on':'')+'" data-sgt="'+i+'"><b>'+x[0]+'</b></button>'}).join('')+'</div>'
-  +'<div class="sgm"><span class="sgz"></span><i id="sgn"></i></div><p id="sgt" class="sgtx">'+(SG.mic?'Слушаю…':'Нажми «Включить микрофон» и спой ноту «'+NOTES[SG.tg][0]+'»')+'</p><div class="sgw"><button class="'+(SG.mic?'b3':'b1')+'" data-sgmic>'+(SG.mic?'■ Выключить микрофон':'🎤 Включить микрофон')+'</button><button class="b3" data-snote="'+SG.tg+'">🔊 Послушать ноту</button></div></section></div>','sing')}
+  +'<section class="wk"><div class="shh"><h2>Попади в ноту</h2><em>'+(n?'сегодня поймано: '+n:'нужен микрофон')+'</em></div><div class="sgk sm">'+NOTES.slice(0,6).map(function(x,i){return '<button class="'+(SG.tg2===i?'on':'')+'" data-sgt="'+i+'"><b>'+x[0]+'</b></button>'}).join('')+'</div>'
+  +'<div class="sgm"><span class="sgz"></span><i id="sgn"></i></div><p id="sgt" class="sgtx">'+(SG.mic?'Слушаю…':'Нажми «Включить микрофон» и спой ноту «'+NOTES[SG.tg2][0]+'»')+'</p><div class="sgw"><button class="'+(SG.mic?'b3':'b1')+'" data-sgmic>'+(SG.mic?'■ Выключить микрофон':'🎤 Включить микрофон')+'</button><button class="b3" data-snote="'+SG.tg2+'">🔊 Послушать ноту</button></div></section></div>','sing')}
 /* Планетарий: прототип на отдельной странице, встроен рамкой */
 function planetView(){return shell('<div class="plw"><iframe src="planet.html" title="Планетарий" loading="lazy"></iframe></div>','planet')}
 /* Новости для Лизы */
@@ -89,7 +89,7 @@ function x2Click(d){
  if(d.rdone!==undefined){X2();if(!S.rd.done[RS.open]){S.rd.done[RS.open]=today;addStar(3,'read:'+RS.open);sfx.great();confetti()}render();return true}
  if(d.snote!==undefined){tone(NOTES[+d.snote][1],600);return true}
  if(d.sgw!==undefined){singPlay(SGW[+d.sgw][1]);return true}
- if(d.sgt!==undefined){SG.tg=+d.sgt;SG.hit=0;tone(NOTES[SG.tg][1],600);if(!SG.mic)render();else{document.querySelectorAll('[data-sgt]').forEach(function(b){b.classList.toggle('on',+b.dataset.sgt===SG.tg)})}return true}
+ if(d.sgt!==undefined){SG.tg2=+d.sgt;SG.hit=0;tone(NOTES[SG.tg2][1],600);if(!SG.mic)render();else{document.querySelectorAll('[data-sgt]').forEach(function(b){b.classList.toggle('on',+b.dataset.sgt===SG.tg2)})}return true}
  if(d.sgmic!==undefined){sgMic();return true}
  if(d.nsay!==undefined){say(d.nsay);return true}
  return false}
