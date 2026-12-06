@@ -1,19 +1,45 @@
-/* новый Джинн */
-.g2 .gbd,.g2 .gtl,.g2 .garm,.g2 .geye,.g2 .gsp path,.g2 .gsp circle,.g2 .gmo,.g2 .gsm{transform-box:fill-box}
-.gfull.g2 .gbd{animation:g2f 3.8s ease-in-out infinite;transform-origin:50% 100%}
-.gfull.g2 .gtl{animation:g2t 3.8s ease-in-out infinite;transform-origin:50% 100%}
-.gfull.g2 .garm{animation:g2w 2.6s ease-in-out infinite;transform-origin:0% 100%}
-.g2 .geye{animation:g2b 5s infinite;transform-origin:center}
-.g2 .gsp path,.g2 .gsp circle{animation:g2s 2.2s ease-in-out infinite;transform-origin:center}
-.g2 .gsp path:nth-child(2){animation-delay:.7s}.g2 .gsp path:nth-child(3){animation-delay:1.3s}.g2 .gsp circle{animation-delay:.4s}
+/* Джинн v3 */
+.g2 .gup,.g2 .gbd,.g2 .ghd,.g2 .gtl,.g2 .gtl2,.g2 .gpf circle,.g2 .garm,.g2 .geye,.g2 .gpu,.g2 .gbr,.g2 .gms,.g2 .gfe,.g2 .gsp path,.g2 .gsp circle,.g2 .gmo,.g2 .gsm,.g2 .glg,.g2 .gau,.g2 .gmg{transform-box:fill-box}
+.gfull.g2 .gup{animation:g3f 4.2s ease-in-out infinite}
+.gfull.g2 .gbd{animation:g3br 3.1s ease-in-out infinite;transform-origin:50% 100%}
+.g2 .ghd{animation:g3h 7s ease-in-out infinite;transform-origin:50% 95%}
+.gfull.g2 .gtl{animation:g3t 4.2s ease-in-out infinite;transform-origin:50% 100%}
+.gfull.g2 .gtl2{animation:g3t 4.2s ease-in-out infinite reverse;transform-origin:50% 100%}
+.gfull.g2 .gpf circle{animation:g3p 2.6s ease-out infinite;transform-origin:center}
+.gfull.g2 .gpf circle:nth-child(2){animation-delay:.9s}.gfull.g2 .gpf circle:nth-child(3){animation-delay:1.7s}
+.gfull.g2 .garm{animation:g3w 3.4s ease-in-out infinite;transform-origin:0% 100%}
+.gfull.g2 .gmg{animation:g3m 3.4s ease-in-out infinite;transform-origin:center}
+.g2 .geye{animation:g3b 5.2s infinite;transform-origin:center}
+.g2 .gpu{animation:g3l 9s ease-in-out infinite}
+.g2 .gbr{animation:g3e 7s ease-in-out infinite}
+.g2 .gfe{animation:g3fe 3s ease-in-out infinite;transform-origin:0% 100%}
+.g2 .gsp path,.g2 .gsp circle{animation:g3s 2.4s ease-in-out infinite;transform-origin:center}
+.g2 .gsp path:nth-child(2){animation-delay:.6s}.g2 .gsp path:nth-child(3){animation-delay:1.2s}.g2 .gsp path:nth-child(4){animation-delay:1.8s}.g2 .gsp circle{animation-delay:.3s}.g2 .gsp circle+circle{animation-delay:1.5s}
+.gfull.g2 .glg{animation:g3g 2.8s ease-in-out infinite;transform-origin:center}
+.gfull.g2 .gau{animation:g3a 5s ease-in-out infinite;transform-origin:center}
+.gfull.g2 .gorb{animation:g3o 16s linear infinite;transform-origin:130px 120px}
 .g2 .gmo{transform-origin:center;transform:scale(0);opacity:0}
-body.gtalk .g2 .gmo{opacity:1;animation:g2m .18s ease-in-out infinite alternate}
+body.gtalk .g2 .gmo{opacity:1;animation:g3mo .17s ease-in-out infinite alternate}
 body.gtalk .g2 .gsm{opacity:0}
-body.gtalk .gfull.g2 .garm{animation-duration:1.2s}
-@keyframes g2f{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
-@keyframes g2t{0%,100%{transform:skewX(0) scaleY(1)}50%{transform:skewX(-6deg) scaleY(1.04)}}
-@keyframes g2w{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg)}80%{transform:rotate(6deg)}90%{transform:rotate(-10deg)}}
-@keyframes g2b{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-@keyframes g2s{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1.15);opacity:1}}
-@keyframes g2m{from{transform:scale(.35,.25)}to{transform:scale(1,1)}}
+body.gtalk .g2 .gms{animation:g3ms .34s ease-in-out infinite alternate;transform-origin:50% 50%}
+body.gtalk .g2 .gbr{animation:g3e2 1.4s ease-in-out infinite}
+body.gtalk .gfull.g2 .garm{animation-duration:1.6s}
+@keyframes g3f{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes g3br{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,1.03)}}
+@keyframes g3h{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}60%{transform:rotate(2.5deg)}}
+@keyframes g3t{0%,100%{transform:skewX(0) scaleY(1)}50%{transform:skewX(-7deg) scaleY(1.05)}}
+@keyframes g3p{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:.9}100%{transform:translateY(-34px) scale(1.4);opacity:0}}
+@keyframes g3w{0%,55%,100%{transform:rotate(0)}65%{transform:rotate(-15deg)}75%{transform:rotate(7deg)}85%{transform:rotate(-11deg)}}
+@keyframes g3m{0%,60%,100%{transform:scale(.3);opacity:0}72%{transform:scale(1.2);opacity:1}90%{transform:scale(.8);opacity:0}}
+@keyframes g3b{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes g3l{0%,18%,100%{transform:translate(0,0)}24%,40%{transform:translate(2.6px,-1px)}46%,62%{transform:translate(-2.6px,0)}68%,82%{transform:translate(0,1.4px)}}
+@keyframes g3e{0%,80%,100%{transform:translateY(0)}85%,92%{transform:translateY(-3px)}}
+@keyframes g3e2{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes g3fe{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+@keyframes g3s{0%,100%{transform:scale(.55) rotate(0);opacity:.35}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+@keyframes g3g{0%,100%{opacity:.55;transform:scale(.95)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes g3a{0%,100%{opacity:.75;transform:scale(.97)}50%{opacity:1;transform:scale(1.03)}}
+@keyframes g3o{to{transform:rotate(360deg)}}
+@keyframes g3mo{from{transform:scale(.35,.25)}to{transform:scale(1,1)}}
+@keyframes g3ms{from{transform:rotate(-2deg) translateY(0)}to{transform:rotate(2deg) translateY(1px)}}
 @media (prefers-reduced-motion:reduce){.g2 *{animation:none!important}}
