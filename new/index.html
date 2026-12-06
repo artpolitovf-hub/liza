@@ -1219,6 +1219,21 @@ textarea.ted-i{resize:vertical}
 .ar-fr iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 .ar-tab{text-align:center;color:var(--mute);font-size:13px}.ar-tab a{color:var(--vio);font-weight:700}
 @media (max-width:640px){.ar-g{grid-template-columns:1fr 1fr;gap:10px}.ar-c{flex-direction:column;align-items:flex-start}.ar-i{width:100%;height:76px}.ar-h{display:none}.ar-fr{height:calc(100dvh - 300px);min-height:400px;border-radius:18px}}
+/* кабинет родителей 2.0 */
+.pv2{display:flex;flex-direction:column;gap:14px;margin:14px 0}
+.pv2-k{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.pv2-k div{background:#fff;border-radius:20px;padding:14px;box-shadow:var(--sh);border-top:5px solid var(--c)}
+.pv2-k b{display:block;font:800 28px "Unbounded",sans-serif;color:var(--c)}.pv2-k span{font-weight:800;color:var(--mute);font-size:13px}
+.pv2-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.pv2-c{background:#fff;border-radius:22px;padding:16px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px}
+.pv2-c h3{margin:0;font:800 16px "Unbounded",sans-serif}.pv2-n{margin:0;color:var(--mute);font-weight:700;font-size:13px;line-height:1.4}
+.pv2-ch{display:flex;flex-wrap:wrap;gap:5px;max-height:340px;overflow:auto}
+.pv2-ch button{border:2px solid #c8f0da;background:#effbf4;border-radius:11px;padding:5px 9px;font-weight:800;font-size:12.5px;color:#0d5c36;cursor:pointer;display:flex;align-items:center;gap:5px}
+.pv2-ch button i{width:9px;height:9px;border-radius:50%;background:var(--grn)}.pv2-ch small{color:var(--mute)}
+.pv2-ch button.off{border-color:var(--line);background:#f7f3ee;color:var(--mute);text-decoration:line-through}.pv2-ch button.off i{background:#c9c2d6}
+.pv2-h{display:flex;gap:10px;align-items:center}.pv2-h img{width:84px;height:47px;border-radius:10px;object-fit:cover;flex:none;background:#eee}
+.pv2-h div{flex:1;min-width:0}.pv2-h b{display:block;font-size:13.5px;line-height:1.25}.pv2-h small{color:var(--mute);font-weight:700;font-size:12px}
+@media(max-width:1000px){.pv2-g{grid-template-columns:minmax(0,1fr)}.pv2-k{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -1512,7 +1527,7 @@ var NEWS=window.LZ_NEWS||[];
 function newsView(){var L=NEWS;return shell('<div class="h3w"><section class="gph"><div><h1>Новости для Лизы</h1><p>Добрые и интересные новости о мире, науке, природе и мультфильмах. Короткими словами, для семи лет.</p></div><span class="gi">'+thumb('news')+'</span></section>'
  +(L.length?'<div class="nwg">'+L.map(function(n){return '<article class="nw"><span class="th">'+thumb(n.k||'news')+'</span><div><small>'+esc(n.d)+' · '+esc(n.cat)+'</small><h3>'+esc(n.t)+'</h3><p>'+esc(n.x)+'</p>'+(n.q?'<p class="nwq">🤔 '+esc(n.q)+'</p>':'')+'<button class="chip" data-nsay="'+esc(n.t+'. '+n.x)+'">🔊 Послушать</button></div></article>'}).join('')+'</div>':'<p class="wempty">Новости скоро появятся.</p>')+'</div>','news')}
 function x2Click(d){
- if(d.kv){X2();KS.open=d.kv;S.kino.seen[d.kv]=1;save();render();return true}
+ if(d.kv){X2();KS.open=d.kv;S.kino.seen[d.kv]=1;S.kino.hist=(S.kino.hist||[]).filter(function(h){return h[0]!==d.kv}).concat([[d.kv,Date.now()]]).slice(-60);save();render();return true}
  if(d.kclose!==undefined){KS.open=null;render();return true}
  if(d.kcat){KS.cat=d.kcat;render();return true}
  if(d.kpanel!==undefined){KS.src=!KS.src;render();return true}
@@ -2138,6 +2153,27 @@ function trvClick(d){if(view!=='travel')return false;
  if(d.tpl!==undefined){var x=TPL[+d.tpl];if(x){var ex=tPins().find(function(p){return p.n===x[0]});TV.q='';TV.add=0;TV.info=null;TV.del=0;if(ex){TV.sel=ex.id;TV.f={id:ex.id,n:ex.n,em:ex.em||'📍',v:ex.v||1,t:ex.t||'',lat:ex.lat,lon:ex.lon}}else{TV.sel=null;TV.f={id:'',n:x[0],em:x[3],v:1,t:'',lat:x[1],lon:x[2]}}render();if(window.TMAP)tFocus({lat:x[1],lon:x[2]})}return true}
  return false}
 
+/* ---------- кабинет родителей 2.0: Кинозал и творчество ---------- */
+var PV2={hist:8};
+function pv2Ago(t){var m=Math.round((Date.now()-t)/60000);return m<60?m+' мин назад':m<1440?Math.round(m/60)+' ч назад':new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}
+function pv2Top(){S.kino=S.kino||{};['off','hide','like','seen'].forEach(function(k){S.kino[k]=S.kino[k]||{}});var K=window.LZ_KINO||[],byId={};K.forEach(function(v){byId[v[0]]=v});
+ var ch={};K.forEach(function(v){ch[v[2]]=(ch[v[2]]||0)+1});var chs=Object.keys(ch).sort();
+ var hid=Object.keys(S.kino.hide).filter(function(k){return S.kino.hide[k]}),hist=(S.kino.hist||[]).slice().reverse().slice(0,PV2.hist),likes=Object.keys(S.kino.like).filter(function(k){return S.kino.like[k]===1}).length,seen=Object.keys(S.kino.seen).length;
+ var arts=(GL.list||[]).filter(function(g){return g.kind==='art'}).length,movies=(GL.list||[]).filter(function(g){return g.kind==='movie'}).length,rd=Object.keys((S.rd&&S.rd.done)||{}).length,games=(S.games||[]).length,photos=(typeof AL!=='undefined'&&AL.list)?AL.list.length:0;
+ var kp=[['Рисунки',arts,'#ff2e6e'],['Мультики',movies,'#7b3dff'],['Свои игры',games,'#1fb36b'],['Истории',rd,'#ff8a3d'],['Фото',photos,'#3d8bff'],['Роликов',seen,'#e0a100']];
+ return '<section class="pv2"><div class="pv2-k">'+kp.map(function(k){return '<div style="--c:'+k[2]+'"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>'}).join('')+'</div>'
+ +'<div class="pv2-g"><div class="pv2-c"><h3>Кинозал: каналы</h3><p class="pv2-n">Выключенный канал Лиза не увидит. Сейчас включено '+chs.filter(function(c){return !S.kino.off[c]}).length+' из '+chs.length+'.</p><div class="pv2-ch">'+chs.map(function(c){var off=S.kino.off[c];return '<button class="'+(off?'off':'')+'" data-pv2ch="'+esc(c)+'"><i></i>'+esc(c)+' <small>'+ch[c]+'</small></button>'}).join('')+'</div></div>'
+ +'<div class="pv2-c"><h3>Смотрела недавно</h3>'+(hist.length?hist.map(function(h){var v=byId[h[0]];if(!v)return '';var lk=S.kino.like[h[0]];return '<div class="pv2-h"><img src="https:/'+'/i.ytimg.com/vi/'+esc(v[0])+'/mqdefault.jpg" alt="" loading="lazy"><div><b>'+esc(v[1])+'</b><small>'+esc(v[2])+' · '+pv2Ago(h[1])+(lk===1?' · понравилось':lk===-1?' · не понравилось':'')+'</small></div><button class="chip" data-pv2hide="'+esc(v[0])+'">Убрать</button></div>'}).join('')+(S.kino.hist.length>PV2.hist?'<button class="chip" data-pv2more>Показать ещё</button>':''):'<p class="pv2-n">Пока пусто. История появится, когда Лиза посмотрит ролики в новом портале.</p>')
+ +'<p class="pv2-n">Понравилось роликов: '+likes+'.</p></div>'
+ +'<div class="pv2-c"><h3>Убранные ролики</h3>'+(hid.length?hid.map(function(id){var v=byId[id];return '<div class="pv2-h"><img src="https:/'+'/i.ytimg.com/vi/'+esc(id)+'/mqdefault.jpg" alt="" loading="lazy"><div><b>'+esc(v?v[1]:id)+'</b><small>'+esc(v?v[2]:'')+'</small></div><button class="chip" data-pv2unhide="'+esc(id)+'">Вернуть</button></div>'}).join(''):'<p class="pv2-n">Ничего не убрано. Убрать ролик можно здесь из истории или прямо в Кинозале, когда вы вошли как родитель.</p>')+'</div></div></section>'}
+function pv2Click(d){if(view!=='parent')return false;S.kino=S.kino||{};['off','hide'].forEach(function(k){S.kino[k]=S.kino[k]||{}});
+ if(d.pv2ch){S.kino.off[d.pv2ch]=S.kino.off[d.pv2ch]?0:1;save();render();return true}
+ if(d.pv2hide){S.kino.hide[d.pv2hide]=1;save();render();return true}
+ if(d.pv2unhide){delete S.kino.hide[d.pv2unhide];save();render();return true}
+ if(d.pv2more!==undefined){PV2.hist+=10;render();return true}
+ return false}
+var _x2p=x2Click;x2Click=function(d){return pv2Click(d)||_x2p(d)};
+
 const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m===1?a:m>1&&m<5?b:c};
 function streak(){let n=0;const d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(S.days[k]){n++;d.setDate(d.getDate()-1)}else break}return n}
 
@@ -2313,7 +2349,7 @@ function pView(){
  return `<div class="papp"><header class="phead"><div class="logo lgx">${LOGO2}<span>Портал Лизы · родителям</span></div><span class="sp"></span><button class="chip" data-go="pin">Выйти</button></header><main class="main" style="max-width:1200px;margin:0 auto">
  <div class="top"><div class="hello"><h1>Как дела у Лизы</h1><span>${new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}</span></div></div>
  <div class="kpis"><div><span class="lbl">Сегодня</span><b>${S.days[today]||0}</b><small>аплодисментов</small></div><div><span class="lbl">За 7 дней</span><b>${wk}</b><small>аплодисментов</small></div><div><span class="lbl">Стрик</span><b>${streak()}</b><small>${plural(streak(),'день','дня','дней')} подряд</small></div><div><span class="lbl">Программа</span><b>${dn} из ${T5.length}</b><small>заданий сегодня</small></div><div><span class="lbl">English</span><b>${known}</b><small>слов выучено, ${work.length} в работе</small></div></div>
- <div class="pgrid"><div class="card2"><h3>Неделя</h3><div class="weeks sm">${days.map(([n,v])=>`<div><b style="color:var(--ink)">${v||''}</b><i style="height:${v/mx*100}%"></i>${esc(n)}</div>`).join('')}</div></div>
+ ${pv2Top()}<div class="pgrid"><div class="card2"><h3>Неделя</h3><div class="weeks sm">${days.map(([n,v])=>`<div><b style="color:var(--ink)">${v||''}</b><i style="height:${v/mx*100}%"></i>${esc(n)}</div>`).join('')}</div></div>
  <div class="card2"><h3>Звук «Р»: сколько раз пройдено</h3>${rRows}${(()=>{const hw=Object.entries(S.rst||{}).filter(([k,v])=>v.a>0).sort((a,b)=>b[1].a-a[1].a).slice(0,8);return hw.length?`<h3 style="margin-top:14px">Чаще всего «почти»</h3><div class="chips">${hw.map(([k,v])=>`<span>${hl(k)} <small>${v.a}</small></span>`).join("")}</div>`:""})()}<small class="xpt">Оценки «Чисто» и «Почти» Лиза ставит себе сама.</small></div></div>
  ${foxBlock()}
  <div class="pgrid"><div class="card2"><h3>Программа на сегодня</h3>${T5.map(([s,t,c],i)=>`<div class="pt"><span class="dot" style="background:${c}"></span><span>${esc(t)}<small>${esc(s)}</small></span><em class="${S.tasks[today+i]?'ok':''}">${S.tasks[today+i]?'сделано':'ждёт'}</em>${ONLINE?(T5[i][4]?`<button class="chip" data-pdel="${T5[i][4]}">✕</button>`:''):(i>=BASE_TASKS.length?`<button class="chip" data-pdel="${i-BASE_TASKS.length}">✕</button>`:'')}</div>`).join('')}

@@ -122,4 +122,9 @@ s=rep(s," if(x2Click(d))return;"," if(x2Click(d))return;\n if(trvClick(d))return
 s=rep(s,"if(view==='train')bindTrain();","if(view==='train')bindTrain();\n if(view==='travel')trvBind();")
 acs=open('arcade.css',encoding='utf-8').read()
 i=s.index('</style>');s=s[:i]+acs+s[i:]
+pcs=open('parent2.css',encoding='utf-8').read()
+i=s.index('</style>');s=s[:i]+pcs+s[i:]
+s=rep(s,"const plural=(n,a,b,c)=>",open('parent2.js',encoding='utf-8').read()+"\nconst plural=(n,a,b,c)=>")
+s=rep(s,'<div class="pgrid"><div class="card2"><h3>Неделя</h3>','${pv2Top()}<div class="pgrid"><div class="card2"><h3>Неделя</h3>')
+s=rep(s,"S.kino.seen[d.kv]=1;","S.kino.seen[d.kv]=1;S.kino.hist=(S.kino.hist||[]).filter(function(h){return h[0]!==d.kv}).concat([[d.kv,Date.now()]]).slice(-60);")
 open(sys.argv[2],'w',encoding='utf-8').write(s)
