@@ -8,7 +8,7 @@ def rep(s,a,b,cnt=1):
     assert n==cnt,(a[:60],n)
     return s.replace(a,b)
 s=src
-s=rep(s,'<title>Портал Лизы</title><link rel="icon" href="favicon.svg"','<title>Портал Лизы · новый</title><link rel="icon" href="../favicon.svg"')
+s=rep(s,'<title>Портал Лизы</title><link rel="icon" href="favicon.svg"','<title>Портал Лизы</title><link rel="icon" href="../favicon.svg"')
 s=rep(s,'<link rel="icon" href="favicon.ico"','<link rel="icon" href="../favicon.ico"')
 s=rep(s,'<link rel="apple-touch-icon" href="apple-touch-icon.png"','<link rel="apple-touch-icon" href="../apple-touch-icon.png"')
 s=rep(s,'<meta name="theme-color" content="#f4f3ef">','<meta name="theme-color" content="#f7f3ee">')
