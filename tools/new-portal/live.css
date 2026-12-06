@@ -36,3 +36,8 @@
 .lv .du-fb{margin:0 auto}
 #lvcv,#lvpc{max-width:calc((100vh - 280px)*1.6);margin:0 auto}
 .lv .du-fb button.o{font-size:clamp(20px,4.4vw,34px)}
+.lv-vo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0;background:#fff;border-radius:18px;padding:8px 12px;box-shadow:var(--sh)}
+.lv-vo span{font-weight:800;flex:1;min-width:160px}
+.lv-vo small{color:var(--mute);font-weight:600}
+.lv-vo.call{background:#fff4d6;animation:lvb 1.4s ease-in-out 3}
+.lv-vo.on{background:#eafbf1}

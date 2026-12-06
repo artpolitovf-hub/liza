@@ -42,7 +42,34 @@ function lvInvite(x){if(LV.id===x.id||document.getElementById('lvinvm'))return;v
  document.getElementById('lvno').onclick=function(){m.remove();lvW('inv/'+me+'/'+x.id,null,'DELETE');lvW('rooms/'+x.id+'/st','no')}}
 function lvEnter(id,side,peer,g){lvLeave(1);LV.id=id;LV.side=side;LV.peer=peer;LV.room={g:g,st:side?'go':'wait'};LV.cur={};LV.rec=0;
  lvListen('room','rooms/'+id,function(t,p,d){var prev=LV.room&&LV.room.st;LV.room=lvApply(LV.room||{},t,p,d);lvOnRoom(p,prev)});view='live';render();scrollTo(0,0)}
-function lvLeave(silent){lvUnlisten('room');cancelAnimationFrame(LV.raf);LV.raf=0;clearInterval(LV.pt);LV.pt=0;if(LV.id&&!silent)lvW('rooms/'+LV.id+'/left/'+lvKey(lvMe()),true);LV.id='';LV.room=null}
+function lvLeave(silent){lvVoOff(silent);lvUnlisten('room');cancelAnimationFrame(LV.raf);LV.raf=0;clearInterval(LV.pt);LV.pt=0;if(LV.id&&!silent)lvW('rooms/'+LV.id+'/left/'+lvKey(lvMe()),true);LV.id='';LV.room=null}
+/* голос: WebRTC P2P, сигналы через комнату (без trickle) */
+var LVICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]};
+function lvVoBar(){var R=LV.room;if(!R||R.st!=='go')return '';var vo=R.vo||{},pk=lvKey(LV.peer),pOn=!!vo[pk],p=esc(LV.peer);
+ if(!LV.mic)return pOn?'<div class="lv-vo call"><span>🎤 '+p+' хочет говорить голосом</span><button class="b1" data-lvvo="on">Говорить</button></div>':'<div class="lv-vo"><button class="b2" data-lvvo="on">🎤 Включить голос</button><small>'+p+' услышит, когда тоже включит</small></div>';
+ var cs=LV.pc?LV.pc.connectionState:'',t=!pOn?'🎤 Ждём, когда '+p+' включит голос…':cs==='connected'?'🔊 Говорим':cs==='failed'?'😕 Сеть не пускает голос. Пишите смайликами':'⏳ Соединяем…';
+ return '<div class="lv-vo on"><span>'+t+'</span><button class="b3" data-lvvo="mute">'+(LV.mute?'🔇 Микрофон выключен':'🎙 Микрофон включён')+'</button><button class="b3" data-lvvo="off">Выключить голос</button></div>'}
+function lvVoRefresh(){var b=document.getElementById('lvvo');if(b)b.innerHTML=lvVoBar()}
+function lvVoOn(){if(!navigator.mediaDevices||!window.RTCPeerConnection){try{toast2('Этот браузер не умеет голос')}catch(e){}return}
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(st){if(!LV.id){st.getTracks().forEach(function(t){t.stop()});return}
+  LV.mic=st;LV.mute=0;lvW('rooms/'+LV.id+'/vo/'+lvKey(lvMe()),Date.now());lvVoRefresh()}).catch(function(){try{toast2('Разреши микрофон в браузере, и попробуй ещё раз')}catch(e){}})}
+function lvVoClosePc(){if(LV.pc){try{LV.pc.close()}catch(e){}}LV.pc=null;LV.vN=0;LV.vPeer=0;var a=document.getElementById('lvau');if(a)a.srcObject=null}
+function lvVoOff(silent){lvVoClosePc();if(LV.mic){LV.mic.getTracks().forEach(function(t){t.stop()})}LV.mic=null;
+ if(LV.id&&!silent){lvW('rooms/'+LV.id+'/vo/'+lvKey(lvMe()),null,'DELETE');if(LV.side===0)lvW('rooms/'+LV.id+'/sig',null,'DELETE')}lvVoRefresh()}
+function lvVoPc(){var pc=new RTCPeerConnection(LVICE);LV.pc=pc;
+ pc.ontrack=function(e){var a=document.getElementById('lvau');if(!a){a=document.createElement('audio');a.id='lvau';a.autoplay=true;a.setAttribute('playsinline','');document.body.appendChild(a)}a.srcObject=e.streams[0]||new MediaStream([e.track]);var pl=a.play();if(pl&&pl.catch)pl.catch(function(){})};
+ pc.onconnectionstatechange=function(){if(LV.pc===pc)lvVoRefresh()};return pc}
+function lvVoGather(pc){return new Promise(function(ok){if(pc.iceGatheringState==='complete')return ok();var t=setTimeout(ok,3000);pc.addEventListener('icegatheringstatechange',function(){if(pc.iceGatheringState==='complete'){clearTimeout(t);ok()}})})}
+function lvVoSync(){var R=LV.room;if(!R||!LV.id)return;var vo=R.vo||{},pv=vo[lvKey(LV.peer)],sig=R.sig||{};
+ if(!LV.mic){lvVoRefresh();return}
+ if(!pv){if(LV.pc)lvVoClosePc();lvVoRefresh();return}
+ if(LV.side===0){
+  if(!LV.pc||LV.vPeer!==pv){lvVoClosePc();LV.vPeer=pv;var n=Date.now(),pc=lvVoPc();LV.vN=n;LV.mic.getTracks().forEach(function(t){pc.addTrack(t,LV.mic)});
+   pc.createOffer().then(function(o){return pc.setLocalDescription(o)}).then(function(){return lvVoGather(pc)}).then(function(){if(LV.pc===pc)lvW('rooms/'+LV.id+'/sig',{o:{sdp:pc.localDescription.sdp,n:n}})}).catch(function(){})}
+  else if(sig.a&&sig.a.n===LV.vN&&LV.pc.signalingState==='have-local-offer'){LV.pc.setRemoteDescription({type:'answer',sdp:sig.a.sdp}).catch(function(){})}}
+ else if(sig.o&&sig.o.n&&sig.o.n!==LV.vN){lvVoClosePc();var n2=sig.o.n,pc2=lvVoPc();LV.vN=n2;LV.mic.getTracks().forEach(function(t){pc2.addTrack(t,LV.mic)});
+  pc2.setRemoteDescription({type:'offer',sdp:sig.o.sdp}).then(function(){return pc2.createAnswer()}).then(function(a){return pc2.setLocalDescription(a)}).then(function(){return lvVoGather(pc2)}).then(function(){if(LV.pc===pc2)lvW('rooms/'+LV.id+'/sig/a',{sdp:pc2.localDescription.sdp,n:n2})}).catch(function(){})}
+ lvVoRefresh()}
 /* комната */
 function lvView(){var R=LV.room;if(!R)return shell('<div class="h3w"><p>Комната закрыта.</p><button class="b2" data-go="duel">← Вместе</button></div>','duel');
  var g=LVG[R.g]||['🎮',''],peer=LV.peer,me=lvMe(),left=R.left&&R.left[lvKey(peer)];
@@ -51,10 +78,11 @@ function lvView(){var R=LV.room;if(!R)return shell('<div class="h3w"><p>Комн
   :R.st==='no'?'<div class="lv-wait"><b>'+esc(peer)+' сейчас не может.</b><p>Попробуйте чуть позже.</p><button class="b2" data-lvquit="1">Хорошо</button></div>'
   :left?'<div class="lv-wait"><b>'+esc(peer)+' вышла из игры.</b><button class="b2" data-lvquit="1">Выйти</button></div>'
   :'<div class="lv-stage" id="lvst">'+(R.g==='draw'?lvDrawHtml():R.g==='five'?'<div id="lvfive"></div>':'<div id="lvpong"></div>')+'<div class="lv-cur" id="lvcur"><i></i><span>'+esc(peer)+'</span></div></div>'
-   +'<div class="lv-chat"><div class="cr-st">'+CRST.map(function(s){return '<button data-lvst="'+s+'">'+s+'</button>'}).join('')+'</div><div class="lv-said" id="lvsaid"></div></div>';
+   +'<div id="lvvo">'+lvVoBar()+'</div>'+'<div class="lv-chat"><div class="cr-st">'+CRST.map(function(s){return '<button data-lvst="'+s+'">'+s+'</button>'}).join('')+'</div><div class="lv-said" id="lvsaid"></div></div>';
  return shell('<div class="h3w du lv">'+head+body+'</div>','duel')}
 function lvOnRoom(p,prev){var R=LV.room;if(!R)return;
  if(prev!==R.st||/^\/(st|left)/.test(p)){if(view==='live')render();return}
+ if(/^\/(vo|sig)/.test(p)||p==='/')lvVoSync();
  if(/^\/cur/.test(p))lvShowCur();
  if(/^\/say/.test(p))lvShowSay();
  if(R.g==='draw'&&/^\/s/.test(p))lvDrawSync();
@@ -122,6 +150,7 @@ function lvPong(){var el=document.getElementById('lvpong');if(!el)return;cancelA
  LV.raf=requestAnimationFrame(step)}
 function lvClick(d){
  if(d.lvinv){lvSend(d.lvinv,d.g);return true}
+ if(d.lvvo){if(d.lvvo==='on')lvVoOn();else if(d.lvvo==='off')lvVoOff();else if(LV.mic){LV.mute=!LV.mute;LV.mic.getTracks().forEach(function(t){t.enabled=!LV.mute});lvVoRefresh()}return true}
  if(d.lvquit){lvLeave();view=FRM?'friend':'duel';render();return true}
  if(d.lvst){lvW('rooms/'+LV.id+'/say',{n:lvMe(),s:d.lvst,t:{'.sv':'timestamp'}},'POST');return true}
  if(d.lvcol){LV.col=d.lvcol;document.querySelectorAll('[data-lvcol]').forEach(function(b){b.classList.toggle('on',b.dataset.lvcol===d.lvcol)});return true}
