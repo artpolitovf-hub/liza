@@ -53,7 +53,7 @@ function play(k,remote){if(over||B[k]>=0)return false;var p=turn;B[k]=p;hist.pus
  turn=1-p;if(HINT&&mine()&&threat(1-turn).length&&!threat(turn).length)SFX.warn();updBtns();kick();return true}
 function endGame(w){var nm=names();if(w>=0)tally[w]++;if(w<0||MODE==='ai'&&w===1)SFX.lose();else{SFX.win();(winL||[]).forEach(function(k){var p=cen(k);spark(p[0],p[1],14)})}
  if(MODE==='net'&&NET.side===0)up({lz:'end',sa:w===0?1:0,sb:w===1?1:0});
- if(MODE==='ai'&&w===0){try{parent.postMessage({ar:'score',game:'five',score:[1,2,3][dif]},'*')}catch(e){}}
+ GM.end('five',w);if(MODE==='ai'&&w===0){try{parent.postMessage({ar:'score',game:'five',score:[1,2,3][dif]},'*')}catch(e){}}
  banner=w<0?{t:'Ничья!',life:2,c:'#8a4a12'}:{t:'Пять в ряд!',life:2,c:PC[w]};
  var t=w<0?'Ничья!':MODE==='ai'?(w===0?'Ты победила! 🎉':'Компьютер победил'):MODE==='net'?(w===NET.side?'Ты победила! 🎉':nm[w]+' победила!'):nm[w]+' победила! 🎉';
  setTimeout(function(){if(!over)return;card('<h1>'+t+'</h1><p>Партий за сегодня: <b>'+tally[0]+' : '+tally[1]+'</b></p>'+(MODE==='net'&&NET.side===1?'<p>Ждём, когда подружка начнёт…</p>':'<button class="big" data-ng="1">Ещё партию</button>')+(MODE==='net'?'':'<button class="big s" data-menu="1">Меню</button>'))},1700)}

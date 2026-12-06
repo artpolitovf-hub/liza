@@ -79,7 +79,7 @@ function spark(x,y,c,n){for(var k=0;k<n;k++){var a=Math.random()*7,v=.3+Math.ran
 function goal(w){sc[w]++;SFX.goal();flash=1;shake=10;var cx=.5,cy=w===0?0:RH;for(var k=0;k<70;k++){var a=Math.random()*Math.PI+(w===0?0:Math.PI),v=.4+Math.random()*1.2;parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1.4,c:['#ffd84d','#ff2e6e','#3ddcff','#1fb36b','#fff'][k%5],s:.01+Math.random()*.012,g:1})}
  banner={t:'ГОЛ!',life:1.6,c:PC[w]};if(MODE==='net'&&NET.side===0)netSend({t:'g',w:w,sc:sc,m:NET.mid});
  if(sc[w]>=goals){freeze=99;setTimeout(function(){endMatch(w)},1400);return}reset(1-w);freeze=1.1}
-function endMatch(w){running=false;SFX.win();if(MODE==='ai'&&w===0){try{parent.postMessage({ar:'score',game:'hockey',score:sc[0]},'*')}catch(e){}}
+function endMatch(w){running=false;SFX.win();GM.end('hockey',w);if(MODE==='ai'&&w===0){try{parent.postMessage({ar:'score',game:'hockey',score:sc[0]},'*')}catch(e){}}
  if(MODE==='net'){NET.wins[w]++;if(NET.side===0){netSend({t:'end',w:w,m:NET.mid});up({lz:'end',sa:w===0?1:0,sb:w===1?1:0})}}
  var t=MODE==='ai'?(w===0?'Ты победила! 🎉':'Компьютер выиграл'):MODE==='net'?(w===NET.side?'Ты победила! 🎉':(NET.peer||'Подружка')+' победила!'):NAMES[w]+' победили! 🎉';
  card('<h1>'+t+'</h1><p>Счёт <b>'+sc[0]+' : '+sc[1]+'</b>'+(MODE==='net'?'<br>Партий: '+NET.wins[NET.side]+' : '+NET.wins[1-NET.side]:'')+'</p><button class="big" data-again="1">Ещё раз</button>'+(MODE==='net'?'':'<button class="big s" data-menu="1">Меню</button>'))}

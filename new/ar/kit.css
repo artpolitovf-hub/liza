@@ -59,3 +59,11 @@ body>.top button{border:0!important;border-radius:12px!important;min-width:38px!
 @media (min-width:760px) and (min-height:500px){body>.top{top:10px!important;bottom:auto!important}}
 .ov .card .btn{display:block;width:100%;border:0;border-radius:16px;padding:13px;margin:8px 0 0;font:800 17px Manrope,system-ui,sans-serif;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2))!important;box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .gm-modes>.gm-mode:last-child:nth-child(odd){grid-column:1/-1}
+/* копилка: свой цвет, поля, тосты */
+.gm-sk .ch i{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.ov .card .gm-sk .ch.on{background:#fff!important;box-shadow:0 0 0 2px var(--acc)!important}
+.ov .card .gm-seg .ch.lk{opacity:.5;cursor:default;font-size:12px}
+.gm-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99;background:#fff;color:#241a3d;border-radius:18px;padding:10px 16px;font:700 15px Manrope,system-ui,sans-serif;box-shadow:0 10px 30px -8px rgba(36,26,61,.45);animation:gmT .45s cubic-bezier(.3,1.6,.5,1);max-width:92vw;text-align:center}
+.gm-toast.out{opacity:0;transform:translate(-50%,-20px);transition:.45s}
+.gm-toast b{color:#e0a100}.gm-bd{font-size:22px;vertical-align:middle}
+@keyframes gmT{from{transform:translate(-50%,-30px) scale(.8);opacity:0}}

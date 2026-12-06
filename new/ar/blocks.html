@@ -40,7 +40,7 @@ var Q=new URLSearchParams(location.search),qn=function(k,d,a,b){var v=parseFloat
 var RULEK=['cols','rows','speed','faster','lines','pts','ghost','pieces'],CUST=RULEK.some(function(k){return Q.has(k)});
 var COLS=qn('cols',10,4,20)|0,ROWS=qn('rows',20,8,30)|0,UPL=qn('lines',10,1,100)|0,GHOST=Q.get('ghost')!=='0';
 var PTS=(Q.get('pts')||'100,300,500,800').split(',').map(Number);PTS.unshift(0);
-var COL=['#ff2e6e','#ffd84d','#3d8bff','#1fb36b','#ff8a3d','#9d5cff','#3ddcff','#8f86a8'];
+var COL=GM.fields('blocks',[{n:'🎨 Яркое',need:0,v:['#ff2e6e','#ffd84d','#3d8bff','#1fb36b','#ff8a3d','#9d5cff','#3ddcff','#8f86a8']},{n:'🧁 Пастель',need:10,v:['#ffadc6','#ffe9a3','#a9cbff','#a8e6c1','#ffc9a3','#d3b8ff','#b0f0ff','#c8c3d6']},{n:'⚡ Неон',need:40,v:['#ff3df0','#fff23d','#3dfcff','#3dff7a','#ff9a3d','#b03dff','#3d8bff','#8f86a8']}],function(v){COL=v;SPR={}});
 var P0=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]]];
 var PK=(Q.get('pieces')||'0123456').split('').map(Number).filter(function(i){return P0[i]});if(!PK.length)PK=[0,1,2,3,4,5,6];
 var DIF=[{n:'🐣 Лёгкий',sp:1150,f:.92},{n:'🙂 Средний',sp:800,f:.88},{n:'🔥 Трудный',sp:520,f:.85}];
@@ -185,11 +185,11 @@ function startMode(m){MODE=m;paused=false;OPP=null;HK={};document.getElementById
  if(m==='coop')B=[new Board(opts({cols:Math.max(COLS+6,14),np:2,color:'#3ddcff'}))];
  if(m==='net'){B=[new Board(opts({name:'Ты',color:PC[NET.side],onGift:function(n){netSend({t:'gift',n:n})}}))];OPP=new Board({cols:COLS,rows:ROWS,speed:800,faster:.9,idle:1,name:NET.peer||'Подружка',color:PC[1-NET.side]});netSend({t:'st',g:packGrid(B[0]),s:0,l:0})}
  running=true;document.getElementById('ov').hidden=true;layout()}
-function onBoardEnd(b){if(MODE==='solo'||MODE==='clean'){setTimeout(function(){running=false;layout();showEnd()},800);try{parent.postMessage({ar:'score',game:'blocks',score:b.score},'*')}catch(e){}return}
- if(MODE==='vs'){var w=B[0]===b?1:0;if(B[w].over)return;B[w].won=true;B[w].over=true;SFX.win();setTimeout(function(){running=false;showEnd(w)},900);return}
- if(MODE==='coop'){setTimeout(function(){running=false;showEnd()},800);return}
+function onBoardEnd(b){if(MODE==='solo'||MODE==='clean'){setTimeout(function(){running=false;layout();showEnd()},800);try{parent.postMessage({ar:'score',game:'blocks',score:b.score},'*')}catch(e){}if(!CUST)GM.award('blocks',Math.min(6,Math.floor(b.lines/5)),b.lines>=20?'row20':'blocks');return}
+ if(MODE==='vs'){var w=B[0]===b?1:0;if(B[w].over)return;GM.end('blocks',w);B[w].won=true;B[w].over=true;SFX.win();setTimeout(function(){running=false;showEnd(w)},900);return}
+ if(MODE==='coop'){GM.end('blocks',0);setTimeout(function(){running=false;showEnd()},800);return}
  if(MODE==='net'&&b===B[0]){netSend({t:'over',s:b.score});netResult(1-NET.side)}}
-function netResult(w){if(netResult.done)return;netResult.done=1;OPP.over=true;B[0].over=true;B[0].won=w===NET.side;OPP.won=!B[0].won;if(B[0].won)SFX.win();NET.wins[w]++;if(NET.side===0)up({lz:'end',sa:w===0?1:0,sb:w===1?1:0});setTimeout(function(){running=false;showEnd(w)},900)}
+function netResult(w){if(netResult.done)return;netResult.done=1;OPP.over=true;B[0].over=true;B[0].won=w===NET.side;OPP.won=!B[0].won;if(B[0].won)SFX.win();NET.wins[w]++;GM.end('blocks',w);if(NET.side===0)up({lz:'end',sa:w===0?1:0,sb:w===1?1:0});setTimeout(function(){running=false;showEnd(w)},900)}
 /* ---------- меню ---------- */
 function card(h){document.getElementById('card').innerHTML=h;document.getElementById('ov').hidden=false}
 var IC='🧱';GM.theme('#7b3dff','#5b2bd6','#ff4fa3');

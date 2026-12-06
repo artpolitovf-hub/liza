@@ -89,7 +89,7 @@ function crash(dead){phase='over';pt=1.8;S.forEach(function(s,i){if(dead[i]){s.d
 function boom(x,y,c){for(var k=0;k<46;k++){var a=Math.random()*7,v=1+Math.random()*7;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1+Math.random()*.5,c:k%3?c:'#fff',s:.12+Math.random()*.2})}}
 function burst(x,y,c,n){for(var k=0;k<n;k++){var a=Math.random()*7,v=1+Math.random()*4;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c:Math.random()<.5?c:'#fff',s:.1+Math.random()*.12})}}
 function names(){return MODE==='ai'?['Ты','Компьютер']:MODE==='net'?(NET.side===0?['Ты',NET.peer||'Подружка']:[NET.peer||'Подружка','Ты']):NAMES}
-function endMatch(w){running=false;phase='';SFX.win();if(MODE==='ai'&&w===0){try{parent.postMessage({ar:'score',game:'trails',score:wins[0]},'*')}catch(e){}}
+function endMatch(w){running=false;phase='';SFX.win();GM.end('trails',w);if(MODE==='ai'&&w===0){try{parent.postMessage({ar:'score',game:'trails',score:wins[0]},'*')}catch(e){}}
  if(MODE==='net'){NET.wins[w]++;if(NET.side===0){netSend({t:'end',w:w,m:NET.mid});up({lz:'end',sa:w===0?1:0,sb:w===1?1:0})}}
  var t=MODE==='ai'?(w===0?'Ты победила! 🎉':'Компьютер выиграл'):MODE==='net'?(w===NET.side?'Ты победила! 🎉':(NET.peer||'Подружка')+' победила!'):NAMES[w]+' победила! 🎉';
  card('<h1>'+t+'</h1><p>Раунды <b>'+wins[0]+' : '+wins[1]+'</b>'+(MODE==='net'?'<br>Партий: '+NET.wins[NET.side]+' : '+NET.wins[1-NET.side]:'')+'</p><button class="big" data-again="1">Ещё раз</button>'+(MODE==='net'?'':'<button class="big s" data-menu="1">Меню</button>'))}

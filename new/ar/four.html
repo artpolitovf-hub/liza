@@ -60,7 +60,7 @@ function endGame(w){var nm=names();if(w>=0){wins[w]++;var cc=winL.map(function(q
   if(MODE==='ai'&&w===1)SFX.lose();else SFX.win();banner={t:(MODE==='ai'?(w===0?'Ты собрала четыре!':'Компьютер собрал четыре'):nm[w]+' — четыре в ряд!'),life:2.2,c:PC[w]}}else{SFX.draw();banner={t:'Ничья!',life:2,c:'#fff'}}
  var done=w>=0&&wins[w]>=TO;
  if(MODE==='net'&&NET.side===0&&done){NET.wins[w]++;up({lz:'end',sa:w===0?1:0,sb:w===1?1:0})}else if(MODE==='net'&&done)NET.wins[w]++;
- if(done&&MODE==='ai'&&w===0){try{parent.postMessage({ar:'score',game:'four',score:[1,2,3][dif]*wins[0]},'*')}catch(e){}}
+ if(done)GM.end('four',w);if(done&&MODE==='ai'&&w===0){try{parent.postMessage({ar:'score',game:'four',score:[1,2,3][dif]*wins[0]},'*')}catch(e){}}
  setTimeout(function(){if(!over)return;var t=done?(MODE==='ai'?(w===0?'Ты выиграла матч! 🎉':'Компьютер выиграл матч'):MODE==='net'?(w===NET.side?'Ты выиграла матч! 🎉':nm[w]+' выиграла матч!'):nm[w]+' выиграла матч! 🎉'):(w<0?'Ничья!':(MODE==='ai'?(w===0?'Ты победила! 🎉':'Компьютер победил'):MODE==='net'?(w===NET.side?'Ты победила! 🎉':nm[w]+' победила!'):nm[w]+' победила! 🎉'));
   var sc='<p>Счёт <b>'+wins[0]+' : '+wins[1]+'</b> (играем до '+TO+')'+(MODE==='net'?'<br>Матчей: '+NET.wins[NET.side]+' : '+NET.wins[1-NET.side]:'')+'</p>';
   if(done)card('<h1>'+t+'</h1>'+sc+(MODE==='net'&&NET.side===1?'<button class="big" data-again="1">Ещё матч</button>':'<button class="big" data-again="1">Ещё матч</button>')+(MODE==='net'?'':'<button class="big s" data-menu="1">Меню</button>'));

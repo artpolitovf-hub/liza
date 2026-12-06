@@ -69,7 +69,7 @@ function burst(x,y,c,n){for(var k=0;k<n;k++){var a=Math.random()*7,v=.2+Math.ran
 function point(w){sc[w]++;SFX.point();flash=.8;shake=6;banner={t:'Очко!',life:1.2,c:PC[w]};var bx=w===0?CL:0;for(var k=0;k<40;k++){var a=Math.random()*7,v=.3+Math.random()*.9;parts.push({x:bx,y:ball.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1.3,c:['#d8ff4d','#ff8a3d','#7b3dff','#fff'][k%4],s:.01})}
  if(MODE==='net'&&NET.side===0)netSend({t:'g',w:w,sc:sc,m:NET.mid});
  if(sc[w]>=goals){freeze=99;ball.vx=ball.vy=0;setTimeout(function(){endMatch(w)},1300);return}serve(1-w)}
-function endMatch(w){running=false;SFX.win();if(MODE==='ai'&&w===0){try{parent.postMessage({ar:'score',game:'pong',score:sc[0]},'*')}catch(e){}}
+function endMatch(w){running=false;SFX.win();GM.end('pong',w);if(MODE==='ai'&&w===0){try{parent.postMessage({ar:'score',game:'pong',score:sc[0]},'*')}catch(e){}}
  if(MODE==='net'){NET.wins[w]++;if(NET.side===0){netSend({t:'end',w:w,m:NET.mid});up({lz:'end',sa:w===0?1:0,sb:w===1?1:0})}}
  var t=MODE==='ai'?(w===0?'Ты победила! 🎉':'Компьютер выиграл'):MODE==='net'?(w===NET.side?'Ты победила! 🎉':(NET.peer||'Подружка')+' победила!'):NAMES[w]+' победила! 🎉';
  card('<h1>'+t+'</h1><p>Счёт <b>'+sc[0]+' : '+sc[1]+'</b><br>Самая длинная серия: '+best+(MODE==='net'?'<br>Партий: '+NET.wins[NET.side]+' : '+NET.wins[1-NET.side]:'')+'</p><button class="big" data-again="1">Ещё раз</button>'+(MODE==='net'?'':'<button class="big s" data-menu="1">Меню</button>'))}

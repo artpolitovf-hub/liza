@@ -63,7 +63,7 @@ function play(id,remote){if(over||getL(id)>=0)return false;var p=turn;setL(id,p)
 function endGame(){var w=sc[0]>sc[1]?0:sc[1]>sc[0]?1:-1,nm=names();if(w>=0)tally[w]++;
  if(w<0)SFX.lose();else if(MODE==='ai'&&w===1)SFX.lose();else{SFX.win();for(var k=0;k<4;k++)sparkle(GX+Math.random()*CS*N,GY+Math.random()*CS*N,w,24)}
  if(MODE==='net'&&NET.side===0)up({lz:'end',sa:w===0?1:0,sb:w===1?1:0});
- if(MODE==='ai'&&w===0){try{parent.postMessage({ar:'score',game:'dots',score:sc[0]},'*')}catch(e){}}
+ GM.end('dots',w);if(MODE==='ai'&&w===0){try{parent.postMessage({ar:'score',game:'dots',score:sc[0]},'*')}catch(e){}}
  var t=w<0?'Ничья!':MODE==='ai'?(w===0?'Ты победила! 🎉':'Компьютер победил'):MODE==='net'?(w===NET.side?'Ты победила! 🎉':nm[w]+' победила!'):nm[w]+' победила! 🎉';
  setTimeout(function(){if(!over)return;card('<h1>'+t+'</h1><p>Квадратиков <b>'+sc[0]+' : '+sc[1]+'</b><br>Партий за сегодня: '+tally[0]+' : '+tally[1]+'</p>'+(MODE==='net'&&NET.side===1?'<p>Ждём, когда подружка начнёт…</p>':'<button class="big" data-ng="1">Ещё партию</button>')+(MODE==='net'?'':'<button class="big s" data-menu="1">Меню</button>'))},1200)}
 /* компьютер */

@@ -62,22 +62,66 @@ function arcadeView(){arX();
  if(AR.open){var g=ARG.find(function(x){return x.id===AR.open});if(g)return shell('<div class="ar-pw"><div class="ar-bar"><button class="ar-bk" data-arx="1">← Все игры</button><b>'+g.ic+' '+esc(g.t)+'</b><span class="ar-h">'+esc(g.h)+'</span><button class="ar-fs" data-arfs="1" title="На весь экран">⛶</button></div><div class="ar-fr" id="arfr"><iframe src="'+g.u+'" title="'+esc(g.t)+'" allow="autoplay; fullscreen; microphone" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms"></iframe></div><p class="ar-tab">Игра не открылась? <a href="'+g.u+'" target="_blank" rel="noopener">Открыть в новой вкладке</a></p></div>','arcade')}
  var mine=arMine();
  var head='<section class="gph"><div><h1>Игротека</h1><p>Игры, где надо подумать: вдвоём, головоломки, ловкость, программирование, музыка и опыты. Без рекламы и чатов.</p></div><span class="gi">'+thumb('games')+'</span></section>';
- var nav='<nav class="ar-nav">'+ARC.map(function(c){return '<button data-arj="'+c[0]+'">'+c[1]+'</button>'}).join('')+'<button data-arj="mine">⭐ Сделала сама</button></nav>';
+ var nav='<nav class="ar-nav">'+ARC.map(function(c){return '<button data-arj="'+c[0]+'">'+c[1]+'</button>'}).join('')+'<button data-arj="mine">⭐ Сделала сама</button><button data-arj="bank">🏆 Копилка</button></nav>';
  var my='<section class="shelf" id="ar-s-mine"><div class="shh"><h2>⭐ Сделала сама</h2><em>'+(mine.length?mine.length+' '+plural(mine.length,'игра','игры','игр'):'')+'</em><span class="sp"></span><button class="more" data-go="studio" data-tab="games">Сделать новую →</button><button class="more" data-go="howto">Как это сделано →</button></div>'
   +(mine.length?'<div class="ar-g">'+mine.map(arMineCard).join('')+'</div>':'<p class="wempty">Здесь будут твои игры из Студии игродела. Сделай первую, и в неё можно будет играть с подружками!</p>')+'</section>';
  var shelves=ARC.map(function(c){var L=ARG.filter(function(g){return g.c===c[0]});if(!L.length)return '';return '<section class="shelf'+(c[0]==='duo'?' ar-duo':'')+'" id="ar-s-'+c[0]+'"><div class="shh"><h2>'+c[1]+'</h2><em>'+L.length+'</em></div>'+(c[2]?'<p class="ar-note">'+c[2]+'</p>':'')+'<div class="ar-g">'+L.map(arCard).join('')+'</div></section>'}).join('');
- return shell('<div class="h3w">'+head+nav+shelves.split('<section').slice(0,2).join('<section')+my+shelves.split('<section').slice(2).map(function(x){return '<section'+x}).join('')+'</div>','arcade')}
+ return shell('<div class="h3w">'+head+nav+arBank()+shelves.split('<section').slice(0,2).join('<section')+my+shelves.split('<section').slice(2).map(function(x){return '<section'+x}).join('')+'</div>','arcade')}
 function arClick(d){
  if(d.arp){var g=ARG.find(function(x){return x.id===d.arp});if(!g)return true;arX().last[g.id]=today;save();if(g.tab){window.open(g.u,'_blank','noopener');return true}AR.open=g.id;render();scrollTo(0,0);return true}
  if(d.arx){AR.open=null;render();return true}
+ if(d.arsk!==undefined){arX().skin=d.arsk;save();render();return true}
  if(d.arj){var t=document.getElementById('ar-s-'+d.arj);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return true}
  if(d.arm!==undefined){var m=arMine()[+d.arm];if(m&&m.play)m.play();return true}
  if(d.arfs){var f=document.getElementById('arfr');if(f&&f.requestFullscreen)f.requestFullscreen().catch(function(){});return true}
  return false}
-/* очки из наших игр: рекорд + 2 аплодисмента раз в день за игру */
+/* ---------- Копилка звёзд за все игры: S.ar.st (всего), S.ar.gs{игра}, S.ar.ev{событие}, S.ar.bd{значок:дата}, S.ar.once, S.ar.day ---------- */
+var ARSK=[['','Как в игре',0],['#ff4fa3','Розовый',0],['#7b3dff','Фиолетовый',0],['#1fb36b','Изумрудный',15],['#ff8a3d','Апельсин',30],['#2fb8ff','Небо',50],['#ffc21f','Золото',80],['#e03131','Рубин',120],['#00c2a8','Бирюза',170],['#8a5a3b','Шоколад',230]];
+var ARFL=[['2048','','2048: Океан',20],['2048','','2048: Космос',60],['blocks','','Блокопад: Пастель',10],['blocks','','Блокопад: Неон',40]];
+function arE(a,k){return +((a.ev||{})[k]||0)}
+function arAiW(a){return arE(a,'ai0')+arE(a,'ai1')+arE(a,'ai2')}
+var ARB=[['first','🏆','Первая победа','Обыграй компьютер',function(a){return arAiW(a)>=1}],
+ ['ai10','🤖','Сильнее робота','10 побед над компьютером',function(a){return arAiW(a)>=10}],
+ ['hard','🔥','Чемпионка','Победа на «Трудном»',function(a){return arE(a,'ai2')>=1}],
+ ['hard5','🌋','Огонь!','5 побед на «Трудном»',function(a){return arE(a,'ai2')>=5}],
+ ['duo','👭','Вместе веселее','5 игр вдвоём',function(a){return arE(a,'duo')+arE(a,'net')>=5}],
+ ['net','🌍','Через интернет','Сыграй по сети',function(a){return arE(a,'net')>=1}],
+ ['ace','🕳️','С одного удара','Лунка в гольфе с одного удара',function(a){return arE(a,'ace')>=1}],
+ ['golf9','⛳','Все 9 лунок','Полный раунд гольфа',function(a){return arE(a,'golf9')>=1}],
+ ['t512','🔢','Пятьсот двенадцать','Собери 512 в 2048',function(a){return arE(a,'t512')>=1}],
+ ['t2048','👑','2048!','Собери 2048',function(a){return arE(a,'t2048')>=1}],
+ ['box5','📦','Грузчица','5 уровней «Ящиков»',function(a){return arE(a,'box')>=5}],
+ ['box12','🏗️','Мастер ящиков','Все 12 уровней «Ящиков»',function(a){return arE(a,'box')>=12}],
+ ['row20','🧱','20 рядов','20 рядов за игру в Блокопаде',function(a){return arE(a,'row20')>=1}],
+ ['many','🎮','Мастер на все руки','Сыграй в 8 разных игр',function(a){return Object.keys(a.last||{}).length>=8}],
+ ['s50','⭐','50 звёзд','Собери 50 звёзд',function(a){return (a.st||0)>=50}],
+ ['s100','💫','100 звёзд','Собери 100 звёзд',function(a){return (a.st||0)>=100}],
+ ['s250','🌠','250 звёзд','Собери 250 звёзд',function(a){return (a.st||0)>=250}]];
+var ARCAP=20;
+window.LZAR={get:function(){return arX()},set:function(k,v){arX()[k]=v;save()}};
+function arStars(m){var a=arX(),g=String(m.game||'').slice(0,20),n=Math.max(0,Math.min(6,m.n|0)),ev=String(m.ev||'').slice(0,12),cap=false;
+ a.ev=a.ev||{};a.gs=a.gs||{};a.once=a.once||{};a.bd=a.bd||{};if(!a.day||a.day.d!==today)a.day={d:today,g:{}};
+ if(m.once){if(a.once[m.once]){n=0;ev=''}else a.once[m.once]=1}
+ if(ev)a.ev[ev]=(a.ev[ev]||0)+1;
+ var left=ARCAP-(a.day.g[g]||0);if(n>left){cap=n>0&&left<=0;n=Math.max(0,left)}
+ a.day.g[g]=(a.day.g[g]||0)+n;a.st=(a.st||0)+n;a.gs[g]=(a.gs[g]||0)+n;a.last[g]=a.last[g]||today;
+ var nb=[];ARB.forEach(function(b){if(!a.bd[b[0]]&&b[4](a)){a.bd[b[0]]=today;nb.push([b[1],b[2]])}});
+ return {n:n,st:a.st,badges:nb,cap:cap}}
 addEventListener('message',function(e){var m=e.data;if(!m||!m.ar||e.origin!==location.origin)return;var a=arX(),id=m.game;
+ if(m.ar==='stars'){var r=arStars(m);save();try{e.source.postMessage({ar:'got',n:r.n,st:r.st,badges:r.badges,cap:r.cap},'*')}catch(x){}return}
  if(m.score!=null&&+m.score>(a.best[id]||0))a.best[id]=+m.score;
  if(!S.done['ar:'+today]){addStar(2,'ar:'+today);try{toast2('+2 👏 за игру сегодня!')}catch(e){}}else save()});
+function arNext(st){var L=ARSK.map(function(x){return [x[2],'цвет «'+x[1]+'»']}).concat(ARFL.map(function(x){return [x[3],'поле «'+x[2]+'»']})).filter(function(x){return x[0]>st}).sort(function(p,q){return p[0]-q[0]});return L[0]||null}
+function arBank(){var a=arX(),st=a.st||0,bd=a.bd||{},got=ARB.filter(function(b){return bd[b[0]]}).length,nx=arNext(st),cur=a.skin||'';
+ var prev=0;ARSK.concat(ARFL.map(function(x){return [0,0,x[3]]})).forEach(function(x){if(x[2]<=st&&x[2]>prev)prev=x[2]});
+ var pr=nx?Math.round((st-prev)/(nx[0]-prev)*100):100;
+ return '<section class="ar-bank" id="ar-s-bank"><div class="ar-bk1"><div class="ar-jar"><span>⭐</span><b>'+st+'</b><small>'+plural(st,'звезда','звезды','звёзд')+'</small></div>'
+  +'<div class="ar-bk2"><h2>Копилка звёзд</h2><p class="ar-why">Звёзды дают за победы над компьютером (на «Трудном» — больше), за игры вдвоём, лунки в гольфе, ряды в Блокопаде, уровни «Ящиков» и плитки в 2048.</p>'
+  +(nx?'<div class="ar-pr"><i style="width:'+pr+'%"></i></div><p class="ar-nx">Ещё <b>'+(nx[0]-st)+' ⭐</b> — и откроется '+nx[1]+'</p>':'<p class="ar-nx">Ты открыла всё! 🎉</p>')+'</div></div>'
+  +'<details class="ar-more"'+(matchMedia('(min-width:641px)').matches?' open':'')+'><summary>🎨 Цвета, поля и значки · '+got+' из '+ARB.length+'</summary><div class="ar-mg">'
+  +'<div class="ar-sk"><b>Мой цвет в играх</b><div>'+ARSK.map(function(x){var ok=st>=x[2];return '<button class="ar-sc'+(x[0]===cur?' on':'')+(ok?'':' lk')+'" '+(ok?'data-arsk="'+x[0]+'"':'disabled')+' title="'+x[1]+(ok?'':' — за '+x[2]+' ⭐')+'">'+(x[0]?'<i style="background:'+x[0]+'"></i>':'🎲')+(ok?'':'<em>'+x[2]+'</em>')+'</button>'}).join('')+'</div></div>'
+  +'<div class="ar-sk"><b>Поля</b><div>'+ARFL.map(function(x){var ok=st>=x[3];return '<span class="ar-fl'+(ok?' ok':'')+'">'+(ok?'✅ ':'🔒 ')+x[2]+(ok?'':' · '+x[3]+' ⭐')+'</span>'}).join('')+'</div><small>Поле выбирают в меню игры.</small></div>'
+  +'<div class="ar-bd"><b>Значки · '+got+' из '+ARB.length+'</b><div class="ar-bdg">'+ARB.map(function(b){var on=bd[b[0]];return '<div class="ar-b'+(on?' on':'')+'" title="'+esc(b[3])+'"><span>'+b[1]+'</span><small>'+esc(b[2])+'</small></div>'}).join('')+'</div></div></div></details></section>'}
 /* подключение к каркасу */
 XV.arcade=arcadeView;V2G.arcade='create';
 (function(){var _x=x2Click;x2Click=function(d){return arClick(d)||_x(d)}})();

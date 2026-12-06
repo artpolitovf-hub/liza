@@ -55,7 +55,7 @@ function mv(d){if(!document.getElementById('ov').hidden||!document.getElementByI
  hist.push(snap);if(hist.length>500)hist.shift();pl=[nx,ny];steps++;ui();draw();
  if(Object.keys(boxes).every(function(b){return goals[b]})){done[cur]=Math.min(done[cur]||1e9,steps);if(!OWN)localStorage.setItem('ar-boxes',JSON.stringify(done));lvls();
   [660,880,1175].forEach(function(f,i){setTimeout(function(){beep(f,.15)},i*110)});
-  try{parent.postMessage({ar:'win',game:OWN?'boxes-own':'boxes',level:cur+1},'*')}catch(e){}
+  try{parent.postMessage({ar:'win',game:OWN?'boxes-own':'boxes',level:cur+1},'*')}catch(e){}GM.award('boxes',OWN?1:2,OWN?'boxown':'box',OWN?'':'box'+cur);
   setTimeout(function(){document.getElementById('op').textContent='Уровень '+(cur+1)+' пройден за '+steps+' шагов.'+(OWN?' Твой уровень проходится!':cur+1<LV.length?'':' Это был последний, ты прошла все!');document.getElementById('nx').textContent=cur+1<LV.length?'Следующий уровень':'Ура!';document.getElementById('ov').hidden=false},250)}}
 function undo(){var h=hist.pop();if(!h)return;pl=h.p;boxes=h.b;steps=h.s;ui();draw()}
 document.getElementById('nx').onclick=function(){document.getElementById('ov').hidden=true;load(Math.min(cur+1,LV.length-1))};
