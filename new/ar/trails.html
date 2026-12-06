@@ -23,7 +23,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
 .big:active{transform:translateY(3px);box-shadow:none}
 .det{margin-top:8px;text-align:left}.det summary{cursor:pointer;color:#4dffd2;font-weight:800;font-size:14px;text-align:center;list-style:none}
 .hint{font-size:12.5px;color:#b9a6f0;line-height:1.5;margin-top:8px}.hint b{color:#fff}
-</style></head><body>
+</style><link rel="stylesheet" href="kit.css"><script src="kit.js"></script></head><body>
 <canvas id="c"></canvas>
 <div class="top"><button id="snd" title="Звук (M)">🔊</button><button id="pz" title="Пауза (P)">⏸</button></div>
 <div class="ov" id="ov"><div class="card" id="card"></div></div>
@@ -146,12 +146,10 @@ function toggleMute(){mute=!mute;localStorage.setItem('ar-rmute',mute?'1':'0');d
 document.getElementById('pz').onclick=function(){pause();this.blur()};document.getElementById('snd').onclick=function(){toggleMute();this.blur()};document.getElementById('snd').textContent=mute?'🔇':'🔊';
 addEventListener('blur',function(){if(running&&!paused&&MODE!=='net')pause()});
 function card(h){document.getElementById('card').innerHTML=h;document.getElementById('ov').hidden=false}
-function rows(){return '<h3>Сложность</h3><div class="row">'+DIF.map(function(d,i){return '<button class="ch'+(dif===i?' on':'')+'" data-dif="'+i+'">'+d.n+'</button>'}).join('')+'</div>'
- +'<h3>Играем до</h3><div class="row">'+[3,5,7].map(function(n){return '<button class="ch'+(TO===n?' on':'')+'" data-to="'+n+'">'+n+' побед</button>'}).join('')+'</div>'
- +'<h3>Щиты на поле</h3><div class="row"><button class="ch'+(BON?' on':'')+'" data-bon="1">🛡️ Есть</button><button class="ch'+(BON?'':' on')+'" data-bon="0">Без щитов</button></div>'}
-function menu(){running=false;phase='';if(NET.on){card('<h1>Дорожки по сети</h1><p>Играем с '+(NET.peer||'подружкой')+'.</p>'+(NET.side===0?rows()+'<button class="big" data-go="net">▶ Начать</button>':'<p>Ждём, когда подружка начнёт…</p>'));return}MODE=null;
- card('<h1>Дорожки</h1><p>Ты едешь и оставляешь за собой светящуюся дорожку. Врежешься в стенку или в дорожку — раунд проигран. Заставь соперницу врезаться первой! Подбери 🛡️ — проедешь сквозь одну дорожку.</p>'+rows()+'<button class="big" data-go="ai">🤖 Против компьютера</button><button class="big v" data-go="hot">👭 Вдвоём за одним экраном</button>'
-  +'<details class="det"><summary>🎮 Как управлять?</summary><p class="hint"><b>Одна:</b> стрелки, W A S D или мышка — дорожка поворачивает туда, куда показываешь.<br><b>Вдвоём:</b> розовая — W A S D, фиолетовая — стрелки или мышка.<br><b>Планшет:</b> каждая проводит пальцем на своей половине: вверх, вниз, влево, вправо.<br>🌍 Через интернет: «Вместе» → «Играть через интернет».</p></details>')}
+var IC='🐍';GM.theme('#7b3dff','#3a1f78','#ff4fa3');
+function rows(){return [GM.dif(dif),{lb:'Играем до',a:'to',v:TO,it:[[3,'3 побед'],[5,'5 побед'],[7,'7 побед']]},{lb:'Щиты',a:'bon',v:BON?1:0,it:[[1,'🛡️ Есть'],[0,'Без щитов']]}]}
+function menu(){running=false;phase='';if(NET.on){MODE='net';card(GM.menu({ic:IC,t:'Дорожки по сети',sub:'Играем с '+(NET.peer||'подружкой'),set:NET.side===0?rows():[],modes:NET.side===0?[{go:'net',k:'net',ic:'🌍',t:'Начать',d:'Ты запускаешь игру'}]:[],extra:NET.side===0?'':GM.wait()}));return}MODE=null;
+ card(GM.menu({ic:IC,t:'Дорожки',sub:'Не врежься в дорожку и заставь соперницу врезаться первой!',set:rows(),modes:[{go:'ai',k:'ai',ic:'🤖',t:'С компьютером',d:'Стрелки, W A S D или мышка'},{go:'hot',k:'hot',ic:'👭',t:'Вдвоём',d:'Клавиши W A S D + стрелки или мышка'}],help:'<b>Одна:</b> стрелки, W A S D или мышка — дорожка поворачивает туда, куда показываешь.<br><b>Вдвоём:</b> розовая — W A S D, фиолетовая — стрелки или мышка.<br><b>Планшет:</b> каждая проводит пальцем на своей половине: вверх, вниз, влево, вправо.<br>🌍 Через интернет: «Вместе» → «Играть через интернет».'}))}
 document.getElementById('card').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;if(AC&&AC.state==='suspended')AC.resume();
  if(d.dif){dif=+d.dif;localStorage.setItem('ar-rdif',dif);menu();return}
  if(d.to){TO=+d.to;localStorage.setItem('ar-rto',TO);menu();return}

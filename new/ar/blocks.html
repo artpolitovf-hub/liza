@@ -28,7 +28,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .big:active{transform:translateY(3px);box-shadow:none}
 .hint{font-size:12.5px;color:#b9a8e6;line-height:1.5;margin-top:10px;text-align:left}
 .hint b{color:#fff}
-</style></head><body>
+</style><link rel="stylesheet" href="kit.css"><script src="kit.js"></script></head><body>
 <canvas id="c"></canvas>
 <div class="top"><button id="snd" title="Звук (M)">🔊</button><button id="pz" title="Пауза (P)">⏸</button></div>
 <div class="pad" id="pad"><button data-k="L">◀</button><button data-k="U">⟳</button><button data-k="D">▼</button><button data-k="H">⤓</button><button data-k="R">▶</button></div>
@@ -192,14 +192,12 @@ function onBoardEnd(b){if(MODE==='solo'||MODE==='clean'){setTimeout(function(){r
 function netResult(w){if(netResult.done)return;netResult.done=1;OPP.over=true;B[0].over=true;B[0].won=w===NET.side;OPP.won=!B[0].won;if(B[0].won)SFX.win();NET.wins[w]++;if(NET.side===0)up({lz:'end',sa:w===0?1:0,sb:w===1?1:0});setTimeout(function(){running=false;showEnd(w)},900)}
 /* ---------- меню ---------- */
 function card(h){document.getElementById('card').innerHTML=h;document.getElementById('ov').hidden=false}
-function difRow(){return CUST?'':'<h3>Сложность</h3><div class="row">'+DIF.map(function(d,i){return '<button class="ch'+(dif===i?' on':'')+'" data-dif="'+i+'">'+d.n+'</button>'}).join('')+'</div>'}
+var IC='🧱';GM.theme('#7b3dff','#5b2bd6','#ff4fa3');
+function difRow(){return CUST?'':''}
 function menu(){running=false;if(NET.on){netMenu();return}MODE=null;
- if(CUST){card('<h1>Блокопад</h1><p>Игра с твоими правилами! Собирай полные ряды.</p><button class="big" data-go="solo">▶ Играть</button>');return}
- card('<h1>Блокопад</h1><p>Собирай полные ряды из падающих фигур. Чем больше рядов сразу, тем больше очков!</p>'+difRow()
-  +'<h3>Одна</h3><button class="big" data-go="solo">▶ Играть</button><button class="big g" data-go="clean">🧹 Уборка: убери весь мусор</button>'
-  +'<h3>Вдвоём за одним экраном</h3><button class="big v" data-go="vs">⚔️ Кто дольше продержится</button><button class="big v" data-go="coop">🤝 Вместе на одном поле</button>'
-  +'<div class="row" style="margin-top:6px"><button class="ch'+(gift?' on':'')+'" data-gift="1">🎁 Подарки сопернице: '+(gift?'да':'нет')+'</button></div>'
-  +'<details class="det"><summary>🎮 Как управлять?</summary><p class="hint"><b>Одна:</b> стрелки или W A S D, пробел — уронить. Мышкой: наводи на столбик, клик — повернуть, правая кнопка — уронить.<br><b>Розовая:</b> A D — двигать, W — повернуть, S — вниз, пробел — уронить.<br><b>Фиолетовая:</b> стрелки и Enter или мышка.<br><b>Планшет:</b> коснись — повернуть, проведи — двигать, смахни вниз — уронить. Вдвоём каждая играет на своей половине.<br>🎁 Убрала сразу 2 ряда и больше — сопернице снизу прилетают серые ряды.<br>🌍 Через интернет: «Вместе» → «Играть через интернет».</p></details>')}
+ if(CUST){card(GM.menu({ic:IC,t:'Блокопад',sub:'Игра с твоими правилами! Собирай полные ряды.',modes:[{go:'solo',k:'solo',ic:'▶️',t:'Играть',d:'По твоим правилам'}]}));return}
+ card(GM.menu({ic:IC,t:'Блокопад',sub:'Собирай полные ряды из падающих фигур. Чем больше рядов сразу — тем больше очков!',set:[GM.dif(dif),{lb:'Подарки',a:'gift',v:gift?1:0,it:[[1,'🎁 Да'],[0,'Нет']]}],
+  modes:[{go:'solo',k:'solo',ic:'🧱',t:'Одна',d:'Собирай ряды, бей рекорд'},{go:'clean',k:'alt',ic:'🧹',t:'Уборка',d:'Убери весь мусор'},{go:'vs',k:'hot',ic:'⚔️',t:'Вдвоём: кто дольше',d:'Мышка + клавиатура'},{go:'coop',k:'ai',ic:'🤝',t:'Вдвоём вместе',d:'Одно поле на двоих'}],help:'<b>Одна:</b> стрелки или W A S D, пробел — уронить. Мышкой: наводи на столбик, клик — повернуть, правая кнопка — уронить.<br><b>Розовая:</b> A D — двигать, W — повернуть, S — вниз, пробел — уронить.<br><b>Фиолетовая:</b> стрелки и Enter или мышка.<br><b>Планшет:</b> коснись — повернуть, проведи — двигать, смахни вниз — уронить. Вдвоём каждая играет на своей половине.<br>🎁 Убрала сразу 2 ряда и больше — сопернице снизу прилетают серые ряды.<br>🌍 Через интернет: «Вместе» → «Играть через интернет».'}))}
 function showEnd(w){var b=B[0],best=+(localStorage.getItem('ar-blocks')||0),h;
  if(MODE==='solo'||MODE==='clean'){if(!CUST&&b.score>best){best=b.score;localStorage.setItem('ar-blocks',best)}
   h='<h1>'+(b.won?'Всё чисто! 🎉':'Игра окончена')+'</h1><p>Очки: <b>'+b.score+'</b> · Рядов: <b>'+b.lines+'</b> · Уровень: <b>'+b.level+'</b>'+(CUST?'':'<br>Рекорд: <b>'+best+'</b>')+'</p>'}
@@ -210,7 +208,7 @@ function showEnd(w){var b=B[0],best=+(localStorage.getItem('ar-blocks')||0),h;
 function plural(n,a,b,c){n=Math.abs(n)%100;var m=n%10;return n>10&&n<20?c:m>1&&m<5?b:m===1?a:c}
 document.getElementById('card').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
  if(d.dif){dif=+d.dif;localStorage.setItem('ar-bdif',dif);if(NET.on)netMenu();else menu();return}
- if(d.gift){gift=!gift;localStorage.setItem('ar-bgift',gift?'1':'0');menu();return}
+ if(d.gift){gift=d.gift==='1';localStorage.setItem('ar-bgift',gift?'1':'0');menu();return}
  if(d.go){if(AC&&AC.state==='suspended')AC.resume();netResult.done=0;startMode(d.go);return}
  if(d.again){netResult.done=0;if(MODE==='net')netSend({t:'again'});startMode(MODE);return}
  if(d.menu){B=[];menu()}});
@@ -219,7 +217,7 @@ function up(o){try{parent.postMessage(o,'*')}catch(e){}}
 function netSend(d){if(NET.on)up({lz:'send',d:d})}
 function packGrid(b){return b.grid.map(function(r){return r.map(function(v){return v<0?'.':String(v)}).join('')}).join('')}
 function unpack(b,s){if(!s)return;for(var i=0;i<b.rows*b.cols&&i<s.length;i++){var ch=s[i];b.grid[(i/b.cols)|0][i%b.cols]=ch==='.'?-1:+ch}}
-function netMenu(){card('<h1>Блокопад по сети</h1><p>Играем с '+(NET.peer||'подружкой')+': кто дольше продержится. Убрала 2 ряда и больше — подружке прилетают серые ряды.</p>'+difRow()+'<button class="big" data-go="net">▶ Начать</button>')}
+function netMenu(){card(GM.menu({ic:IC,t:'Блокопад по сети',sub:'Играем с '+(NET.peer||'подружкой')+': кто дольше продержится',set:[GM.dif(dif)],modes:[{go:'net',k:'net',ic:'🌍',t:'Начать',d:'Убрала 2 ряда — подружке прилетят серые'}]}))}
 addEventListener('message',function(e){var o=e.data;if(!o||!o.lz)return;
  if(o.lz==='room'){NET.on=true;NET.side=o.side===1?1:0;NET.peer=o.peer&&(o.peer.n||o.peer.name||(typeof o.peer==='string'?o.peer:''))||'';netResult.done=0;startMode('net');return}
  if(o.lz==='rematch'){netResult.done=0;startMode('net');return}

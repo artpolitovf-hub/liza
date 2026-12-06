@@ -19,7 +19,7 @@ canvas{display:block;border-radius:18px}
 .card{background:#fff;border-radius:24px;padding:24px;text-align:center;box-shadow:0 20px 50px -20px rgba(36,26,61,.4)}
 .card h1{margin-bottom:8px}.card p{margin-bottom:14px;color:#6b6280}
 @media (pointer:coarse){.pad{display:flex}}
-</style></head><body>
+</style><link rel="stylesheet" href="kit.css"><script src="kit.js"></script></head><body>
 <div class="w">
  <div class="top"><div class="box"><small>Уровень</small><b id="ln">1</b></div><div class="box"><small>Шаги</small><b id="st">0</b></div><button class="btn o" id="un">↶ Назад</button><button class="btn v" id="rs">Сначала</button></div>
  <canvas id="c"></canvas>
@@ -27,6 +27,7 @@ canvas{display:block;border-radius:18px}
  <div class="lv" id="lv"></div>
 </div>
 <div class="ov" id="ov" hidden><div class="card"><h1>Готово!</h1><p id="op"></p><button class="btn" id="nx">Следующий уровень</button></div></div>
+<div class="ov" id="gmov" hidden><div class="card" id="gmc"></div></div>
 <script>
 /* Уровни придуманы генератором и проверены решателем: каждый проходится. */
 var LV=[["######", "#   ##", "#.$. #", "#@$  #", "# #  #", "######"], ["#######", "#  .$ #", "# # @.#", "#  #$ #", "#     #", "#######"], ["#######", "#     #", "#     #", "# # $.#", "#@  $##", "#.   ##", "#######"], ["#######", "# $.  #", "#  @  #", "#. $ ##", "# # $ #", "##.  ##", "#######"], ["########", "#   .  #", "#  @#  #", "# $    #", "# $$#..#", "#      #", "########"], ["########", "##   # #", "# .   .#", "#  # $ #", "#   #$ #", "#   $  #", "####.@ #", "########"], ["########", "#  @## #", "#$$#  .#", "#      #", "#  # $ #", "#  # # #", "#.    .#", "########"], ["########", "#      #", "# $###$#", "#@ #.  #", "#      #", "# #  #.#", "# $   .#", "########"], ["#########", "#.# $.###", "#$  .   #", "#  #   ##", "#   #   #", "## $  # #", "#@$    .#", "#########"], ["#########", "#      ##", "#$# # $ #", "#     @ #", "# . $$# #", "# ##  ###", "#.      #", "#.   .# #", "#########"], ["#########", "#@ #.   #", "##$   #$#", "#  #.$  #", "#$   #  #", "# $  .#.#", "#   # ###", "#.      #", "#########"], ["##########", "#       ##", "# $ ##  ##", "#        #", "# # ##  .#", "#  #.   .#", "# # # $$$#", "#..    $@#", "##########"]];
@@ -48,7 +49,7 @@ function draw(){if(!walls)return;x.clearRect(0,0,cv.width,cv.height);var s=CS;
   if(goals[k]){x.strokeStyle='#ff2e6e';x.lineWidth=s*.07;x.setLineDash([s*.12,s*.08]);x.beginPath();x.arc(px+s/2,py+s/2,s*.28,0,7);x.stroke();x.setLineDash([])}}
  for(k in boxes){var p=k.split(',').map(Number),on=goals[k];px=p[0]*s;py=p[1]*s;x.fillStyle=on?'#1fb36b':'#ff8a3d';rr(px+s*.08,py+s*.08,s*.84,s*.84,s*.16);x.fill();x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=s*.07;rr(px+s*.2,py+s*.2,s*.6,s*.6,s*.08);x.stroke();if(on){x.fillStyle='#fff';x.font='800 '+Math.round(s*.42)+'px sans-serif';x.textAlign='center';x.fillText('★',px+s/2,py+s*.66)}}
  px=pl[0]*s;py=pl[1]*s;x.fillStyle='#3d8bff';x.beginPath();x.arc(px+s/2,py+s*.55,s*.34,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(px+s*.4,py+s*.48,s*.08,0,7);x.arc(px+s*.6,py+s*.48,s*.08,0,7);x.fill();x.fillStyle='#241a3d';x.beginPath();x.arc(px+s*.41,py+s*.49,s*.04,0,7);x.arc(px+s*.61,py+s*.49,s*.04,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=s*.04;x.beginPath();x.arc(px+s/2,py+s*.6,s*.1,.2,2.9);x.stroke()}
-function mv(d){if(!document.getElementById('ov').hidden)return;var v={L:[-1,0],R:[1,0],U:[0,-1],D:[0,1]}[d],nx=pl[0]+v[0],ny=pl[1]+v[1],k=nx+','+ny;if(walls[k])return;
+function mv(d){if(!document.getElementById('ov').hidden||!document.getElementById('gmov').hidden)return;var v={L:[-1,0],R:[1,0],U:[0,-1],D:[0,1]}[d],nx=pl[0]+v[0],ny=pl[1]+v[1],k=nx+','+ny;if(walls[k])return;
  var snap={p:pl.slice(),b:Object.assign({},boxes),s:steps};
  if(boxes[k]){var k2=(nx+v[0])+','+(ny+v[1]);if(walls[k2]||boxes[k2]){beep(150,.05);return}delete boxes[k];boxes[k2]=1;beep(goals[k2]?880:330,.06)}
  hist.push(snap);if(hist.length>500)hist.shift();pl=[nx,ny];steps++;ui();draw();
@@ -66,4 +67,9 @@ var sx,sy;cv.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.client
 var AC=null;function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.06,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d+.05);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d+.06)}catch(e){}}
 addEventListener('resize',fit);
 var first=0;while(done[first]!=null&&first<LV.length-1)first++;load(first);
+GM.theme('#14a05a','#0f7a45','#3fd38a');
+if(!OWN){var nd=Object.keys(done).length;document.getElementById('gmc').innerHTML=GM.menu({ic:'📦',t:'Ящики',sub:'Задвинь все ящики на отмеченные места. Ящики можно только толкать!',
+ modes:[{go:'cont',k:'solo',ic:'▶️',t:nd?'Продолжить':'Играть',d:'Уровень '+(first+1)+' из '+LV.length},{go:'pick',k:'alt',ic:'🗺️',t:'Выбрать уровень',d:'Пройдено: '+nd+' из '+LV.length}],
+ help:'<b>Клавиши:</b> стрелки или W A S D. <b>Планшет:</b> кнопки ◀ ▲ ▼ ▶ под полем.<br>↶ Назад — отменить шаг. «Сначала» — начать уровень заново.<br>Если ящик упёрся в угол — его уже не вытащить, начни заново.'});document.getElementById('gmov').hidden=false}
+document.getElementById('gmc').addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;document.getElementById('gmov').hidden=true;if(b.dataset.go==='pick'){var l=document.getElementById('lv');if(l&&l.scrollIntoView)l.scrollIntoView({behavior:'smooth'})}});
 </script></body></html>

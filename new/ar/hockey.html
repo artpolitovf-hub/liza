@@ -23,7 +23,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
 .big:active{transform:translateY(3px);box-shadow:none}
 .det{margin-top:8px;text-align:left}.det summary{cursor:pointer;color:#ffd84d;font-weight:800;font-size:14px;text-align:center;list-style:none}
 .hint{font-size:12.5px;color:#9fbaf0;line-height:1.5;margin-top:8px}.hint b{color:#fff}
-</style></head><body>
+</style><link rel="stylesheet" href="kit.css"><script src="kit.js"></script></head><body>
 <canvas id="c"></canvas>
 <div class="top"><button id="snd" title="Звук (M)">🔊</button><button id="pz" title="Пауза (P)">⏸</button></div>
 <div class="ov" id="ov"><div class="card" id="card"></div></div>
@@ -132,10 +132,10 @@ document.getElementById('pz').onclick=function(){pause();this.blur()};document.g
 addEventListener('blur',function(){keys={};if(running&&!paused&&MODE!=='net')pause()});
 /* ---------- меню ---------- */
 function card(h){document.getElementById('card').innerHTML=h;document.getElementById('ov').hidden=false}
-function rows(){return '<h3>Сложность</h3><div class="row">'+DIF.map(function(d,i){return '<button class="ch'+(dif===i?' on':'')+'" data-dif="'+i+'">'+d.n+'</button>'}).join('')+'</div><h3>Играем до</h3><div class="row">'+[3,5,7].map(function(n){return '<button class="ch'+(goals===n?' on':'')+'" data-goals="'+n+'">'+n+' голов</button>'}).join('')+'</div>'}
-function menu(){running=false;if(NET.on){card('<h1>Хоккей по сети</h1><p>Играем с '+(NET.peer||'подружкой')+'. Твоя бита внизу.</p>'+(NET.side===0?rows()+'<button class="big" data-go="net">▶ Начать</button>':'<p>Ждём, когда подружка начнёт…</p>'));return}MODE=null;
- card('<h1>Хоккей</h1><p>Отбивай шайбу битой и забей в ворота соперника!</p>'+rows()+'<button class="big" data-go="ai">🤖 Против компьютера</button><button class="big v" data-go="hot">👭 Вдвоём за одним экраном</button>'
-  +'<details class="det"><summary>🎮 Как управлять?</summary><p class="hint"><b>Одна:</b> води мышкой, стрелками или W A S D.<br><b>Вдвоём:</b> нижняя (розовая) бита — мышка или стрелки, верхняя (синяя) — W A S D.<br><b>Планшет:</b> каждая водит пальцем свою биту на своей половине поля.<br><b>Сложность</b> меняет скорость шайбы и силу компьютера.<br>🌍 Через интернет: «Вместе» → «Играть через интернет».</p></details>')}
+var IC='🏒';GM.theme('#2f6bff','#1f3a9a','#2fb5ff');
+function rows(){return [GM.dif(dif),{lb:'Играем до',a:'goals',v:goals,it:[[3,'3 голов'],[5,'5 голов'],[7,'7 голов']]}]}
+function menu(){running=false;if(NET.on){MODE='net';card(GM.menu({ic:IC,t:'Хоккей по сети',sub:'Играем с '+(NET.peer||'подружкой'),set:NET.side===0?rows():[],modes:NET.side===0?[{go:'net',k:'net',ic:'🌍',t:'Начать',d:'Ты запускаешь игру'}]:[],extra:NET.side===0?'':GM.wait()}));return}MODE=null;
+ card(GM.menu({ic:IC,t:'Хоккей',sub:'Забей шайбу в ворота соперника!',set:rows(),modes:[{go:'ai',k:'ai',ic:'🤖',t:'С компьютером',d:'Мышка или стрелки'},{go:'hot',k:'hot',ic:'👭',t:'Вдвоём',d:'Мышка + клавиши W A S D'}],help:'<b>Одна:</b> води мышкой, стрелками или W A S D.<br><b>Вдвоём:</b> нижняя (розовая) бита — мышка или стрелки, верхняя (синяя) — W A S D.<br><b>Планшет:</b> каждая водит пальцем свою биту на своей половине поля.<br><b>Сложность</b> меняет скорость шайбы и силу компьютера.<br>🌍 Через интернет: «Вместе» → «Играть через интернет».'}))}
 document.getElementById('card').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;if(AC&&AC.state==='suspended')AC.resume();
  if(d.dif){dif=+d.dif;localStorage.setItem('ar-hdif',dif);menu();return}
  if(d.goals){goals=+d.goals;localStorage.setItem('ar-hgoals',goals);menu();return}

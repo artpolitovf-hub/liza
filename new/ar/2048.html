@@ -18,13 +18,14 @@ html,body{height:100%;background:#fff7f2;color:#241a3d;font-family:Manrope,syste
 .ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,247,242,.8)}.ov[hidden]{display:none}
 .card{background:#fff;border-radius:24px;padding:24px;text-align:center;box-shadow:0 20px 50px -20px rgba(36,26,61,.4)}
 .card h1{margin-bottom:8px}.card p{margin-bottom:14px;color:#6b6280}
-</style></head><body>
+</style><link rel="stylesheet" href="kit.css"><script src="kit.js"></script></head><body>
 <div class="w">
  <div class="top"><div class="box"><small>Очки</small><b id="sc">0</b></div><div class="box"><small>Рекорд</small><b id="bs">0</b></div><button class="btn" id="nw">Заново</button><button class="btn" id="un" style="background:#ff8a3d">↶</button></div>
  <div id="b"></div>
  <p class="hint">Двигай плитки стрелками или пальцем. Две одинаковые сливаются в одну. Дойдёшь до <span id=gl>2048</span>?</p>
 </div>
 <div class="ov" id="ov" hidden><div class="card"><h1 id="ot"></h1><p id="op"></p><button class="btn" id="ok"></button></div></div>
+<div class="ov" id="gmov" hidden><div class="card" id="gmc"></div></div>
 <script>
 /* Правила через адрес: ?n=4&goal=2048&four=0.1&start=2 */
 var Q=new URLSearchParams(location.search),qn=function(k,d,a,b){var v=parseFloat(Q.get(k));return isNaN(v)?d:Math.min(b,Math.max(a,v))};
@@ -45,7 +46,7 @@ function paint(){var seen={};for(var r=0;r<N;r++)for(var c=0;c<N;c++){var q=G[r]
  for(var k in tiles)if(!seen[k]){tiles[k].el.remove();delete tiles[k]}
  document.getElementById('sc').textContent=score;if(score>best){best=score;localStorage.setItem(BK,best)}document.getElementById('bs').textContent=best}
 function clone(){return {g:G.map(function(r){return r.map(function(q){return q?{v:q.v,id:q.id}:0})}),s:score}}
-function mv(dir){var before=clone(),moved=false,gain=0;
+function mv(dir){if(!document.getElementById('gmov').hidden)return;var before=clone(),moved=false,gain=0;
  for(var i=0;i<N;i++){var line=[];for(var j=0;j<N;j++){var rc=cell(dir,i,j);line.push(G[rc[0]][rc[1]])}
   var f=line.filter(Boolean),out=[];for(var k=0;k<f.length;k++){if(k+1<f.length&&f[k].v===f[k+1].v){var nv=f[k].v*2;var dead=f[k+1];dead.dead=1;out.push({v:nv,id:f[k].id,m:1,from:dead});gain+=nv;if(nv===GOAL&&!won){won=true;setTimeout(function(){msg('Ура, '+GOAL+'!','Ты собрала '+GOAL+'! Можно играть дальше.','Дальше');try{parent.postMessage({ar:'win',game:'2048',score:score},'*')}catch(e){}},300)}k++}else out.push(f[k])}
   while(out.length<N)out.push(0);
@@ -64,6 +65,13 @@ document.getElementById('un').onclick=function(){if(!hist)return;G=hist.g;score=
 addEventListener('keydown',function(e){var d={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D'}[e.key];if(d&&document.getElementById('ov').hidden){e.preventDefault();mv(d)}});
 var sx,sy;addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY});addEventListener('pointerup',function(e){if(sx==null||!document.getElementById('ov').hidden)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;mv(Math.abs(dx)>Math.abs(dy)?(dx<0?'L':'R'):(dy<0?'U':'D'))});
 var AC=null;function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.06,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d+.05);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d+.06)}catch(e){}}
-document.getElementById('gl').textContent=GOAL;var BK=location.search?'ar-2048-x':'ar-2048';best=+(localStorage.getItem(BK)||0);
+document.getElementById('gl').textContent=GOAL;var BK=location.search?'ar-2048-x':'ar-2048'+(N!==4?'-'+N:'');best=+(localStorage.getItem(BK)||0);
 addEventListener('resize',size);init();start();
+GM.theme('#ff6a3d','#ff5e5e','#ffb36b');
+function gmMenu(){document.getElementById('gmc').innerHTML=GM.menu({ic:'🔢',t:'2048',sub:'Сдвигай плитки — две одинаковые сливаются в одну. Дойдёшь до 2048?',set:[{lb:'Поле',a:'n',v:N,it:[[3,'3×3'],[4,'4×4'],[5,'5×5'],[6,'6×6']]}],
+ modes:[{go:'solo',k:'solo',ic:'🔢',t:'Играть',d:'Стрелки или пальцем'}],help:'<b>Клавиши:</b> стрелки или W A S D.<br><b>Планшет:</b> проведи пальцем в нужную сторону.<br>↶ — вернуть ход назад. «Заново» — начать с начала.<br>На поле 3×3 труднее, на 5×5 и 6×6 легче, но дольше.'});document.getElementById('gmov').hidden=false}
+document.getElementById('gmc').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+ if(d.n){N=+d.n;localStorage.setItem('ar-2048n',N);BK='ar-2048'+(N!==4?'-'+N:'');best=+(localStorage.getItem(BK)||0);tiles={};init();start();gmMenu();return}
+ if(d.go){document.getElementById('gmov').hidden=true}});
+if(!location.search){var n0=+localStorage.getItem('ar-2048n');if(n0>=3&&n0<=6&&n0!==N){N=n0;BK='ar-2048'+(N!==4?'-'+N:'');best=+(localStorage.getItem(BK)||0);tiles={};init();start()}gmMenu()}
 </script></body></html>

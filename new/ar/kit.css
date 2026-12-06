@@ -1,0 +1,61 @@
+/* Общий вид меню и окон во всех играх Игротеки */
+:root{--acc:#7b5cff;--g1:#7b5cff;--g2:#ff4fa3}
+.ov{background:rgba(18,12,38,.55)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:12px!important}
+.ov .card{background:#fff!important;color:#2a2140!important;border-radius:26px!important;padding:18px!important;max-width:460px!important;width:100%;max-height:100%;overflow:auto;text-align:center;box-shadow:0 30px 70px -20px rgba(0,0,0,.6)!important;font-family:Manrope,system-ui,sans-serif}
+.ov .card h1{font:900 28px/1.15 Manrope,system-ui,sans-serif!important;color:#2a2140!important;background:none!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;margin:2px 0 6px!important}
+.ov .card h2{font:900 22px/1.2 Manrope,system-ui,sans-serif;color:#2a2140;margin:0 0 6px}
+.ov .card p{color:#5b5270!important;font-size:15px;line-height:1.45;margin:6px 0 12px}
+.ov .card p b{color:#2a2140}
+.ov .card h3{font:800 12px Manrope,system-ui,sans-serif!important;color:#8a80a0!important;text-transform:uppercase;letter-spacing:.8px;margin:12px 0 6px!important}
+.ov .card .row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.ov .card .ch{border:0;border-radius:12px;padding:9px 10px;background:#f1edf8!important;color:#3b3355!important;font:800 13.5px Manrope,system-ui,sans-serif;cursor:pointer;box-shadow:none!important;white-space:nowrap}
+.ov .card .ch.on{background:var(--acc)!important;color:#fff!important}
+.ov .card .big{display:block;width:100%;border:0;border-radius:16px;padding:13px;margin:8px 0;font:800 17px Manrope,system-ui,sans-serif;cursor:pointer;color:#fff!important;background:linear-gradient(135deg,var(--g1),var(--g2))!important;box-shadow:0 4px 0 rgba(0,0,0,.18)!important}
+.ov .card .big.s{background:#f1edf8!important;color:#3b3355!important;box-shadow:none!important}
+.ov .card .big:active,.gm-mode:active{transform:translateY(3px);box-shadow:none!important}
+.ov .card .det{margin-top:10px;text-align:left}
+.ov .card .det summary,.gm-help summary{cursor:pointer;color:var(--acc)!important;font-weight:800;font-size:14px;text-align:center;list-style:none;text-decoration:none!important}
+.ov .card .hint{font-size:13px;color:#5b5270!important;line-height:1.55;margin-top:8px;text-align:left}
+.ov .card .hint b{color:#2a2140!important}
+.ov .card .hs button{background:#f1edf8!important;color:#3b3355!important}
+.ov .card .hs small{color:var(--acc)!important}
+.ov .card table.sc th{color:#8a80a0!important}
+.ov .card .sc td,.ov .card .sc th{border-bottom:1px solid #eee8f5!important}
+.ov .card .sc .t{background:#f1edf8!important}
+.ov .card .sc .g{color:#16a34a!important}.ov .card .sc .b{color:#e11d48!important}
+/* шапка меню */
+.gm-hd{margin:-18px -18px 14px;padding:16px 18px;background:linear-gradient(135deg,var(--g1),var(--g2));border-radius:26px 26px 0 0;display:flex;gap:14px;align-items:center;text-align:left;position:relative;overflow:hidden}
+.gm-hd:after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.12)}
+.gm-ic{flex:0 0 64px;height:64px;border-radius:20px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.ov .card .gm-hd h1{color:#fff!important;margin:0!important;font-size:26px!important}
+.gm-sub{color:rgba(255,255,255,.92);font:600 13.5px/1.35 Manrope,system-ui,sans-serif;margin-top:3px}
+/* настройки */
+.gm-set{display:grid;gap:8px;margin:0 0 14px}
+.gm-row{display:flex;align-items:center;gap:10px}
+.gm-lb{flex:0 0 96px;font:800 12px Manrope,system-ui,sans-serif;color:#8a80a0;text-transform:uppercase;letter-spacing:.5px;text-align:left}
+.gm-seg{flex:1;display:flex;background:#f1edf8;border-radius:14px;padding:3px;gap:3px;min-width:0}
+.ov .card .gm-seg .ch{flex:1 1 0;min-width:0;padding:8px 4px;border-radius:11px;background:transparent!important;overflow:hidden;text-overflow:ellipsis}
+.ov .card .gm-seg .ch.on{background:var(--acc)!important;color:#fff!important;box-shadow:0 2px 0 rgba(0,0,0,.15)!important}
+@media (max-width:430px){.gm-row{flex-direction:column;align-items:stretch;gap:4px}.gm-lb{flex:none}}
+/* режимы */
+.gm-h{font:900 15px Manrope,system-ui,sans-serif;color:#2a2140;text-align:left;margin:4px 2px 8px}
+.gm-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.gm-mode{border:0;border-radius:20px;padding:14px 10px 12px;color:#fff;cursor:pointer;text-align:center;font-family:Manrope,system-ui,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.16);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:4px}
+.gm-mode:before{content:"";position:absolute;left:-20px;bottom:-40px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.12)}
+.gm-pic{font-size:34px;line-height:1;height:50px;width:70px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.22);border-radius:16px;margin-bottom:2px}
+.gm-mode b{font-size:16px;font-weight:900}
+.gm-mode small{font-size:12.5px;font-weight:700;opacity:.92;line-height:1.3}
+.gm-ai{background:linear-gradient(150deg,#6d4bff,#a48bff)}
+.gm-hot{background:linear-gradient(150deg,#ff3d8f,#ff8fc4)}
+.gm-solo{background:linear-gradient(150deg,#f59e0b,#fbbf24)}
+.gm-alt{background:linear-gradient(150deg,#0d9f8f,#3fd3be)}
+.gm-net{background:linear-gradient(150deg,#2f7cff,#62b0ff)}
+.gm-wait{background:#f1edf8;border-radius:16px;padding:14px;color:#5b5270;font-weight:700}
+.gm-help{margin-top:12px;text-align:left}
+.gm-help .hint{margin-top:8px}
+/* кнопки в игре: всегда в одном месте и одного вида */
+body>.top{position:fixed!important;right:10px!important;bottom:10px!important;top:auto!important;left:auto!important;display:flex!important;gap:6px!important;z-index:5}
+body>.top button{border:0!important;border-radius:12px!important;min-width:38px!important;width:auto!important;height:38px!important;padding:0 8px!important;background:rgba(20,14,40,.38)!important;color:#fff!important;font:800 17px Manrope,system-ui,sans-serif!important;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+@media (min-width:760px) and (min-height:500px){body>.top{top:10px!important;bottom:auto!important}}
+.ov .card .btn{display:block;width:100%;border:0;border-radius:16px;padding:13px;margin:8px 0 0;font:800 17px Manrope,system-ui,sans-serif;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2))!important;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.gm-modes>.gm-mode:last-child:nth-child(odd){grid-column:1/-1}

@@ -24,7 +24,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .big:active{transform:translateY(3px);box-shadow:none}
 .det{margin-top:8px;text-align:left}.det summary{cursor:pointer;color:#ffd84d;font-weight:800;font-size:14px;text-align:center;list-style:none}
 .hint{font-size:12.5px;color:#cfe0ff;line-height:1.5;margin-top:8px}.hint b{color:#fff}
-</style></head><body>
+</style><link rel="stylesheet" href="kit.css"><script src="kit.js"></script></head><body>
 <canvas id="c"></canvas>
 <div class="top"><button id="und" title="Ход назад" hidden>↶</button><button id="snd" title="Звук (M)">🔊</button><button id="mn" title="Меню">☰</button></div>
 <div class="ov" id="ov"><div class="card" id="card"></div></div>
@@ -121,13 +121,10 @@ document.getElementById('snd').onclick=function(){toggleMute();this.blur()};docu
 document.getElementById('und').onclick=function(){undo();this.blur()};
 document.getElementById('mn').onclick=function(){this.blur();if(!MODE||MODE==='net'&&NET.on){if(!MODE)menu();return}card('<h1>Пауза</h1><button class="big" data-close="1">Продолжить</button><button class="big s" data-menu="1">Выйти в меню</button>')};
 function card(h){document.getElementById('card').innerHTML=h;document.getElementById('ov').hidden=false}
-function rows(){return '<h3>Сложность</h3><div class="row">'+DIF.map(function(d,i){return '<button class="ch'+(dif===i?' on':'')+'" data-dif="'+i+'">'+d.n+'</button>'}).join('')+'</div>'
- +'<h3>Поле</h3><div class="row">'+SZ.map(function(s,i){return '<button class="ch'+(sz===i?' on':'')+'" data-sz="'+i+'">'+s.n+'</button>'}).join('')+'</div>'
- +'<h3>Играем до</h3><div class="row">'+[1,3,5].map(function(n){return '<button class="ch'+(TO===n?' on':'')+'" data-to="'+n+'">'+n+' '+(n===1?'победы':'побед')+'</button>'}).join('')+'</div>'
- +'<h3>Подсказки ★ и ⚠</h3><div class="row"><button class="ch'+(HINT?' on':'')+'" data-hint="1">Показывать</button><button class="ch'+(HINT?'':' on')+'" data-hint="0">Без подсказок</button></div>'}
-function menu(){if(NET.on){MODE='net';card('<h1>Четыре в ряд по сети</h1><p>Играем с '+(NET.peer||'подружкой')+'.</p>'+(NET.side===0?rows()+'<button class="big" data-go="net">▶ Начать</button>':'<p>Ждём, когда подружка начнёт…</p>'));return}MODE=null;B=null;updBtns();
- card('<h1>Четыре в ряд</h1><p>Бросайте фишки по очереди. Кто первым выстроит четыре своих в ряд — по горизонтали, вертикали или наискосок — тот и выиграл партию.</p>'+rows()+'<button class="big" data-go="ai">🤖 Против компьютера</button><button class="big y" data-go="hot">👭 Вдвоём за одним экраном</button>'
-  +'<details class="det"><summary>🎮 Как играть?</summary><p class="hint"><b>Мышка или палец:</b> нажми на столбик — фишка упадёт вниз.<br><b>Клавиши:</b> ← → выбрать столбик, ↓ или пробел — бросить, или цифры 1–'+SZ[sz].c+'.<br><b>Подсказки:</b> ★ — тут ты сразу выигрываешь, ⚠ — тут соперница выиграет, закрой!<br>↶ — вернуть ход назад (с компьютером и вдвоём).<br>🌍 Через интернет: «Вместе» → «Играть через интернет».</p></details>')}
+var IC='🔴';GM.theme('#2f7cff','#1b4fb8','#ff4fa3');
+function rows(){return [GM.dif(dif),{lb:'Поле',a:'sz',v:sz,it:[[0,'7×6'],[1,'9×7 большое']]},{lb:'Играем до',a:'to',v:TO,it:[[1,'1 победы'],[3,'3 побед'],[5,'5 побед']]},GM.hint(HINT)]}
+function menu(){if(NET.on){MODE='net';card(GM.menu({ic:IC,t:'Четыре в ряд по сети',sub:'Играем с '+(NET.peer||'подружкой'),set:NET.side===0?rows():[],modes:NET.side===0?[{go:'net',k:'net',ic:'🌍',t:'Начать',d:'Ты запускаешь игру'}]:[],extra:NET.side===0?'':GM.wait()}));return}MODE=null;B=null;updBtns();
+ card(GM.menu({ic:IC,t:'Четыре в ряд',sub:'Выстрой четыре фишки в ряд — и победа!',set:rows(),modes:[{go:'ai',k:'ai',ic:'🤖',t:'С компьютером',d:'Три уровня силы'},{go:'hot',k:'hot',ic:'👭',t:'Вдвоём',d:'По очереди за одним экраном'}],help:'<b>Мышка или палец:</b> нажми на столбик — фишка упадёт вниз.<br><b>Клавиши:</b> ← → выбрать столбик, ↓ или пробел — бросить, или цифры 1–\'+SZ[sz].c+\'.<br><b>Подсказки:</b> ★ — тут ты сразу выигрываешь, ⚠ — тут соперница выиграет, закрой!<br>↶ — вернуть ход назад (с компьютером и вдвоём).<br>🌍 Через интернет: «Вместе» → «Играть через интернет».'}))}
 document.getElementById('card').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;if(AC&&AC.state==='suspended')AC.resume();
  if(d.dif){dif=+d.dif;localStorage.setItem('ar-fdif',dif);menu();return}
  if(d.sz){sz=+d.sz;localStorage.setItem('ar-fsz',sz);menu();return}

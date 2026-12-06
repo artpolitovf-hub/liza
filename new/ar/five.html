@@ -24,7 +24,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .big:active{transform:translateY(3px);box-shadow:none}
 .det{margin-top:8px;text-align:left}.det summary{cursor:pointer;color:#fff;font-weight:800;font-size:14px;text-align:center;list-style:none;text-decoration:underline}
 .hint{font-size:12.5px;color:#fff0dc;line-height:1.5;margin-top:8px}.hint b{color:#fff}
-</style></head><body>
+</style><link rel="stylesheet" href="kit.css"><script src="kit.js"></script></head><body>
 <canvas id="c"></canvas>
 <div class="top"><button id="und" title="Ход назад" hidden>↶</button><button id="snd" title="Звук (M)">🔊</button><button id="mn" title="Меню">☰</button></div>
 <div class="ov" id="ov"><div class="card" id="card"></div></div>
@@ -105,12 +105,10 @@ document.getElementById('snd').onclick=function(){toggleMute();this.blur()};docu
 document.getElementById('und').onclick=function(){undo();this.blur()};
 document.getElementById('mn').onclick=function(){this.blur();if(!MODE){menu();return}if(MODE==='net')return;card('<h1>Пауза</h1><button class="big" data-close="1">Продолжить</button><button class="big s" data-menu="1">Выйти в меню</button>')};
 function card(h){document.getElementById('card').innerHTML=h;document.getElementById('ov').hidden=false}
-function rows(){return '<h3>Сложность</h3><div class="row">'+DIF.map(function(d,i){return '<button class="ch'+(dif===i?' on':'')+'" data-dif="'+i+'">'+d.n+'</button>'}).join('')+'</div>'
- +'<h3>Поле</h3><div class="row">'+SZS.map(function(n){return '<button class="ch'+(N===n?' on':'')+'" data-n="'+n+'">'+n+'×'+n+'</button>'}).join('')+'</div>'
- +'<h3>Подсказки ★ и ⚠</h3><div class="row"><button class="ch'+(HINT?' on':'')+'" data-hint="1">Показывать</button><button class="ch'+(HINT?'':' on')+'" data-hint="0">Без подсказок</button></div>'}
-function menu(){if(NET.on){MODE='net';card('<h1>Пять в ряд по сети</h1><p>Играем с '+(NET.peer||'подружкой')+'.</p>'+(NET.side===0?rows()+'<button class="big" data-go="net">▶ Начать</button>':'<p>Ждём, когда подружка начнёт…</p>'));return}MODE=null;B=null;updBtns();
- card('<h1>Пять в ряд</h1><p>Ставьте камушки по очереди. Кто первой выстроит пять своих в ряд — по горизонтали, вертикали или наискосок — та и победила. Следи, чтобы соперница не собрала четыре!</p>'+rows()+'<button class="big" data-go="ai">🤖 Против компьютера</button><button class="big b" data-go="hot">👭 Вдвоём за одним экраном</button>'
-  +'<details class="det"><summary>🎮 Как играть?</summary><p class="hint"><b>Мышка:</b> нажми на клетку. <b>Планшет:</b> первое касание показывает камушек, второе — ставит.<br><b>Подсказки:</b> ★ — тут ты сразу выигрываешь. Красный круг — тут соперница выиграет следующим ходом, оранжевый — тут у неё будет опасная четвёрка. Закрывай!<br>↶ — вернуть ход назад.<br>🌍 Через интернет: «Вместе» → «Играть через интернет».</p></details>')}
+var IC='⭕';GM.theme('#d97706','#9a5520','#f0a040');
+function rows(){return [GM.dif(dif),{lb:'Поле',a:'n',v:N,it:[[11,'11×11'],[13,'13×13'],[15,'15×15']]},GM.hint(HINT)]}
+function menu(){if(NET.on){MODE='net';card(GM.menu({ic:IC,t:'Пять в ряд по сети',sub:'Играем с '+(NET.peer||'подружкой'),set:NET.side===0?rows():[],modes:NET.side===0?[{go:'net',k:'net',ic:'🌍',t:'Начать',d:'Ты запускаешь игру'}]:[],extra:NET.side===0?'':GM.wait()}));return}MODE=null;B=null;updBtns();
+ card(GM.menu({ic:IC,t:'Пять в ряд',sub:'Выстрой пять камушков в ряд. Не дай сопернице собрать четыре!',set:rows(),modes:[{go:'ai',k:'ai',ic:'🤖',t:'С компьютером',d:'Три уровня силы'},{go:'hot',k:'hot',ic:'👭',t:'Вдвоём',d:'По очереди за одним экраном'}],help:'<b>Мышка:</b> нажми на клетку. <b>Планшет:</b> первое касание показывает камушек, второе — ставит.<br><b>Подсказки:</b> ★ — тут ты сразу выигрываешь. Красный круг — тут соперница выиграет следующим ходом, оранжевый — тут у неё будет опасная четвёрка. Закрывай!<br>↶ — вернуть ход назад.<br>🌍 Через интернет: «Вместе» → «Играть через интернет».'}))}
 document.getElementById('card').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;if(AC&&AC.state==='suspended')AC.resume();
  if(d.dif){dif=+d.dif;localStorage.setItem('ar-5dif',dif);menu();return}
  if(d.n){N=+d.n;localStorage.setItem('ar-5n',N);menu();return}
