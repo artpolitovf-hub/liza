@@ -45,3 +45,10 @@
 .wk-m .wk-cf .wk-st{font-size:84px}
 .wk-m>.lv-invb>b{margin-bottom:4px}
 .wk-m .lv-invb{animation:none}.wk-cf,.wk-cf p,.wk-cf small{letter-spacing:normal;word-spacing:normal}
+.wk-fbp canvas{display:block;width:100%;height:auto;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px #efe9fa}
+.wk-strip{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+.wk-strip img{width:72px;height:45px;border-radius:8px;object-fit:cover;box-shadow:0 0 0 2px #efe9fa;flex:none}
+.wk-fbe{position:relative;border-radius:16px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 2px #e6def5;margin-top:8px;touch-action:none}
+.wk-fbe img{position:absolute;inset:0;width:100%;height:100%;opacity:.25;pointer-events:none}
+.wk-fbe canvas{position:relative;display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.wk-fb .cr-tools{margin-top:10px}

@@ -62,3 +62,38 @@ function wkClick(d){
  if(d.wkplay){AR.open=d.wkplay;view='arcade';render();scrollTo(0,0);return true}
  return false}
 (function(){var _x=x2Click;x2Click=function(d){return wkClick(d)||_x(d)}})();
+/* --- мультик по очереди: каждый добавляет кадр, смотрим вместе --- */
+WKS.col='#241a3d';WKS.sz=5;WKS.fb='';WKS.play=0;
+function wkFrames(o){var L=CR.feed.filter(function(x){return x.k==='turn'&&x.data&&x.data.fb&&crPair(x,o)}),cur=WKS.fbNew&&WKS.fbFor===o?WKS.fbNew:(L.length?L[L.length-1].data.fb:'');return {id:cur,F:L.filter(function(x){return x.data.fb===cur})}}
+function wkFlip(o){if(CR.off||!o)return '';var r=wkFrames(o),F=r.F,last=F[F.length-1];
+ var who=!F.length?'Нарисуй первый кадр, а '+esc(o)+' нарисует следующий. Чуть-чуть меняй картинку, и она оживёт!':last.from===crMe()?'Ждём кадр от '+esc(wkOf(o))+'. Можно добавить ещё свой.':esc(last.from)+' добавила кадр, твоя очередь!';
+ return '<section class="cr-card wk-fb"><div class="cr-h"><b>🎬 Мультик по очереди</b><span class="cr-mute">'+(F.length?F.length+' '+plural(F.length,'кадр','кадра','кадров'):'новый мультик')+'</span></div><p class="cr-who">'+who+'</p>'
+  +(F.length?'<div class="wk-fbp"><canvas id="wkfp" width="480" height="300"></canvas><div class="wk-strip">'+F.map(function(x,i){return '<img src="'+x.data.img+'" alt="кадр '+(i+1)+'" title="'+esc(x.from)+'">'}).join('')+'</div><div class="du-gb"><button class="b2" data-wkplay2="1">'+(WKS.play?'⏸ Стоп':'▶ Смотреть мультик')+'</button></div></div>':'')
+  +'<div class="wk-fbe"><img id="wkon" alt="">'+'<canvas id="wkfc" width="480" height="300"></canvas></div>'
+  +'<div class="cr-tools">'+['#241a3d','#ff2e6e','#ff8a3d','#ffd84d','#1fb36b','#3d8bff','#7b3dff','#ffffff'].map(function(c){return '<button class="cr-col'+(WKS.col===c?' on':'')+'" style="--c:'+c+'" data-wkcol="'+c+'" aria-label="Цвет"></button>'}).join('')
+  +'<button class="cr-sz'+(WKS.sz===5?' on':'')+'" data-wksz="5">тонко</button><button class="cr-sz'+(WKS.sz===14?' on':'')+'" data-wksz="14">толсто</button><span class="cr-sp"></span>'
+  +(last?'<button class="b3" data-wkcopy="1">Взять прошлый кадр</button>':'')+'<button class="b3" data-wkclr="1">Очистить</button>'+(F.length?'<button class="b3" data-wkfbnew="1">Новый мультик</button>':'')
+  +'<button class="b1" data-wkadd="1"'+(F.length>=24?' disabled':'')+'>Добавить кадр →</button></div></section>'}
+function wkFlipBind(){var cv=document.getElementById('wkfc');if(!cv)return;var o=crOther(),r=wkFrames(o),last=r.F[r.F.length-1],x=cv.getContext('2d');
+ var on=document.getElementById('wkon');if(last){on.src=last.data.img;on.style.display=''}else on.style.display='none';
+ if(WKS.draft&&WKS.draftFor===o)x.drawImage(WKS.draft,0,0);
+ var dn=0,lx=0,ly=0;function p(e){var b=cv.getBoundingClientRect();return [(e.clientX-b.left)/b.width*480,(e.clientY-b.top)/b.height*300]}
+ cv.onpointerdown=function(e){dn=1;var q=p(e);lx=q[0];ly=q[1];try{cv.setPointerCapture(e.pointerId)}catch(_){}x.globalCompositeOperation=WKS.col==='#ffffff'?'destination-out':'source-over';x.fillStyle=WKS.col;x.beginPath();x.arc(lx,ly,WKS.sz/2,0,7);x.fill();e.preventDefault()};
+ cv.onpointermove=function(e){if(!dn)return;var q=p(e);x.strokeStyle=WKS.col;x.lineWidth=WKS.sz;x.lineCap='round';x.beginPath();x.moveTo(lx,ly);x.lineTo(q[0],q[1]);x.stroke();lx=q[0];ly=q[1]};
+ cv.onpointerup=cv.onpointercancel=function(){if(dn){dn=0;x.globalCompositeOperation='source-over';var im=new Image();im.src=cv.toDataURL('image/png');WKS.draft=im;WKS.draftFor=o}};
+ wkPlayer()}
+function wkPlayer(){clearInterval(WKS.pt);var c=document.getElementById('wkfp');if(!c)return;var o=crOther(),F=wkFrames(o).F,x=c.getContext('2d'),I=F.map(function(f){var im=new Image();im.src=f.data.img;return im}),i=F.length-1;
+ function show(k){var im=I[k];if(!im)return;if(im.complete)x.drawImage(im,0,0,480,300);else im.onload=function(){x.drawImage(im,0,0,480,300)}}
+ show(i);if(WKS.play)WKS.pt=setInterval(function(){if(!document.getElementById('wkfp')){clearInterval(WKS.pt);WKS.play=0;return}i=(i+1)%I.length;show(i)},250)}
+function wkFlipClick(d){
+ if(d.wkcol){WKS.col=d.wkcol;document.querySelectorAll('[data-wkcol]').forEach(function(b){b.classList.toggle('on',b.dataset.wkcol===d.wkcol)});return true}
+ if(d.wksz){WKS.sz=+d.wksz;document.querySelectorAll('[data-wksz]').forEach(function(b){b.classList.toggle('on',b.dataset.wksz===d.wksz)});return true}
+ if(d.wkplay2){WKS.play=!WKS.play;var b=document.querySelector('[data-wkplay2]');if(b)b.textContent=WKS.play?'⏸ Стоп':'▶ Смотреть мультик';wkPlayer();return true}
+ if(d.wkclr){WKS.draft=null;var cv=document.getElementById('wkfc');if(cv)cv.getContext('2d').clearRect(0,0,480,300);return true}
+ if(d.wkcopy){var F=wkFrames(crOther()).F,l=F[F.length-1];if(!l)return true;var im=new Image();im.onload=function(){var cv=document.getElementById('wkfc');if(!cv)return;var x=cv.getContext('2d');x.clearRect(0,0,480,300);x.drawImage(im,0,0,480,300);var d2=new Image();d2.src=cv.toDataURL('image/png');WKS.draft=d2;WKS.draftFor=crOther()};im.src=l.data.img;return true}
+ if(d.wkfbnew){WKS.fbNew='m'+Date.now();WKS.fbFor=crOther();WKS.draft=null;WKS.play=0;render();return true}
+ if(d.wkadd){var cv2=document.getElementById('wkfc');if(!cv2)return true;var o=crOther(),r=wkFrames(o),t=document.createElement('canvas');t.width=480;t.height=300;var tx=t.getContext('2d');tx.fillStyle='#fff';tx.fillRect(0,0,480,300);tx.drawImage(cv2,0,0);
+  var u=t.toDataURL('image/jpeg',.6);if(u.length>44000)u=t.toDataURL('image/jpeg',.35);var id=r.id||('m'+Date.now());
+  crPost(o,'turn','',{fb:id,img:u,n:r.F.length+1}).then(function(){WKS.fbNew='';WKS.draft=null;try{sfx.ok();toast2('Кадр добавлен!')}catch(_){}crRefresh()}).catch(function(){try{toast2('Не отправилось, попробуй ещё раз')}catch(_){}});return true}
+ return false}
+(function(){var _x=x2Click;x2Click=function(d){return wkFlipClick(d)||_x(d)}})();

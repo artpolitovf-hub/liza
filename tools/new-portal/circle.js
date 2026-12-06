@@ -33,7 +33,7 @@ function crCh(o){var L=CR.feed.filter(function(x){return x.k==='challenge'&&crPa
 addEventListener('message',function(e){var m=e.data;if(!m||!m.ar||e.origin!==location.origin||!CR.pend)return;var p=CR.pend;
  if(m.game===p.g&&m.score!=null&&+m.score>p.s){CR.pend=null;crPost(p.from,'result','',{id:p.id,g:p.g,s:+m.score}).catch(function(){});try{sfx.great();confetti();toast2('Рекорд побит! '+m.score+' > '+p.s)}catch(_){}}});
 /* рисунок по очереди */
-function crTurns(o){return CR.feed.filter(function(x){return x.k==='turn'&&crPair(x,o)})}
+function crTurns(o){return CR.feed.filter(function(x){return x.k==='turn'&&!(x.data&&x.data.fb)&&crPair(x,o)})}
 function crDraw(o){var T=crTurns(o),last=T[T.length-1],n=T.length;
  var who=!last?'Начни рисунок, а '+esc(o)+' продолжит.':last.from===crMe()?'Ждём, что дорисует '+esc(o)+'. Можно добавить ещё.':esc(last.from)+' нарисовала, твоя очередь!';
  return '<section class="cr-card cr-dw"><div class="cr-h"><b>🎨 Рисунок по очереди</b><span class="cr-mute">'+(n?'ход '+(n+1):'новый рисунок')+'</span></div><p class="cr-who">'+who+'</p>'
@@ -63,17 +63,17 @@ function frShell(inner,cur){var k=[['friend','Мой кабинет','🏠'],['d
   +'<main class="main m2">'+inner+'</main><nav class="bnav cr-bn">'+k.map(function(t){return '<button data-go="'+t[0]+'" aria-current="'+(view===t[0])+'"><b>'+t[2]+'</b>'+t[1]+'</button>'}).join('')+'</nav></div>'}
 function frView(){var o='Лиза';
  return shell('<div class="h3w cr"><section class="cr-top"><div><h1>Привет, '+esc(FR.name)+'!</h1><p>Здесь всё, что вы делаете вместе с Лизой: чат, вызовы, общий рисунок и игры.</p></div><span class="gnav cr-gn">'+GENIE_FULL+'</span></section>'
-  +'<div class="cr-grid"><div>'+wkQuestCard(o)+crChat(o)+crDraw(o)+'</div><div>'+(LV.rt?lvOnCard():'')+wkChCard()+crCh(o)+'<section class="cr-card"><div class="cr-h"><b>🖼 Работы Лизы</b><span class="cr-mute">поставь наклейку</span></div>'+crShares()+'</section>'
+  +'<div class="cr-grid"><div>'+wkQuestCard(o)+crChat(o)+crDraw(o)+wkFlip(o)+'</div><div>'+(LV.rt?lvOnCard():'')+wkChCard()+crCh(o)+'<section class="cr-card"><div class="cr-h"><b>🖼 Работы Лизы</b><span class="cr-mute">поставь наклейку</span></div>'+crShares()+'</section>'
   +'<section class="cr-card"><div class="cr-h"><b>🏓 Сыграть вдвоём</b></div><p class="cr-mute">Когда вы вместе — на одном экране. Матчи идут в «Чемпионат подружек».</p><div class="du-gb"><button class="b2" data-go="duel">Игры вдвоём</button><button class="b3" data-go="arcade">Игротека</button></div></section></div></div></div>','friend')}
 /* у Лизы: «Подружки» */
 function crView(){var F=crFriends(),o=crOther();
  if(!F.length)return shell('<div class="h3w cr"><button class="du-bk" data-go="duel">← Вместе</button><section class="cr-top"><div><h1>Мой круг</h1><p>Когда папа добавит родных или подружку, здесь появится ваш чат, вызовы и общий рисунок.</p></div></section></div>','circle');
  return shell('<div class="h3w cr"><button class="du-bk" data-go="duel">← Вместе</button><section class="cr-top"><div><h1>Мой круг</h1><div class="du-chips">'+F.map(function(f){return '<button class="'+(f===o?'on':'')+'" data-crwho="'+esc(f)+'">'+esc(f)+'</button>'}).join('')+'</div></div><span class="gnav cr-gn">'+GENIE_FULL+'</span></section>'
-  +'<div class="cr-grid"><div>'+wkQuestCard(o)+crChat(o)+crDraw(o)+'</div><div>'+(LV.rt?lvOnCard():'')+wkChCard()+crCh(o)+'<section class="cr-card"><div class="cr-h"><b>🖼 Показать кругу</b><span class="cr-mute">родные и подружки поставят наклейку</span></div>'+crShareMine()+crShares()+'</section></div></div></div>','circle')}
+  +'<div class="cr-grid"><div>'+wkQuestCard(o)+crChat(o)+crDraw(o)+wkFlip(o)+'</div><div>'+(LV.rt?lvOnCard():'')+wkChCard()+crCh(o)+'<section class="cr-card"><div class="cr-h"><b>🖼 Показать кругу</b><span class="cr-mute">родные и подружки поставят наклейку</span></div>'+crShareMine()+crShares()+'</section></div></div></div>','circle')}
 function crHomeCard(){if(FRM||!crFriends().length)return '';var o=crOther(),n=CR.feed.filter(function(x){return x.to==='Лиза'&&!CR.seen[x.id]&&x.k!=='react'}).length;
  return '<section class="cr-hc"><b>👭 Мой круг</b><span>'+esc(crFriends().join(', '))+(n?' · новое: '+n:'')+'</span><button class="b1" data-go="circle">Открыть</button></section>'}
 function crBind(){if(!ONLINE)return;if(!CR.p0){CR.p0=1;crPoll()}if(!CR.iv)CR.iv=setInterval(function(){if(view==='friend'||view==='circle'||view==='duel')crPoll();else{clearInterval(CR.iv);CR.iv=0}},20000);
- var m=document.getElementById('crmsgs');if(m)m.scrollTop=m.scrollHeight;crBindDraw();
+ var m=document.getElementById('crmsgs');if(m)m.scrollTop=m.scrollHeight;crBindDraw();wkFlipBind();
  if(view==='circle'||view==='friend')CR.feed.forEach(function(x){if(x.to===crMe())CR.seen[x.id]=1});
  var i=document.getElementById('crin');if(i)i.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();crClick({crsend:1})}}}
 function crClick(d){
