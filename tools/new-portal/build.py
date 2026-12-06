@@ -58,3 +58,7 @@ def uri(k): return 'url("data:image/svg+xml,'+urllib.parse.quote(thb[k].replace(
 stk='.rzh{--stk:%s}.sch-h{--stk:%s}.alh{--stk:%s}\n'%(uri('riddles'),uri('lessons'),uri('photo'))
 i=s.index('</style>');s=s[:i]+stk+s[i:]
 open(sys.argv[2],'w',encoding='utf-8').write(s)
+s=open(sys.argv[2],encoding='utf-8').read()
+s=rep(s,"x.fillText(AL.cl.txt,W/2,H-bot/2-10)}}","x.fillText(AL.cl.txt,W/2,H-bot/2-10)}alStk(x,W,H)}")
+s=rep(s,'<h4>Надпись</h4><input id="altxt"','${alStkUI()}<h4>Надпись</h4><input id="altxt"')
+open(sys.argv[2],'w',encoding='utf-8').write(s)

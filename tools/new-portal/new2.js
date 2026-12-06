@@ -91,6 +91,12 @@ function x2Click(d){
  if(d.sgw!==undefined){singPlay(SGW[+d.sgw][1]);return true}
  if(d.sgt!==undefined){SG.tg2=+d.sgt;SG.hit=0;tone(NOTES[SG.tg2][1],600);if(!SG.mic)render();else{document.querySelectorAll('[data-sgt]').forEach(function(b){b.classList.toggle('on',+b.dataset.sgt===SG.tg2)})}return true}
  if(d.sgmic!==undefined){sgMic();return true}
+ if(d.alstk){AL.cl.stk=(AL.cl.stk||[]).concat([d.alstk]).slice(-6);render();alCollageDraw();return true}
+ if(d.alstkx!==undefined){AL.cl.stk=[];render();alCollageDraw();return true}
  if(d.lpc){LPI[d.lpc]=(LPI[d.lpc]||0)+1;render();return true}
  if(d.nsay!==undefined){say(d.nsay);return true}
  return false}
+/* коллаж: наклейки */
+var STK_POS=[[.9,.08,-12],[.08,.1,10],[.92,.62,8],[.06,.7,-8],[.5,.04,0],[.75,.9,14]];
+function alStk(x,W,H){var L=(AL.cl&&AL.cl.stk)||[];L.forEach(function(e,i){var p=STK_POS[i%STK_POS.length];x.save();x.translate(p[0]*W,p[1]*H);x.rotate(p[2]*Math.PI/180);x.font='120px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=12;x.fillText(e,0,0);x.restore()})}
+function alStkUI(){var L=(AL.cl&&AL.cl.stk)||[];return '<h4>Наклейки</h4><div class="mchips">'+['⭐','💖','☀️','✨','🌈','🦋','🐚','🎀'].map(function(e){return '<button class="chip" data-alstk="'+e+'">'+e+'</button>'}).join('')+(L.length?'<button class="chip" data-alstkx>Убрать все</button>':'')+'</div>'}
