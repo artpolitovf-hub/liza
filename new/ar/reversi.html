@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Реверси</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#fff7f2;font-family:Manrope,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px}
+#b{display:grid;grid-template-columns:repeat(8,var(--s));gap:3px;background:#178a52;padding:6px;border-radius:20px}
+.c{width:var(--s);height:var(--s);background:#1fb36b;border-radius:8px;position:relative;cursor:pointer}
+.c i{position:absolute;inset:10%;border-radius:50%;transition:background .3s,transform .3s;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+.c i.fl{transform:rotateY(180deg)}
+.c.ok::after{content:'';position:absolute;inset:38%;border-radius:50%;background:rgba(255,255,255,.55)}
+.sc{font:800 18px Manrope,system-ui,sans-serif;display:flex;gap:18px}
+</style></head><body>
+<div class="w"><div class="duo-bar" id="duo-bar"></div><div id="b"></div><div class="sc" id="sc"></div></div>
+<script src="duo.js"></script>
+<script>
+var B,b=document.getElementById('b'),D8=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+var Wt=[[100,-20,10,5,5,10,-20,100],[-20,-50,-2,-2,-2,-2,-50,-20],[10,-2,1,1,1,1,-2,10],[5,-2,1,0,0,1,-2,5],[5,-2,1,0,0,1,-2,5],[10,-2,1,1,1,1,-2,10],[-20,-50,-2,-2,-2,-2,-50,-20],[100,-20,10,5,5,10,-20,100]];
+function size(){var s=Math.floor(Math.min((innerWidth-40)/8.5,(innerHeight-160)/8.5,72));document.documentElement.style.setProperty('--s',s+'px')}
+function start(){B=[];for(var r=0;r<8;r++)B.push(new Array(8).fill(-1));B[3][3]=B[4][4]=1;B[3][4]=B[4][3]=0;b.innerHTML='';for(var k=0;k<64;k++){var d=document.createElement('div');d.className='c';d.dataset.k=k;d.appendChild(document.createElement('i'));b.appendChild(d)}draw()}
+function flips(Bd,r,c,p){if(Bd[r][c]>=0)return [];var F=[];D8.forEach(function(d){var L=[],rr=r+d[0],cc=c+d[1];while(rr>=0&&rr<8&&cc>=0&&cc<8&&Bd[rr][cc]===1-p){L.push([rr,cc]);rr+=d[0];cc+=d[1]}if(L.length&&rr>=0&&rr<8&&cc>=0&&cc<8&&Bd[rr][cc]===p)F=F.concat(L)});return F}
+function moves(Bd,p){var M=[];for(var r=0;r<8;r++)for(var c=0;c<8;c++){var f=flips(Bd,r,c,p);if(f.length)M.push([r*8+c,f.length])}return M}
+function cnt(p){var n=0;B.forEach(function(r){r.forEach(function(v){if(v===p)n++})});return n}
+function draw(){for(var k=0;k<64;k++){var d=b.children[k],v=B[k>>3][k&7],i=d.firstChild;i.style.background=v<0?'transparent':DUO.col[v];d.classList.toggle('ok',DUO.mode&&!DUO.over&&DUO.mine()&&flips(B,k>>3,k&7,DUO.turn).length>0)}
+ document.getElementById('sc').innerHTML='<span style="color:'+DUO.col[0]+'">● '+cnt(0)+'</span><span style="color:'+DUO.col[1]+'">● '+cnt(1)+'</span>'}
+function apply(k,p){if(k==='pass'){DUO.next();afterTurn();return}var r=k>>3,c=k&7,F=flips(B,r,c,p);if(!F.length)return;B[r][c]=p;F.forEach(function(q){B[q[0]][q[1]]=p;var i=b.children[q[0]*8+q[1]].firstChild;i.classList.toggle('fl')});DUO.beep(500+F.length*40,.06);DUO.next();afterTurn()}
+function afterTurn(){var a=moves(B,DUO.turn).length,o=moves(B,1-DUO.turn).length;if(!a&&!o){draw();var x=cnt(0),y=cnt(1);DUO.end(x>y?0:y>x?1:-1);return}
+ if(!a){DUO.next();setTimeout(function(){try{parent}catch(e){}},0)}draw()}
+b.addEventListener('click',function(e){var d=e.target.closest('.c');if(!d||!DUO.mine())return;var k=+d.dataset.k;if(!flips(B,k>>3,k&7,DUO.turn).length)return;DUO.play(k)});
+function aiMove(l){var M=moves(B,1);if(!M.length)return null;if(l===0){M.sort(function(a,b){return b[1]-a[1]});return Math.random()<.5?M[0][0]:M[Math.random()*M.length|0][0]}
+ var best=null,bs=-1e9;M.forEach(function(m){var Bd=B.map(function(r){return r.slice()}),r=m[0]>>3,c=m[0]&7;flips(Bd,r,c,1).forEach(function(q){Bd[q[0]][q[1]]=1});Bd[r][c]=1;var s=Wt[r][c]*3;
+  var opp=moves(Bd,0);s-=opp.length*4;opp.forEach(function(o){if(Wt[o[0]>>3][o[0]&7]===100)s-=150});for(var i=0;i<8;i++)for(var j=0;j<8;j++)if(Bd[i][j]===1)s+=Wt[i][j]*.3;if(s>bs){bs=s;best=m[0]}});return best}
+addEventListener('resize',size);size();
+DUO.init({id:'reversi',title:'Реверси',rules:'Ставь фишку так, чтобы зажать фишки соперника между своими, и они перевернутся в твой цвет. У кого в конце больше фишек, тот победил. Углы — самые ценные!',ai:true,start:start,apply:apply,aiMove:aiMove,result:function(){return 'Фишек: '+cnt(0)+' : '+cnt(1)}});
+start();
+</script></body></html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Хоккей на столе</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#fff7f2;font-family:Manrope,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px}
+canvas{display:block;border-radius:26px;background:#eaf6ff;box-shadow:0 12px 30px -16px rgba(36,26,61,.5);touch-action:none}
+.k{color:#6b6280;font-size:13px;font-weight:700;text-align:center}
+</style></head><body>
+<div class="w"><div class="duo-bar" id="duo-bar"></div><canvas id="c"></canvas><div class="k" id="k">Нижняя бита — стрелки или мышка, верхняя — W A S D. На планшете каждая двигает свою биту пальцем.</div></div>
+<script src="duo.js"></script>
+<script>
+var cv=document.getElementById('c'),x=cv.getContext('2d'),W=360,H=600,GOAL=7,run=false;
+var pk,M=[{x:0,y:0,vx:0,vy:0},{x:0,y:0,vx:0,vy:0}],sc=[0,0],ptr={},keys={},R,PR,GW;
+function size(){var h=innerHeight-90,w=innerWidth-20;var s=Math.min(w/360,h/600);W=Math.round(360*s);H=Math.round(600*s);cv.width=W;cv.height=H;R=W*.075;PR=W*.045;GW=W*.36}
+function reset(to){pk={x:W/2,y:H/2+(to===0?-H*.15:to===1?H*.15:0),vx:0,vy:0};M[0].x=W/2;M[0].y=H*.85;M[1].x=W/2;M[1].y=H*.15}
+function start(){sc=[0,0];reset();run=true;DUO.turn=0}
+function clampM(i){var m=M[i];m.x=Math.max(R,Math.min(W-R,m.x));if(i===0)m.y=Math.max(H/2+R,Math.min(H-R,m.y));else m.y=Math.max(R,Math.min(H/2-R,m.y))}
+cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);mv(e)});cv.addEventListener('pointermove',mv);
+cv.addEventListener('pointerup',function(e){delete ptr[e.pointerId]});
+function mv(e){var r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width,py=(e.clientY-r.top)*H/r.height;
+ var i=ptr[e.pointerId];if(e.pointerType==='mouse')i=0;else if(i==null){i=py>H/2?0:1;if(DUO.mode==='ai')i=0;ptr[e.pointerId]=i}if(i===1&&DUO.mode==='ai')return;var m=M[i],ox=m.x,oy=m.y;m.x=px;m.y=py;clampM(i);m.vx=m.x-ox;m.vy=m.y-oy}
+addEventListener('keydown',function(e){keys[e.key.toLowerCase()]=1;if(/^arrow/i.test(e.key))e.preventDefault()});addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=0});
+function step(){if(!run||DUO.over||!DUO.mode)return;var sp=W*.02;
+ {var q=M[0],qx=q.x,qy=q.y;if(keys.arrowup)q.y-=sp;if(keys.arrowdown)q.y+=sp;if(keys.arrowleft)q.x-=sp;if(keys.arrowright)q.x+=sp;clampM(0);if(qx!==q.x||qy!==q.y){q.vx=q.x-qx;q.vy=q.y-qy}}
+ if(DUO.mode==='hot'){var m=M[1],ox=m.x,oy=m.y;if(keys.w||keys['ц'])m.y-=sp;if(keys.s||keys['ы'])m.y+=sp;if(keys.a||keys['ф'])m.x-=sp;if(keys.d||keys['в'])m.x+=sp;clampM(1);if(ox!==m.x||oy!==m.y){m.vx=m.x-ox;m.vy=m.y-oy}}
+ if(DUO.mode==='ai'){var a=M[1],tx,ty,lv=DUO.lvl?1:.55;if(pk.y<H/2){tx=pk.x;ty=pk.y-R*.6}else{tx=W/2+(pk.x-W/2)*.5;ty=H*.12}var dx=tx-a.x,dy=ty-a.y,d=Math.hypot(dx,dy),v=Math.min(d,W*.016*lv+W*.006);ox=a.x;oy=a.y;if(d>0){a.x+=dx/d*v;a.y+=dy/d*v}clampM(1);a.vx=a.x-ox;a.vy=a.y-oy}
+ pk.x+=pk.vx;pk.y+=pk.vy;pk.vx*=.993;pk.vy*=.993;var mx=W*.06;var spd=Math.hypot(pk.vx,pk.vy);if(spd>mx){pk.vx*=mx/spd;pk.vy*=mx/spd}
+ if(pk.x<PR){pk.x=PR;pk.vx=-pk.vx;DUO.beep(300,.03)}if(pk.x>W-PR){pk.x=W-PR;pk.vx=-pk.vx;DUO.beep(300,.03)}
+ var inG=Math.abs(pk.x-W/2)<GW/2;
+ if(pk.y<PR){if(inG){goal(0);return}pk.y=PR;pk.vy=-pk.vy}if(pk.y>H-PR){if(inG){goal(1);return}pk.y=H-PR;pk.vy=-pk.vy}
+ for(var i=0;i<2;i++){var m2=M[i],ddx=pk.x-m2.x,ddy=pk.y-m2.y,dd=Math.hypot(ddx,ddy);if(dd<R+PR&&dd>0){var nx=ddx/dd,ny=ddy/dd;pk.x=m2.x+nx*(R+PR);pk.y=m2.y+ny*(R+PR);var rv=(pk.vx-m2.vx)*nx+(pk.vy-m2.vy)*ny;if(rv<0){pk.vx-=1.9*rv*nx;pk.vy-=1.9*rv*ny}pk.vx+=m2.vx*.35;pk.vy+=m2.vy*.35;DUO.beep(520,.03)}m2.vx*=.6;m2.vy*=.6}}
+function goal(p){sc[p]++;DUO.beep(880,.15);if(sc[p]>=GOAL){run=false;DUO.end(p);return}reset(1-p)}
+function draw(){x.clearRect(0,0,W,H);x.strokeStyle='#bcdcf5';x.lineWidth=4;x.beginPath();x.moveTo(0,H/2);x.lineTo(W,H/2);x.stroke();x.beginPath();x.arc(W/2,H/2,W*.15,0,7);x.stroke();
+ x.fillStyle=DUO.col[1];x.fillRect(W/2-GW/2,0,GW,6);x.fillStyle=DUO.col[0];x.fillRect(W/2-GW/2,H-6,GW,6);
+ x.font='800 '+Math.round(W*.12)+'px Manrope,sans-serif';x.textAlign='center';x.globalAlpha=.25;x.fillStyle=DUO.col[1];x.fillText(sc[1],W*.88,H/2-W*.05);x.fillStyle=DUO.col[0];x.fillText(sc[0],W*.88,H/2+W*.14);x.globalAlpha=1;
+ if(pk){x.fillStyle='#241a3d';x.beginPath();x.arc(pk.x,pk.y,PR,0,7);x.fill();x.fillStyle='#ffd84d';x.beginPath();x.arc(pk.x,pk.y,PR*.45,0,7);x.fill()}
+ for(var i=0;i<2;i++){x.fillStyle=DUO.col[i];x.beginPath();x.arc(M[i].x,M[i].y,R,0,7);x.fill();x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.arc(M[i].x,M[i].y,R*.45,0,7);x.fill()}}
+function loop(){step();step();draw();requestAnimationFrame(loop)}
+addEventListener('resize',function(){size();reset()});size();reset();
+DUO.init({id:'hockey',title:'Хоккей на столе',rules:'Отбивай шайбу битой и забей в ворота соперника. Кто первым забьёт '+GOAL+', тот победил. Вдвоём: каждая двигает свою биту пальцем на своей половине.',ai:true,net:false,start:start,apply:function(){},aiMove:function(){return null},result:function(){return 'Счёт '+sc[0]+' : '+sc[1]}});
+if(!matchMedia('(pointer:coarse)').matches){}else document.getElementById('k').textContent='Каждая двигает свою биту пальцем на своей половине поля.';
+loop();
+</script></body></html>

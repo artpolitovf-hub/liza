@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Четыре в ряд</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#fff7f2;font-family:Manrope,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px}
+#b{display:grid;grid-template-columns:repeat(7,var(--s));gap:calc(var(--s)*.1);background:#3d8bff;padding:calc(var(--s)*.12);border-radius:22px;box-shadow:inset 0 -8px 0 rgba(0,0,0,.15)}
+.c{width:var(--s);height:var(--s);border-radius:50%;background:#fff7f2;position:relative;cursor:pointer;box-shadow:inset 0 4px 0 rgba(0,0,0,.12)}
+.c i{position:absolute;inset:6%;border-radius:50%;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18)}
+.c i.drop{animation:dr .35s cubic-bezier(.5,0,1,1)}
+@keyframes dr{from{transform:translateY(var(--from))}}
+.c.win i{animation:pl .6s infinite alternate}@keyframes pl{to{transform:scale(.8)}}
+.hov{height:calc(var(--s)*.7);display:grid;grid-template-columns:repeat(7,var(--s));gap:calc(var(--s)*.1);padding:0 calc(var(--s)*.12)}
+.hov i{border-radius:50%;width:70%;height:100%;margin:auto;opacity:0;transition:.15s}
+</style></head><body>
+<div class="w"><div class="duo-bar" id="duo-bar"></div><div class="hov" id="hv"></div><div id="b"></div></div>
+<script src="duo.js"></script>
+<script>
+var R=6,C=7,B,b=document.getElementById('b'),hv=document.getElementById('hv'),cells=[];
+function size(){var s=Math.floor(Math.min((innerWidth-40)/7.9,(innerHeight-130)/7.5,80));document.documentElement.style.setProperty('--s',s+'px')}
+function build(){b.innerHTML='';hv.innerHTML='';cells=[];for(var r=0;r<R;r++)for(var c=0;c<C;c++){var d=document.createElement('div');d.className='c';d.dataset.c=c;b.appendChild(d);cells.push(d)}for(c=0;c<C;c++){var i=document.createElement('i');hv.appendChild(i)}}
+function start(){B=[];for(var r=0;r<R;r++)B.push(new Array(C).fill(-1));build()}
+function rowFor(c){for(var r=R-1;r>=0;r--)if(B[r][c]<0)return r;return -1}
+function lines(Bd,r,c,p){var D=[[0,1],[1,0],[1,1],[1,-1]];for(var k=0;k<4;k++){var L=[[r,c]];for(var s=-1;s<=1;s+=2){var rr=r+D[k][0]*s,cc=c+D[k][1]*s;while(rr>=0&&rr<R&&cc>=0&&cc<C&&Bd[rr][cc]===p){L.push([rr,cc]);rr+=D[k][0]*s;cc+=D[k][1]*s}}if(L.length>=4)return L}return null}
+function apply(c,p){var r=rowFor(c);if(r<0)return;B[r][c]=p;var cell=cells[r*C+c],i=document.createElement('i');i.style.background=DUO.col[p];i.className='drop';i.style.setProperty('--from',-(r+1)*110+'%');cell.appendChild(i);DUO.beep(300+r*60,.06);
+ var w=lines(B,r,c,p);if(w){w.forEach(function(q){cells[q[0]*C+q[1]].classList.add('win')});DUO.end(p);return}
+ if(B[0].every(function(v){return v>=0})){DUO.end(-1);return}DUO.next()}
+b.addEventListener('click',function(e){var d=e.target.closest('.c');if(!d||!DUO.mine())return;var c=+d.dataset.c;if(rowFor(c)<0)return;DUO.play(c)});
+b.addEventListener('mousemove',function(e){var d=e.target.closest('.c');[].forEach.call(hv.children,function(i,k){i.style.opacity=d&&+d.dataset.c===k&&DUO.mine()?.6:0;i.style.background=DUO.col[DUO.turn]})});
+b.addEventListener('mouseleave',function(){[].forEach.call(hv.children,function(i){i.style.opacity=0})});
+/* компьютер: минимакс с отсечениями */
+function score(Bd,p){var s=0,W=[[0,1],[1,0],[1,1],[1,-1]];for(var c=0;c<C;c++)if(Bd[2][c]===p||Bd[3][c]===p)s+=(c===3?4:1);
+ for(var r=0;r<R;r++)for(c=0;c<C;c++)for(var k=0;k<4;k++){var me=0,op=0,ok=true;for(var t=0;t<4;t++){var rr=r+W[k][0]*t,cc=c+W[k][1]*t;if(rr<0||rr>=R||cc<0||cc>=C){ok=false;break}var v=Bd[rr][cc];if(v===p)me++;else if(v===1-p)op++}if(!ok)continue;if(!op)s+=[0,1,5,50,1000][me];if(!me)s-=[0,1,6,60,1000][op]}return s}
+function mm(Bd,d,a,bt,p,me){var moves=[3,2,4,1,5,0,6].filter(function(c){return Bd[0][c]<0});if(!moves.length||d===0)return [score(Bd,me),null];var best=[p===me?-1e9:1e9,moves[0]];
+ for(var i=0;i<moves.length;i++){var c=moves[i],r;for(r=R-1;r>=0;r--)if(Bd[r][c]<0)break;Bd[r][c]=p;var v;if(lines(Bd,r,c,p))v=[p===me?1e6+d:-1e6-d];else v=mm(Bd,d-1,a,bt,1-p,me);Bd[r][c]=-1;
+  if(p===me){if(v[0]>best[0])best=[v[0],c];a=Math.max(a,v[0])}else{if(v[0]<best[0])best=[v[0],c];bt=Math.min(bt,v[0])}if(a>=bt)break}return best}
+function aiMove(l){var Bd=B.map(function(r){return r.slice()});if(l===0&&Math.random()<.35){var ok=[0,1,2,3,4,5,6].filter(function(c){return Bd[0][c]<0});return ok[Math.random()*ok.length|0]}return mm(Bd,l===0?2:6,-1e9,1e9,1,1)[1]}
+addEventListener('resize',size);size();
+DUO.init({id:'four',title:'Четыре в ряд',rules:'Бросайте фишки по очереди. Кто первый выстроит четыре своих в ряд: по горизонтали, вертикали или наискосок, тот и победил.',ai:true,start:start,apply:apply,aiMove:aiMove});
+start();
+</script></body></html>

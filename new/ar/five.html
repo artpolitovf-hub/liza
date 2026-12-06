@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Пять в ряд</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#fff7f2;font-family:Manrope,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px}
+#b{display:grid;grid-template-columns:repeat(13,var(--s));background:#ffe9c7;border-radius:18px;padding:8px;box-shadow:0 10px 30px -18px rgba(36,26,61,.4)}
+.c{width:var(--s);height:var(--s);position:relative;cursor:pointer}
+.c::before{content:'';position:absolute;left:50%;top:0;bottom:0;border-left:1.5px solid #d9b98a}.c::after{content:'';position:absolute;top:50%;left:0;right:0;border-top:1.5px solid #d9b98a}
+.c i{position:absolute;inset:8%;border-radius:50%;z-index:1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2);animation:pp .2s}
+@keyframes pp{from{transform:scale(.3)}}
+.c.last i{outline:3px solid #ffd84d}.c.win i{animation:wn .6s infinite alternate}@keyframes wn{to{transform:scale(.75)}}
+</style></head><body>
+<div class="w"><div class="duo-bar" id="duo-bar"></div><div id="b"></div></div>
+<script src="duo.js"></script>
+<script>
+var N=13,B,b=document.getElementById('b'),last=-1;
+function size(){var s=Math.floor(Math.min((innerWidth-40)/N,(innerHeight-120)/N,48));document.documentElement.style.setProperty('--s',s+'px')}
+function start(){B=new Array(N*N).fill(-1);last=-1;b.innerHTML='';for(var k=0;k<N*N;k++){var d=document.createElement('div');d.className='c';d.dataset.k=k;b.appendChild(d)}}
+var DIR=[[0,1],[1,0],[1,1],[1,-1]];
+function line(k,p,dr){var r=(k/N)|0,c=k%N,L=[k];for(var s=-1;s<=1;s+=2){var rr=r+dr[0]*s,cc=c+dr[1]*s;while(rr>=0&&rr<N&&cc>=0&&cc<N&&B[rr*N+cc]===p){L.push(rr*N+cc);rr+=dr[0]*s;cc+=dr[1]*s}}return L}
+function apply(k,p){if(B[k]>=0)return;B[k]=p;var d=b.children[k],i=document.createElement('i');i.style.background=DUO.col[p];d.appendChild(i);if(last>=0)b.children[last].classList.remove('last');d.classList.add('last');last=k;DUO.beep(p?520:620,.05);
+ for(var t=0;t<4;t++){var L=line(k,p,DIR[t]);if(L.length>=5){L.forEach(function(q){b.children[q].classList.add('win')});DUO.end(p);return}}
+ if(B.every(function(v){return v>=0})){DUO.end(-1);return}DUO.next()}
+b.addEventListener('click',function(e){var d=e.target.closest('.c');if(!d||!DUO.mine())return;var k=+d.dataset.k;if(B[k]>=0)return;DUO.play(k)});
+/* компьютер: оценка клетки по своим и чужим линиям */
+function val(k,p){var r=(k/N)|0,c=k%N,s=0;for(var t=0;t<4;t++){var dr=DIR[t],n=1,open=0;for(var sg=-1;sg<=1;sg+=2){var rr=r+dr[0]*sg,cc=c+dr[1]*sg;while(rr>=0&&rr<N&&cc>=0&&cc<N&&B[rr*N+cc]===p){n++;rr+=dr[0]*sg;cc+=dr[1]*sg}if(rr>=0&&rr<N&&cc>=0&&cc<N&&B[rr*N+cc]<0)open++}
+  s+=n>=5?1e6:n===4?(open===2?5e4:open?6e3:0):n===3?(open===2?3e3:open?300:0):n===2?(open===2?100:open?20:0):open?2:0}return s}
+function aiMove(l){var best=-1,bs=-1;if(B.every(function(v){return v<0}))return (N*N)>>1;
+ for(var k=0;k<N*N;k++){if(B[k]>=0)continue;var r=(k/N)|0,c=k%N,near=false;for(var dr=-2;dr<=2&&!near;dr++)for(var dc=-2;dc<=2;dc++){var rr=r+dr,cc=c+dc;if(rr>=0&&rr<N&&cc>=0&&cc<N&&B[rr*N+cc]>=0){near=true;break}}if(!near)continue;
+  var s=val(k,1)*1.1+val(k,0)*(l===0?.5:1)+Math.random()*(l===0?400:5);if(s>bs){bs=s;best=k}}return best}
+addEventListener('resize',size);size();
+DUO.init({id:'five',title:'Пять в ряд',rules:'Ставьте камушки по очереди. Кто первый выстроит пять своих в ряд, в любую сторону, тот победил. Следи, чтобы соперник не собрал четыре!',ai:true,start:start,apply:apply,aiMove:aiMove});
+start();
+</script></body></html>

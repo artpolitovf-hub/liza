@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Точки и квадратики</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#fff7f2;font-family:Manrope,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px}
+svg{display:block;background:#fff;border-radius:22px;box-shadow:0 10px 30px -18px rgba(36,26,61,.4)}
+.ln{stroke:#ece5f4;stroke-width:9;stroke-linecap:round;cursor:pointer}.ln:hover{stroke:#d8cdee}
+.hit{stroke:transparent;stroke-width:26;cursor:pointer}
+.sc{font:800 18px Manrope,system-ui,sans-serif;color:#241a3d;display:flex;gap:18px}
+</style></head><body>
+<div class="w"><div class="duo-bar" id="duo-bar"></div><svg id="s"></svg><div class="sc" id="sc"></div></div>
+<script src="duo.js"></script>
+<script>
+var N=4,Hh,Vv,Bx,sc,svg=document.getElementById('s'),S=60,P=24;
+function size(){S=Math.floor(Math.min((innerWidth-60)/N,(innerHeight-170)/N,90));var w=S*N+P*2;svg.setAttribute('width',w);svg.setAttribute('height',w);svg.setAttribute('viewBox','0 0 '+w+' '+w);draw()}
+function start(){Hh=[];Vv=[];Bx=[];for(var r=0;r<=N;r++){Hh.push(new Array(N).fill(-1));if(r<N){Vv.push(new Array(N+1).fill(-1));Bx.push(new Array(N).fill(-1))}}sc=[0,0];draw()}
+function sides(r,c){return (Hh[r][c]>=0)+(Hh[r+1][c]>=0)+(Vv[r][c]>=0)+(Vv[r][c+1]>=0)}
+function setL(id,v){var p=id.split('-'),t=p[0],r=+p[1],c=+p[2];(t==='h'?Hh:Vv)[r][c]=v}
+function getL(id){var p=id.split('-');return (p[0]==='h'?Hh:Vv)[+p[1]][+p[2]]}
+function nb(id){var p=id.split('-'),t=p[0],r=+p[1],c=+p[2],L=[];if(t==='h'){if(r>0)L.push([r-1,c]);if(r<N)L.push([r,c])}else{if(c>0)L.push([r,c-1]);if(c<N)L.push([r,c])}return L}
+function all(){var L=[];for(var r=0;r<=N;r++)for(var c=0;c<N;c++){L.push('h-'+r+'-'+c);L.push('v-'+c+'-'+r)}return L.filter(function(id){var p=id.split('-');return p[0]==='h'||(+p[1]<N&&+p[2]<=N)})}
+function apply(id,p){if(getL(id)>=0)return;setL(id,p);var got=0;nb(id).forEach(function(q){if(sides(q[0],q[1])===4&&Bx[q[0]][q[1]]<0){Bx[q[0]][q[1]]=p;sc[p]++;got++}});
+ DUO.beep(got?880:420,.07);draw();
+ if(sc[0]+sc[1]===N*N){DUO.end(sc[0]>sc[1]?0:sc[1]>sc[0]?1:-1);return}
+ DUO.next(got?p:1-p)}
+function draw(){if(!Hh)return;var h='',x=function(c){return P+c*S},y=x;
+ for(var r=0;r<N;r++)for(var c=0;c<N;c++)if(Bx[r][c]>=0)h+='<rect x="'+(x(c)+6)+'" y="'+(y(r)+6)+'" width="'+(S-12)+'" height="'+(S-12)+'" rx="10" fill="'+DUO.col[Bx[r][c]]+'" opacity=".85"/><text x="'+(x(c)+S/2)+'" y="'+(y(r)+S/2+8)+'" text-anchor="middle" font-size="'+(S*.36)+'" fill="#fff">★</text>';
+ for(r=0;r<=N;r++)for(c=0;c<N;c++){var v=Hh[r][c];h+='<line class="ln" x1="'+x(c)+'" y1="'+y(r)+'" x2="'+x(c+1)+'" y2="'+y(r)+'"'+(v>=0?' style="stroke:'+DUO.col[v]+'"':'')+'/>'+(v<0?'<line class="hit" data-l="h-'+r+'-'+c+'" x1="'+(x(c)+8)+'" y1="'+y(r)+'" x2="'+(x(c+1)-8)+'" y2="'+y(r)+'"/>':'')}
+ for(r=0;r<N;r++)for(c=0;c<=N;c++){v=Vv[r][c];h+='<line class="ln" x1="'+x(c)+'" y1="'+y(r)+'" x2="'+x(c)+'" y2="'+y(r+1)+'"'+(v>=0?' style="stroke:'+DUO.col[v]+'"':'')+'/>'+(v<0?'<line class="hit" data-l="v-'+r+'-'+c+'" x1="'+x(c)+'" y1="'+(y(r)+8)+'" x2="'+x(c)+'" y2="'+(y(r+1)-8)+'"/>':'')}
+ for(r=0;r<=N;r++)for(c=0;c<=N;c++)h+='<circle cx="'+x(c)+'" cy="'+y(r)+'" r="7" fill="#241a3d"/>';
+ svg.innerHTML=h;document.getElementById('sc').innerHTML='<span style="color:'+DUO.col[0]+'">★ '+sc[0]+'</span><span style="color:'+DUO.col[1]+'">★ '+sc[1]+'</span>'}
+svg.addEventListener('click',function(e){var l=e.target.closest('[data-l]');if(!l||!DUO.mine())return;DUO.play(l.dataset.l)});
+function free(){var L=[];for(var r=0;r<=N;r++)for(var c=0;c<N;c++)if(Hh[r][c]<0)L.push('h-'+r+'-'+c);for(r=0;r<N;r++)for(c=0;c<=N;c++)if(Vv[r][c]<0)L.push('v-'+r+'-'+c);return L}
+function gives(id){setL(id,9);var n=0;nb(id).forEach(function(q){if(sides(q[0],q[1])===3)n++});setL(id,-1);return n}
+function takes(id){setL(id,9);var n=0;nb(id).forEach(function(q){if(sides(q[0],q[1])===4)n++});setL(id,-1);return n}
+function aiMove(l){var F=free(),pick=function(a){return a[Math.random()*a.length|0]};if(!F.length)return null;
+ var T=F.filter(takes);if(T.length&&(l>0||Math.random()<.7))return pick(T);
+ var safe=F.filter(function(id){return !gives(id)});if(safe.length)return pick(safe);
+ if(l===0)return pick(F);var best=null,bn=99;F.forEach(function(id){var n=chain(id);if(n<bn){bn=n;best=id}});return best}
+/* сколько квадратиков отдадим, если поставим эту линию */
+function chain(id){var saveH=Hh.map(function(r){return r.slice()}),saveV=Vv.map(function(r){return r.slice()});setL(id,9);var n=0,go=true;while(go){go=false;var F=free();for(var i=0;i<F.length;i++)if(takes(F[i])){n+=takes(F[i]);setL(F[i],9);go=true;break}}Hh=saveH;Vv=saveV;return n}
+addEventListener('resize',size);
+DUO.init({id:'dots',title:'Точки и квадратики',rules:'По очереди проводите по одной линии. Кто замкнул квадратик, забирает его и ходит ещё раз. Не давай сопернику третью стенку!',ai:true,start:function(){start();size()},apply:apply,aiMove:aiMove,result:function(){return 'Квадратиков: '+sc[0]+' : '+sc[1]}});
+start();size();
+</script></body></html>

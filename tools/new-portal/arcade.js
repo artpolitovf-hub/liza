@@ -3,7 +3,7 @@ var AR={open:null,cat:'all'},WW='https:/'+'/';
 /* kind: 'own' — наши файлы в new/ar/, 'web' — проверенные сайты без рекламы, чатов и покупок.
    tab:1 — сайт не даёт встроить себя в рамку, открываем в новой вкладке. */
 var ARG=[
- {id:'blocks',c:'think',t:'Блокопад',s:'Собирай полные ряды',ic:'🧱',bg:'#2a1a50',u:'ar/blocks.html',k:'own',h:'Фигуры падают сверху. Поворачивай и двигай их, чтобы собрать полный ряд, и он исчезнет. Стрелки или кнопки внизу.'},
+ {id:'blocks',c:'skill',t:'Блокопад',s:'Собирай полные ряды',ic:'🧱',bg:'#2a1a50',u:'ar/blocks.html',k:'own',h:'Фигуры падают сверху. Поворачивай и двигай их, чтобы собрать полный ряд, и он исчезнет. Стрелки или кнопки внизу.'},
  {id:'2048',c:'think',t:'2048',s:'Сложи числа до 2048',ic:'🔢',bg:'#ffb36b',u:'ar/2048.html',k:'own',h:'Двигай все плитки сразу. Две одинаковые сливаются: 2+2=4, 4+4=8… Думай на ход вперёд!'},
  {id:'boxes',c:'think',t:'Ящики',s:'Задвинь ящики на звёздочки',ic:'📦',bg:'#1fb36b',u:'ar/boxes.html',k:'own',h:'Толкай ящики на кружочки. Тянуть нельзя, только толкать! Если застряла, жми «Назад».'},
  {id:'net',c:'think',t:'Трубы',s:'Соедини все трубы',ic:'🔌',bg:'#3d8bff',u:WW+'www.chiark.greenend.org.uk/~sgtatham/puzzles/js/net.html',k:'web',h:'Нажимай на клетки, чтобы поворачивать кусочки. Соедини всё в одну сеть от центра.'},
@@ -17,31 +17,58 @@ var ARG=[
  {id:'turtle',c:'code',t:'Черепашка',s:'Рисуй программой',ic:'🐢',bg:'#1fb36b',u:WW+'blockly.games/turtle?lang=ru',k:'web',h:'Черепашка рисует то, что ты ей скажешь блоками. Повтори картинку!'},
  {id:'bmusic',c:'code',t:'Музыка-код',s:'Сочини мелодию блоками',ic:'🎼',bg:'#ff2e6e',u:WW+'blockly.games/music?lang=ru',k:'web',h:'Собери мелодию из блоков-нот и повторов.'},
  {id:'celeste',c:'skill',t:'Селеста',s:'Трудный платформер',ic:'🏔️',bg:'#2a1a50',u:WW+'www.lexaloffle.com/bbs/widget.php?pid=15133',k:'web',h:'Стрелки — бежать, C или Z — прыжок, X — рывок в воздухе. Доберись до вершины горы!'},
- {id:'chess',c:'chess',t:'Шахматная задача',s:'Новая каждый день',ic:'♞',bg:'#b58863',u:WW+'lichess.org/training/frame?theme=brown&bg=light',k:'web',h:'Найди лучший ход. Каждый день новая задача.'},
+ {id:'chess',c:'think',t:'Шахматная задача',s:'Новая каждый день',ic:'♞',bg:'#b58863',u:WW+'lichess.org/training/frame?theme=brown&bg=light',k:'web',h:'Найди лучший ход. Каждый день новая задача.'},
  {id:'songmaker',c:'music',t:'Песенная мастерская',s:'Сочини песню на сетке',ic:'🎹',bg:'#ff8a3d',u:WW+'musiclab.chromeexperiments.com/Song-Maker/',k:'web',h:'Нажимай на клетки, чтобы ставить ноты, внизу — барабаны. Жми ▶ и слушай свою песню.'},
  {id:'rhythm',c:'music',t:'Ритмы',s:'Барабанщики играют твой ритм',ic:'🥁',bg:'#7b3dff',u:WW+'musiclab.chromeexperiments.com/Rhythm/',k:'web',h:'Нажимай на клетки, и барабанщики сыграют твой ритм.'},
  {id:'balance',c:'sci',t:'Качели-весы',s:'Уравновесь качели',ic:'⚖️',bg:'#3ddcff',u:WW+'phet.colorado.edu/sims/html/balancing-act/latest/balancing-act_all.html?locale=ru',k:'web',h:'Ставь кирпичики и человечков на качели так, чтобы они не перевешивали.'},
  {id:'orbits',c:'sci',t:'Гравитация и орбиты',s:'Как Земля летает вокруг Солнца',ic:'🪐',bg:'#241a3d',u:WW+'phet.colorado.edu/sims/html/gravity-and-orbits/latest/gravity-and-orbits_all.html?locale=ru',k:'web',h:'Посмотри, как планеты летают вокруг Солнца. Что будет, если Солнце станет тяжелее?'},
  {id:'circuit',c:'sci',t:'Электрическая цепь',s:'Зажги лампочку',ic:'💡',bg:'#ffd84d',u:WW+'phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_all.html?locale=ru',k:'web',h:'Соедини проводами батарейку и лампочку, чтобы она загорелась.'},
- {id:'color',c:'sci',t:'Цвета света',s:'Смешай лучи',ic:'🌈',bg:'#ff2e6e',u:WW+'phet.colorado.edu/sims/html/color-vision/latest/color-vision_all.html?locale=ru',k:'web',h:'Включи красный, зелёный и синий фонарики. Какой цвет увидит человечек?'}
+ {id:'color',c:'sci',t:'Цвета света',s:'Смешай лучи',ic:'🌈',bg:'#ff2e6e',u:WW+'phet.colorado.edu/sims/html/color-vision/latest/color-vision_all.html?locale=ru',k:'web',h:'Включи красный, зелёный и синий фонарики. Какой цвет увидит человечек?'},
+ {id:'hockey',c:'duo',t:'Хоккей на столе',s:'Мышка против клавиатуры',ic:'🏒',bg:'#3ddcff',u:'ar/hockey.html',k:'own',h:'Нижняя бита — мышка или стрелки, верхняя — W A S D. На планшете каждая водит свою биту пальцем. Есть игра с компьютером.'},
+ {id:'pong',c:'duo',t:'Теннис',s:'Отбей мячик',ic:'🏓',bg:'#241a3d',u:'ar/pong.html',k:'own',h:'Левая ракетка — W и S, правая — мышка или стрелки. На планшете каждая на своей половине.'},
+ {id:'trails',c:'duo',t:'Дорожки',s:'Не врежься в дорожку',ic:'🐍',bg:'#7b3dff',u:'ar/trails.html',k:'own',h:'Розовая — W A S D, фиолетовая — мышка или стрелки. Заставь соперницу врезаться первой!'},
+ {id:'four',c:'duo',t:'Четыре в ряд',s:'Можно и по интернету',ic:'🔴',bg:'#3d8bff',u:'ar/four.html',k:'own',net:1,h:'Ходите по очереди: нажми на столбик, и фишка упадёт вниз. Четыре в ряд — победа!'},
+ {id:'dots',c:'duo',t:'Точки и квадратики',s:'Можно и по интернету',ic:'⬛',bg:'#ff8a3d',u:'ar/dots.html',k:'own',net:1,h:'По очереди проводите линии. Замкнула квадратик — он твой, и ходишь ещё раз.'},
+ {id:'reversi',c:'duo',t:'Реверси',s:'Можно и по интернету',ic:'⚫',bg:'#1fb36b',u:'ar/reversi.html',k:'own',net:1,h:'Зажми фишки соперницы между своими, и они перевернутся. Углы самые ценные!'},
+ {id:'five',c:'duo',t:'Пять в ряд',s:'Можно и по интернету',ic:'⭕',bg:'#ffd84d',u:'ar/five.html',k:'own',net:1,h:'Ставьте камушки по очереди. Пять в ряд — победа. Не давай сопернице собрать четыре!'},
+ {id:'mines',c:'think',t:'Сапёр',s:'Найди все мины по цифрам',ic:'💣',bg:'#ff5e5e',u:WW+'www.chiark.greenend.org.uk/~sgtatham/puzzles/js/mines.html',k:'web',h:'Цифра показывает, сколько мин рядом. Открывай безопасные клетки. Первая клетка всегда безопасна.'},
+ {id:'pegs',c:'think',t:'Колышки',s:'Оставь один колышек',ic:'📍',bg:'#ff8a3d',u:WW+'www.chiark.greenend.org.uk/~sgtatham/puzzles/js/pegs.html',k:'web',h:'Перепрыгивай колышком через соседний — тот исчезнет. Оставь на поле как можно меньше.'},
+ {id:'sixteen',c:'think',t:'Сдвиги',s:'Двигай ряды целиком',ic:'🔀',bg:'#3d8bff',u:WW+'www.chiark.greenend.org.uk/~sgtatham/puzzles/js/sixteen.html',k:'web',h:'Нажимай на стрелки у краёв: ряд сдвигается целиком. Расставь числа по порядку.'},
+ {id:'twiddle',c:'think',t:'Вертушка',s:'Поворачивай квадраты',ic:'🔄',bg:'#7b3dff',u:WW+'www.chiark.greenend.org.uk/~sgtatham/puzzles/js/twiddle.html',k:'web',h:'Нажми, и квадрат из четырёх клеток повернётся. Расставь числа по порядку.'},
+ {id:'netslide',c:'think',t:'Трубы-сдвиги',s:'Собери сеть сдвигами',ic:'🧩',bg:'#1fb36b',u:WW+'www.chiark.greenend.org.uk/~sgtatham/puzzles/js/netslide.html',k:'web',h:'Как «Трубы», только ряды сдвигаются целиком. Соедини всю сеть.'},
+ {id:'cube',c:'think',t:'Кубик',s:'Собери все синие грани',ic:'🎲',bg:'#3ddcff',u:WW+'www.chiark.greenend.org.uk/~sgtatham/puzzles/js/cube.html',k:'web',h:'Катай кубик стрелками. Когда он попадает на синюю клетку, она прилипает к грани. Собери все!'},
+ {id:'bmovie',c:'code',t:'Мультфильм-код',s:'Нарисуй мультик программой',ic:'🎬',bg:'#ff8a3d',u:WW+'blockly.games/movie?lang=ru',k:'web',h:'Блоками нарисуй фигуры и заставь их двигаться. Повтори мультик с картинки.'},
+ {id:'kandinsky',c:'music',t:'Рисую музыку',s:'Каждая линия звучит',ic:'🖌️',bg:'#ff2e6e',u:WW+'musiclab.chromeexperiments.com/Kandinsky/',k:'web',h:'Рисуй линии и круги, а потом нажми ▶: рисунок запоёт.'},
+ {id:'melody',c:'music',t:'Мелодии',s:'Сочини мелодию',ic:'🎵',bg:'#1fb36b',u:WW+'musiclab.chromeexperiments.com/Melody-Maker/',k:'web',h:'Нажимай на клетки: выше — выше звук. Нажми ▶ и послушай.'},
+ {id:'arpeggios',c:'music',t:'Арпеджио',s:'Аккорды рассыпаются на ноты',ic:'🎶',bg:'#7b3dff',u:WW+'musiclab.chromeexperiments.com/Arpeggios/',k:'web',h:'Выбери аккорд на круге и послушай, как он звучит по нотам.'},
+ {id:'chords',c:'music',t:'Аккорды',s:'Весёлые и грустные',ic:'🎹',bg:'#ffd84d',u:WW+'musiclab.chromeexperiments.com/Chords/',k:'web',h:'Нажимай на клавиши. Мажор звучит весело, минор — грустно. Слышишь разницу?'},
+ {id:'arith',c:'sci',t:'Арифметика на время',s:'Таблица умножения',ic:'✖️',bg:'#3d8bff',u:WW+'phet.colorado.edu/sims/html/arithmetic/latest/arithmetic_all.html?locale=ru',k:'web',h:'Заполняй таблицу умножения, сложения или деления. Чем быстрее, тем больше звёзд.'},
+ {id:'fraction',c:'sci',t:'Дроби',s:'Собери дробь',ic:'🍕',bg:'#ff8a3d',u:WW+'phet.colorado.edu/sims/html/build-a-fraction/latest/build-a-fraction_all.html?locale=ru',k:'web',h:'Собери из кусочков нужную часть: половину, треть, четверть.'},
+ {id:'area',c:'sci',t:'Строим площадь',s:'Клеточки и фигуры',ic:'📐',bg:'#1fb36b',u:WW+'phet.colorado.edu/sims/html/area-builder/latest/area-builder_all.html?locale=ru',k:'web',h:'Строй фигуры из квадратиков и узнай их площадь и периметр.'},
+ {id:'func',c:'sci',t:'Волшебные машинки',s:'Что делает машинка?',ic:'⚙️',bg:'#7b3dff',u:WW+'phet.colorado.edu/sims/html/function-builder/latest/function-builder_all.html?locale=ru',k:'web',h:'Картинка проходит через машинку и меняется. Угадай, что делает каждая машинка.'},
+ {id:'cannon',c:'sci',t:'Пушка и мишень',s:'Попади в цель',ic:'🎯',bg:'#ff5e5e',u:WW+'phet.colorado.edu/sims/html/projectile-motion/latest/projectile-motion_all.html?locale=ru',k:'web',h:'Меняй угол и скорость, чтобы ядро попало в мишень.'},
+ {id:'skate',c:'sci',t:'Скейт-парк',s:'Энергия на горке',ic:'🛹',bg:'#3ddcff',u:WW+'phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_all.html?locale=ru',k:'web',h:'Построй горку и посмотри, как высоко заедет скейтер.'},
+ {id:'density',c:'sci',t:'Тонет или плавает',s:'Плотность',ic:'🧊',bg:'#3d8bff',u:WW+'phet.colorado.edu/sims/html/density/latest/density_all.html?locale=ru',k:'web',h:'Опускай кубики в воду. Почему одни тонут, а другие плавают?'},
+ {id:'plinko',c:'sci',t:'Шарики-лесенка',s:'Куда упадёт шарик',ic:'🎰',bg:'#ffd84d',u:WW+'phet.colorado.edu/sims/html/plinko-probability/latest/plinko-probability_all.html?locale=ru',k:'web',h:'Бросай шарики и смотри, куда они падают чаще. Это вероятность!'}
 ];
-var ARC=[['all','Все'],['think','Подумать'],['code','Программировать'],['skill','Ловкость'],['chess','Шахматы'],['music','Музыка'],['sci','Опыты']];
+var ARC=[['duo','👭 Вдвоём за одним экраном','Одна играет мышкой, другая клавиатурой. На планшете — каждая на своей половине. С кружочком 🌍 можно и через интернет.'],['think','🧩 Головоломки',''],['skill','⚡ Ловкость',''],['code','🤖 Программирование',''],['music','🎵 Музыка',''],['sci','🔬 Наука и опыты','']];
 function arX(){S.ar=S.ar||{};S.ar.best=S.ar.best||{};S.ar.last=S.ar.last||{};return S.ar}
 function arMine(){try{return typeof studioGames==='function'?(studioGames()||[]):[]}catch(e){return []}}
-function arCard(g){var st=arX().best[g.id];return '<button class="ar-c" data-arp="'+g.id+'"><span class="ar-i" style="background:'+g.bg+'">'+g.ic+'</span><span class="ar-t"><b>'+esc(g.t)+'</b><small>'+esc(st?'Рекорд: '+st:g.s)+'</small></span>'+(g.k==='own'?'<span class="ar-n">наша</span>':'')+'</button>'}
+function arCard(g){var st=arX().best[g.id];return '<button class="ar-c" data-arp="'+g.id+'"><span class="ar-i" style="background:'+g.bg+'">'+g.ic+'</span><span class="ar-t"><b>'+esc(g.t)+'</b><small>'+esc(st?'Рекорд: '+st:g.s)+'</small></span>'+(g.net?'<span class="ar-n">🌍</span>':'')+'</button>'}
 function arMineCard(g,i){return '<button class="ar-c" data-arm="'+i+'"><span class="ar-i" style="background:'+(g.bg&&/^#|^rgb|^linear/.test(g.bg)?g.bg:'#ffe1ea')+'">'+(g.thumb?'<img src="'+g.thumb+'" alt="">':esc(g.hero||'🎮'))+'</span><span class="ar-t"><b>'+esc(g.title||'Моя игра')+'</b><small>Сделала сама</small></span></button>'}
 function arcadeView(){arX();
  if(AR.open){var g=ARG.find(function(x){return x.id===AR.open});if(g)return shell('<div class="ar-pw"><div class="ar-bar"><button class="ar-bk" data-arx="1">← Все игры</button><b>'+g.ic+' '+esc(g.t)+'</b><span class="ar-h">'+esc(g.h)+'</span><button class="ar-fs" data-arfs="1" title="На весь экран">⛶</button></div><div class="ar-fr" id="arfr"><iframe src="'+g.u+'" title="'+esc(g.t)+'" allow="autoplay; fullscreen; microphone" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms"></iframe></div><p class="ar-tab">Игра не открылась? <a href="'+g.u+'" target="_blank" rel="noopener">Открыть в новой вкладке</a></p></div>','arcade')}
- var mine=arMine(),L=ARG.filter(function(g){return AR.cat==='all'||g.c===AR.cat});
- var head='<section class="gph"><div><h1>Игротека</h1><p>Игры, где надо подумать: головоломки, программирование, ловкость, музыка и опыты. Без рекламы и чатов.</p></div><span class="gi">'+thumb('games')+'</span></section>';
- var my='<section class="shelf"><div class="shh"><h2>Сделала сама</h2><em>'+(mine.length?mine.length+' '+plural(mine.length,'игра','игры','игр'):'')+'</em><span class="sp"></span><button class="more" data-go="studio" data-tab="games">Сделать новую →</button></div>'
+ var mine=arMine();
+ var head='<section class="gph"><div><h1>Игротека</h1><p>Игры, где надо подумать: вдвоём, головоломки, ловкость, программирование, музыка и опыты. Без рекламы и чатов.</p></div><span class="gi">'+thumb('games')+'</span></section>';
+ var nav='<nav class="ar-nav">'+ARC.map(function(c){return '<button data-arj="'+c[0]+'">'+c[1]+'</button>'}).join('')+'<button data-arj="mine">⭐ Сделала сама</button></nav>';
+ var my='<section class="shelf" id="ar-s-mine"><div class="shh"><h2>⭐ Сделала сама</h2><em>'+(mine.length?mine.length+' '+plural(mine.length,'игра','игры','игр'):'')+'</em><span class="sp"></span><button class="more" data-go="studio" data-tab="games">Сделать новую →</button><button class="more" data-go="howto">Как это сделано →</button></div>'
   +(mine.length?'<div class="ar-g">'+mine.map(arMineCard).join('')+'</div>':'<p class="wempty">Здесь будут твои игры из Студии игродела. Сделай первую, и в неё можно будет играть с подружками!</p>')+'</section>';
- var chips='<div class="ar-ch">'+ARC.map(function(c){return '<button class="chip'+(AR.cat===c[0]?' on':'')+'" data-arc="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div>';
- return shell('<div class="h3w">'+head+my+'<section class="shelf"><div class="shh"><h2>Хорошие игры</h2><em>'+L.length+'</em><span class="sp"></span><button class="more" data-go="howto">Как это сделано →</button></div>'+chips+'<div class="ar-g">'+L.map(arCard).join('')+'</div></section></div>','arcade')}
+ var shelves=ARC.map(function(c){var L=ARG.filter(function(g){return g.c===c[0]});if(!L.length)return '';return '<section class="shelf'+(c[0]==='duo'?' ar-duo':'')+'" id="ar-s-'+c[0]+'"><div class="shh"><h2>'+c[1]+'</h2><em>'+L.length+'</em></div>'+(c[2]?'<p class="ar-note">'+c[2]+'</p>':'')+'<div class="ar-g">'+L.map(arCard).join('')+'</div></section>'}).join('');
+ return shell('<div class="h3w">'+head+nav+shelves.split('<section').slice(0,2).join('<section')+my+shelves.split('<section').slice(2).map(function(x){return '<section'+x}).join('')+'</div>','arcade')}
 function arClick(d){
  if(d.arp){var g=ARG.find(function(x){return x.id===d.arp});if(!g)return true;arX().last[g.id]=today;save();if(g.tab){window.open(g.u,'_blank','noopener');return true}AR.open=g.id;render();scrollTo(0,0);return true}
  if(d.arx){AR.open=null;render();return true}
- if(d.arc){AR.cat=d.arc;render();return true}
+ if(d.arj){var t=document.getElementById('ar-s-'+d.arj);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return true}
  if(d.arm!==undefined){var m=arMine()[+d.arm];if(m&&m.play)m.play();return true}
  if(d.arfs){var f=document.getElementById('arfr');if(f&&f.requestFullscreen)f.requestFullscreen().catch(function(){});return true}
  return false}
@@ -110,3 +137,6 @@ function hwClick(d){
 XV.howto=howtoView;V2G.howto='create';
 (function(){var _x=x2Click;x2Click=function(d){return hwClick(d)||_x(d)}})();
 if(!SHELF.create.some(function(t){return t[3]==='howto'}))SHELF.create.splice(5,0,['games','Как это сделано','Разбираем игры по правилам','howto','']);
+
+/* игры на двоих через интернет («Вместе») */
+setTimeout(function(){try{ARG.forEach(function(g){if(g.net)lvRegisterGame(g.id,g.ic,g.t,g.u)})}catch(e){}},0);

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Дорожки</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#fff7f2;font-family:Manrope,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px}
+canvas{display:block;border-radius:20px;background:#1b1036;touch-action:none}
+.k{color:#6b6280;font-size:13px;font-weight:700;text-align:center}
+</style></head><body>
+<div class="w"><div class="duo-bar" id="duo-bar"></div><canvas id="c"></canvas><div class="k" id="k">Розовая — клавиши W A S D. Фиолетовая — мышка (дорожка едет туда, куда показываешь) или стрелки. На планшете — проводи пальцем на своей половине.</div></div>
+<script src="duo.js"></script>
+<script>
+var cv=document.getElementById('c'),x=cv.getContext('2d'),CW=48,CH=30,CS,G,S,run=false,wins=[0,0],TO=3,tick=0,mouse=null,round=0,msg='';
+var DR={U:[0,-1],D:[0,1],L:[-1,0],R:[1,0]},OPP={U:'D',D:'U',L:'R',R:'L'};
+function size(){CS=Math.floor(Math.min((innerWidth-16)/CW,(innerHeight-100)/CH));cv.width=CW*CS;cv.height=CH*CS}
+function newRound(){G=[];for(var y=0;y<CH;y++)G.push(new Array(CW).fill(-1));S=[{x:6,y:CH>>1,d:'R',q:[],alive:true},{x:CW-7,y:CH>>1,d:'L',q:[],alive:true}];S.forEach(function(s,i){G[s.y][s.x]=i});tick=-45;round++;msg=''}
+function start(){wins=[0,0];round=0;newRound();run=true}
+function turn(i,d){var s=S[i];var last=s.q.length?s.q[s.q.length-1]:s.d;if(d===last||d===OPP[last])return;if(s.q.length<2)s.q.push(d)}
+addEventListener('keydown',function(e){var k=e.key.toLowerCase(),m={w:'U','ц':'U',s:'D','ы':'D',a:'L','ф':'L',d:'R','в':'R'}[k],n={arrowup:'U',arrowdown:'D',arrowleft:'L',arrowright:'R'}[k];if(n)e.preventDefault();if(!run)return;if(m)turn(0,m);if(n)turn(DUO.mode==='ai'?0:1,n)});
+cv.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=cv.getBoundingClientRect();mouse=[(e.clientX-r.left)/r.width*CW,(e.clientY-r.top)/r.height*CH]});
+var sw={};cv.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;sw[e.pointerId]=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',function(e){var a=sw[e.pointerId];delete sw[e.pointerId];if(!a)return;var dx=e.clientX-a[0],dy=e.clientY-a[1];if(Math.max(Math.abs(dx),Math.abs(dy))<15)return;var r=cv.getBoundingClientRect(),i=(a[0]-r.left)<r.width/2?0:1;if(DUO.mode==='ai')i=0;turn(i,Math.abs(dx)>Math.abs(dy)?(dx<0?'L':'R'):(dy<0?'U':'D'))});
+function mouseSteer(){if(!mouse||DUO.mode!=='hot')return;var s=S[1],dx=mouse[0]-(s.x+.5),dy=mouse[1]-(s.y+.5);if(Math.abs(dx)<1&&Math.abs(dy)<1)return;var want=Math.abs(dx)>Math.abs(dy)?(dx<0?'L':'R'):(dy<0?'U':'D');var cur=s.q.length?s.q[s.q.length-1]:s.d;if(want===OPP[cur])want=Math.abs(dx)>Math.abs(dy)?(dy<0?'U':'D'):(dx<0?'L':'R');turn(1,want)}
+function free(x0,y0){return x0>=0&&y0>=0&&x0<CW&&y0<CH&&G[y0][x0]<0}
+function room(x0,y0,lim){if(!free(x0,y0))return 0;var seen={},q=[[x0,y0]],n=0;seen[x0+','+y0]=1;while(q.length&&n<lim){var c=q.shift();n++;for(var k in DR){var nx=c[0]+DR[k][0],ny=c[1]+DR[k][1],key=nx+','+ny;if(!seen[key]&&free(nx,ny)){seen[key]=1;q.push([nx,ny])}}}return n}
+function ai(){var s=S[1],best=s.d,bs=-1;for(var k in DR){if(k===OPP[s.d])continue;var nx=s.x+DR[k][0],ny=s.y+DR[k][1],v=room(nx,ny,DUO.lvl?300:40)+(k===s.d?2:0)+(DUO.lvl?0:Math.random()*10);if(v>bs){bs=v;best=k}}s.q=[best]}
+function step(){if(!run||DUO.over||!DUO.mode)return;tick++;if(tick<0||tick%3)return;mouseSteer();if(DUO.mode==='ai')ai();
+ var nxt=S.map(function(s){if(s.q.length)s.d=s.q.shift();return [s.x+DR[s.d][0],s.y+DR[s.d][1]]});
+ var dead=nxt.map(function(p){return !free(p[0],p[1])});if(nxt[0][0]===nxt[1][0]&&nxt[0][1]===nxt[1][1])dead=[true,true];
+ if(dead[0]||dead[1]){var w=dead[0]&&dead[1]?-1:dead[0]?1:0;DUO.beep(200,.2);if(w>=0)wins[w]++;msg=w<0?'Столкнулись!':(DUO.names[w]+': +1');
+  if(w>=0&&wins[w]>=TO){run=false;draw();DUO.end(w);return}run=false;setTimeout(function(){if(DUO.over||!DUO.mode)return;newRound();run=true},1100);return}
+ S.forEach(function(s,i){s.x=nxt[i][0];s.y=nxt[i][1];G[s.y][s.x]=i})}
+function draw(){x.clearRect(0,0,cv.width,cv.height);x.fillStyle='rgba(255,255,255,.04)';for(var y=0;y<CH;y++)for(var xx=(y%2);xx<CW;xx+=2)x.fillRect(xx*CS,y*CS,CS,CS);
+ if(G)for(y=0;y<CH;y++)for(xx=0;xx<CW;xx++){var v=G[y][xx];if(v>=0){x.fillStyle=DUO.col[v];x.fillRect(xx*CS+1,y*CS+1,CS-2,CS-2)}}
+ if(S)S.forEach(function(s,i){x.fillStyle='#fff';x.beginPath();x.arc(s.x*CS+CS/2,s.y*CS+CS/2,CS*.35,0,7);x.fill()});
+ x.font='800 '+Math.round(CS*1.6)+'px Manrope,sans-serif';x.textAlign='center';x.fillStyle=DUO.col[0];x.fillText(wins[0],CW*CS*.3,CS*2.2);x.fillStyle=DUO.col[1];x.fillText(wins[1],CW*CS*.7,CS*2.2);
+ if(msg||tick<0&&run){x.fillStyle='#fff';x.font='800 '+Math.round(CS*2)+'px Manrope,sans-serif';x.fillText(msg||'Приготовились…',CW*CS/2,CH*CS/2)}}
+function loop(){step();draw();requestAnimationFrame(loop)}
+addEventListener('resize',size);size();
+DUO.init({id:'trails',title:'Дорожки',rules:'Каждая оставляет за собой цветную дорожку. Врежешься в стену или в дорожку — раунд проигран. Заставь соперницу врезаться первой! Играем до '+TO+' побед.',ai:true,net:false,start:start,apply:function(){},aiMove:function(){return null},result:function(){return 'Раунды '+wins[0]+' : '+wins[1]}});
+loop();
+</script></body></html>

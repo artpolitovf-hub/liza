@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Теннис на двоих</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#fff7f2;font-family:Manrope,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px}
+canvas{display:block;border-radius:24px;background:#241a3d;touch-action:none}
+.k{color:#6b6280;font-size:13px;font-weight:700;text-align:center}
+</style></head><body>
+<div class="w"><div class="duo-bar" id="duo-bar"></div><canvas id="c"></canvas><div class="k">Левая ракетка — клавиши W и S, правая — мышка или стрелки ↑ ↓. На планшете каждая водит пальцем по своей половине.</div></div>
+<script src="duo.js"></script>
+<script>
+var cv=document.getElementById('c'),x=cv.getContext('2d'),W,H,PH,PW,BR,GOAL=7,run=false,P=[0,0],sc=[0,0],ball,keys={},ptr={},serve=0,hits=0;
+function size(){var w=innerWidth-16,h=innerHeight-80,s=Math.min(w/16,h/10);W=Math.round(s*16);H=Math.round(s*10);cv.width=W;cv.height=H;PH=H*.2;PW=W*.018;BR=W*.013;P=[H/2,H/2]}
+function newBall(to){hits=0;var a=(Math.random()*.6-.3),sp=W*.006;ball={x:W/2,y:H/2,vx:(to===0?-1:1)*sp*Math.cos(a),vy:sp*Math.sin(a),wait:40}}
+function start(){sc=[0,0];P=[H/2,H/2];newBall(Math.random()<.5?0:1);run=true}
+addEventListener('keydown',function(e){keys[e.key.toLowerCase()]=1;if(/^arrow/i.test(e.key))e.preventDefault()});addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=0});
+cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);pm(e)});cv.addEventListener('pointermove',pm);cv.addEventListener('pointerup',function(e){delete ptr[e.pointerId]});
+function pm(e){var r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width,py=(e.clientY-r.top)*H/r.height;var i;if(e.pointerType==='mouse')i=DUO.mode==='ai'?0:1;else{i=ptr[e.pointerId];if(i==null)i=ptr[e.pointerId]=px<W/2?0:1}if(i===1&&DUO.mode==='ai')return;P[i]=py}
+function clamp(i){P[i]=Math.max(PH/2,Math.min(H-PH/2,P[i]))}
+function step(){if(!run||DUO.over||!DUO.mode)return;var sp=H*.018;
+ if(keys.w||keys['ц'])P[0]-=sp;if(keys.s||keys['ы'])P[0]+=sp;
+ if(DUO.mode==='ai'){if(keys.arrowup)P[0]-=sp;if(keys.arrowdown)P[0]+=sp;var t=ball.vx>0?ball.y:H/2,lim=H*(DUO.lvl?.016:.009);P[1]+=Math.max(-lim,Math.min(lim,t-P[1]))}else{if(keys.arrowup)P[1]-=sp;if(keys.arrowdown)P[1]+=sp}
+ clamp(0);clamp(1);
+ if(ball.wait>0){ball.wait--;return}
+ ball.x+=ball.vx;ball.y+=ball.vy;if(ball.y<BR){ball.y=BR;ball.vy=-ball.vy;DUO.beep(300,.03)}if(ball.y>H-BR){ball.y=H-BR;ball.vy=-ball.vy;DUO.beep(300,.03)}
+ var px0=W*.04,px1=W-W*.04;
+ if(ball.vx<0&&ball.x-BR<px0+PW&&ball.x>px0-PW&&Math.abs(ball.y-P[0])<PH/2+BR)hit(0,px0+PW+BR);
+ if(ball.vx>0&&ball.x+BR>px1-PW&&ball.x<px1+PW&&Math.abs(ball.y-P[1])<PH/2+BR)hit(1,px1-PW-BR);
+ if(ball.x<0)point(1);if(ball.x>W)point(0)}
+function hit(i,nx){var off=(ball.y-P[i])/(PH/2),sp=Math.min(W*.016,Math.hypot(ball.vx,ball.vy)*1.06),a=off*1.0;ball.vx=(i===0?1:-1)*sp*Math.cos(a);ball.vy=sp*Math.sin(a);ball.x=nx;hits++;DUO.beep(520+hits*10,.04)}
+function point(p){sc[p]++;DUO.beep(880,.15);if(sc[p]>=GOAL){run=false;DUO.end(p);return}newBall(1-p)}
+function draw(){x.clearRect(0,0,W,H);x.setLineDash([H*.03,H*.03]);x.strokeStyle='rgba(255,255,255,.2)';x.lineWidth=4;x.beginPath();x.moveTo(W/2,0);x.lineTo(W/2,H);x.stroke();x.setLineDash([]);
+ x.font='800 '+Math.round(H*.16)+'px Manrope,sans-serif';x.textAlign='center';x.fillStyle='rgba(255,255,255,.18)';x.fillText(sc[0],W*.38,H*.2);x.fillText(sc[1],W*.62,H*.2);
+ var px=[W*.04,W-W*.04];for(var i=0;i<2;i++){x.fillStyle=DUO.col[i];x.beginPath();x.roundRect(px[i]-PW,P[i]-PH/2,PW*2,PH,PW);x.fill()}
+ if(ball){x.fillStyle='#ffd84d';x.beginPath();x.arc(ball.x,ball.y,BR,0,7);x.fill()}}
+function loop(){step();draw();requestAnimationFrame(loop)}
+addEventListener('resize',size);size();newBall(0);
+DUO.init({id:'pong',title:'Теннис на двоих',rules:'Отбивай мячик ракеткой. Если ударить краем ракетки, мяч полетит наискосок. Кто первым наберёт '+GOAL+' очков, тот победил.',ai:true,net:false,start:start,apply:function(){},aiMove:function(){return null},result:function(){return 'Счёт '+sc[0]+' : '+sc[1]}});
+loop();
+</script></body></html>
