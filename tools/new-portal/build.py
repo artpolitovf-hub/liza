@@ -154,4 +154,6 @@ s=rep(s,"const plural=(n,a,b,c)=>",open('genie2.js',encoding='utf-8').read()+"\n
 s=rep(s,"${pv2Top()}","${pv2Top()}${gnParent()}")
 g2c=open('genie2.css',encoding='utf-8').read()
 i=s.index('</style>');s=s[:i]+g2c+s[i:]
+# кабинет взрослого/подружки на устройстве Лизы не пишет в её localStorage
+s=rep(s,"const save=()=>{try{localStorage.setItem('liza',JSON.stringify(S))}","const save=()=>{try{localStorage.setItem(window.FRM?'liza-member':'liza',JSON.stringify(S))}")
 open(sys.argv[2],'w',encoding='utf-8').write(s)
