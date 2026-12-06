@@ -1,7 +1,7 @@
 /* Общее меню перед игрой: GM.menu({ic,t,sub,set:[{lb,a,v,it:[[знач,'текст']]}],modes:[{go,k,ic,t,d}],help,extra,h}) возвращает HTML.
    Кнопки используют те же data-атрибуты, что и раньше, поэтому обработчики игр не меняются. */
 var GM={theme:function(acc,g1,g2){var s=document.documentElement.style;s.setProperty('--acc',acc);s.setProperty('--g1',g1||acc);s.setProperty('--g2',g2||acc)},
- menu:function(o){var h='<div class="gm-hd"><div class="gm-ic">'+o.ic+'</div><div><h1>'+o.t+'</h1>'+(o.sub?'<div class="gm-sub">'+o.sub+'</div>':'')+'</div></div>';
+ menu:function(o){var h='<div class="gm-hd"><div class="gm-ic">'+o.ic+'</div><div><h1>'+o.t+'</h1>'+(o.sub?'<div class="gm-sub">'+o.sub+'</div>':'')+'</div><button class="gm-say" data-gmsay="1" title="Звёздик расскажет">🔊</button></div>';
   if(o.set&&o.set.length)h+='<div class="gm-set">'+o.set.map(function(s){return '<div class="gm-row"><div class="gm-lb">'+s.lb+'</div><div class="gm-seg">'+s.it.map(function(i){return '<button class="ch'+(String(i[0])===String(s.v)?' on':'')+'" data-'+s.a+'="'+i[0]+'">'+i[1]+'</button>'}).join('')+'</div></div>'}).join('')+'</div>';
   if(o.modes&&o.modes.length)h+='<div class="gm-h">'+(o.h||'Как играем?')+'</div><div class="gm-modes">'+o.modes.map(function(m){return '<button class="gm-mode gm-'+(m.k||'ai')+'" data-go="'+m.go+'"><span class="gm-pic">'+m.ic+'</span><b>'+m.t+'</b>'+(m.d?'<small>'+m.d+'</small>':'')+'</button>'}).join('')+'</div>';
   var xr=GM.skinRow?GM.skinRow()+GM.fieldRow():'';if(xr)h=h.replace(/<div class="gm-h">|$/,function(m){return (h.indexOf('gm-set')>=0?'':'')+'<div class="gm-set gm-me">'+xr+'</div>'+m});
@@ -23,10 +23,6 @@ GM.award=function(g,n,ev,once){try{if(GM.P())parent.postMessage({ar:'stars',game
 GM.end=function(g,w){var m=window.MODE,d=+window.dif||0,n=0,ev='';
  if(m==='ai'){if(w===0){n=[1,2,3][d]||1;ev='ai'+d}else ev='ail'}else if(m==='net'){n=2;ev='net'}else if(m){n=1;ev='duo'}
  GM.award(g,n,ev)};
-addEventListener('message',function(e){var m=e.data;if(!m||m.ar!=='got')return;
- if(m.n>0)GM.toast('<b>+'+m.n+' ⭐</b> в копилку'+(m.st?' · всего '+m.st:''));
- (m.badges||[]).forEach(function(b,i){setTimeout(function(){GM.toast('<span class="gm-bd">'+b[0]+'</span> Новый значок: <b>'+b[1]+'</b>')},900+i*1400)});
- if(m.cap)GM.toast('На сегодня звёзды в этой игре кончились. Попробуй другую игру!')});
 /* свой цвет игрока: меняет PC[0] */
 GM.near=function(a,b){function h(c){c=c.replace('#','');return [0,2,4].map(function(i){return parseInt(c.substr(i,2),16)})}try{var x=h(a),y=h(b);return Math.abs(x[0]-y[0])+Math.abs(x[1]-y[1])+Math.abs(x[2]-y[2])<170}catch(e){return false}};
 GM.skin=function(){var PC=window.PC;if(!PC||GM.noSkin)return;if(!GM.pc)GM.pc=PC.slice();var c=GM.W().skin||'';PC[0]=c||GM.pc[0];PC[1]=GM.pc[1];
@@ -43,3 +39,37 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  if(b.dataset.gmskin!=null){GM.saveW('skin',b.dataset.gmskin);GM.skin()}
  else{var g=GM.fg,W=GM.W(),fl=Object.assign({},W.fld||{});fl[g]=+b.dataset.gmfld;GM.saveW('fld',fl);var F=GM.FL[g];if(F&&F.f)F.f(F.l[+b.dataset.gmfld].v)}},true);
 document.addEventListener('DOMContentLoaded',function(){GM.skin()});
+/* ---------- Звёздик: талисман-проводник, говорит голосом (Лизе меньше читать) ---------- */
+GM.STAR='<svg class="gm-st" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="gmsg" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff6b8"/><stop offset=".6" stop-color="#ffd23f"/><stop offset="1" stop-color="#f5a300"/></radialGradient></defs>'
+ +'<path d="M50 6c3 0 5 2 6.5 5l9 18 20 3c6 1 8 8 3.5 12L74 58l3.5 20c1 6-5 10-10.5 7L50 75.5 33 85c-5.5 3-11.5-1-10.5-7L26 58 11 44c-4.5-4-2.5-11 3.5-12l20-3 9-18C45 8 47 6 50 6z" fill="url(#gmsg)" stroke="#e39500" stroke-width="2.5" stroke-linejoin="round"/>'
+ +'<g class="gm-eye"><ellipse cx="40" cy="47" rx="4.2" ry="5.6" fill="#2b1d3d"/><ellipse cx="60" cy="47" rx="4.2" ry="5.6" fill="#2b1d3d"/><circle cx="41.5" cy="45" r="1.6" fill="#fff"/><circle cx="61.5" cy="45" r="1.6" fill="#fff"/></g>'
+ +'<ellipse cx="32" cy="57" rx="5" ry="3" fill="#ff8fb1" opacity=".7"/><ellipse cx="68" cy="57" rx="5" ry="3" fill="#ff8fb1" opacity=".7"/>'
+ +'<path class="gm-mo" d="M43 58q7 7 14 0" fill="#c2185b" stroke="#2b1d3d" stroke-width="2.2" stroke-linecap="round"/></svg>';
+GM.V=function(){try{return localStorage.getItem('ar-voice')!=='0'}catch(e){return true}};
+GM.pal=function(){if(GM.pe)return GM.pe;var d=document.createElement('div');d.className='gm-pal';d.innerHTML='<div class="gm-bub"></div>'+GM.STAR;document.body.appendChild(d);
+ d.onclick=function(e){e.stopPropagation();if(GM.lastS)GM.speak(GM.lastS)};GM.pe=d;return d};
+GM.clean=function(t){return String(t).replace(/<[^>]+>/g,' ').replace(/[\u{1F000}-\u{1FAFF}☀-➿️‍⭐]/gu,'').replace(/\s+/g,' ').trim()};
+GM.say=function(html,speech,ms){var d=GM.pal();d.querySelector('.gm-bub').innerHTML=html;d.classList.add('on');GM.lastS=speech||GM.clean(html);clearTimeout(GM.st);
+ GM.st=setTimeout(function(){d.classList.remove('on')},ms||Math.max(3800,GM.lastS.length*75));if(GM.V())GM.speak(GM.lastS)};
+GM.voice=null;GM.pickV=function(){try{var v=speechSynthesis.getVoices().filter(function(x){return /^ru/i.test(x.lang)});GM.voice=v.filter(function(x){return /Google/i.test(x.name)})[0]||v.filter(function(x){return /Milena|Irina|Svetlana|Dariya|female/i.test(x.name)})[0]||v[0]||null}catch(e){}};
+try{GM.pickV();speechSynthesis.onvoiceschanged=GM.pickV}catch(e){}
+GM.speak=function(t){try{if(!window.speechSynthesis)return;var s=speechSynthesis;s.cancel();var u=new SpeechSynthesisUtterance(GM.clean(t));u.lang='ru-RU';if(GM.voice)u.voice=GM.voice;u.rate=1.02;u.pitch=1.35;
+ var p=GM.pe;if(p)p.classList.add('talk');u.onend=u.onerror=function(){if(p)p.classList.remove('talk')};s.speak(u)}catch(e){}};
+GM.stars=function(n){return n===1?'звезда':n>1&&n<5?'звезды':'звёзд'};
+/* реплики на конец игры: GM.end кладёт фразу, ответ портала добавляет звёзды */
+GM.endSay=function(m,w){var L=m==='ai'?(w===0?['Ура! Ты победила!','Победа! Вот это ход!','Здорово! Компьютер повержен!']:w<0?['Ничья! Почти получилось.']:['Компьютер сегодня сильный. Попробуй ещё раз!','Ничего, в следующий раз получится!']):['Здорово поиграли вместе!','Отличная игра!'];
+ GM.pend=L[Math.floor(Math.random()*L.length)];clearTimeout(GM.pt);GM.pt=setTimeout(function(){if(GM.pend){GM.say(GM.pend);GM.pend=null}},700)};
+(function(){var e0=GM.end;GM.end=function(g,w){GM.endSay(window.MODE,w);e0(g,w)}})();
+addEventListener('message',function(e){var m=e.data;if(!m||m.ar!=='got')return;var t=GM.pend||'',n=m.n|0;GM.pend=null;clearTimeout(GM.pt);
+ if(n>0)t+=(t?' ':'')+'<b>+'+n+' ⭐</b> в копилку!';var sp=GM.clean(t.replace('<b>+'+n+' ⭐</b>','Плюс '+n+' '+GM.stars(n)));
+ (m.badges||[]).forEach(function(b){t+='<br><span class="gm-bd">'+b[0]+'</span> Новый значок: <b>'+b[1]+'</b>!';sp+=' И новый значок: '+b[1]+'!'});
+ if(m.cap&&!n)t+=(t?'<br>':'')+'На сегодня звёзды в этой игре кончились. Попробуй другую!';
+ if(t)GM.say(t,m.cap&&!n?GM.clean(t):sp)});
+/* «Как играть» и режимы голосом: кнопка 🔊 в меню, подсказка при наведении мышкой */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-gmsay]');if(!b)return;e.stopPropagation();e.preventDefault();var c=b.closest('.card');
+ var t=c?[].map.call(c.querySelectorAll('.gm-hd h1,.gm-sub'),function(x){return x.textContent}).join('. '):'';var h=c&&c.querySelector('.gm-help .hint');GM.say(GM.HELLO||'Привет! Я Звёздик.',GM.clean(t+'. '+(h?h.textContent:'')))},true);
+document.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse'||!GM.V())return;var b=e.target.closest&&e.target.closest('.gm-mode');if(!b||b===GM.hov)return;GM.hov=b;clearTimeout(GM.ht);
+ GM.ht=setTimeout(function(){if(GM.hov===b&&navigator.userActivation&&navigator.userActivation.hasBeenActive)GM.speak(b.textContent)},350)});
+document.addEventListener('pointerout',function(e){if(GM.hov&&!(e.relatedTarget&&GM.hov.contains(e.relatedTarget)))GM.hov=null});
+/* истории: GM.story(key,i,text) — говорит один раз за открытие игры */
+GM.told={};GM.story=function(k,t){if(GM.told[k]||!t)return;GM.told[k]=1;GM.sq=k;var n=0;function w(){if(GM.sq!==k)return;if(document.querySelector('#gmov:not([hidden]),#ov:not([hidden])')&&n++<240){setTimeout(w,500);return}setTimeout(function(){if(GM.sq===k)GM.say(t)},350)}setTimeout(w,60)};

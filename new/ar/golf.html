@@ -130,7 +130,8 @@ function names(){return MODE==='solo'?['Ты']:MODE==='ai'?['Ты','Компью
 function startMatch(m,one){MODE=m;NP=m==='solo'?1:2;practice=one==null?-1:one;HL=practice>=0?[practice]:HOLES.slice(0,NH).map(function(h,i){return i});card=[];for(var p=0;p<NP;p++)card.push([]);hi=0;
  document.getElementById('ov').hidden=true;layout();startHole();
  if(m==='net'&&NET.side===0){NET.mid=Date.now()%100000;netSend({t:'start',m:NET.mid,dif:dif,nh:NH})}}
-function startHole(){H=HOLES[HL[hi]];buildWalls();DF=null;BG=null;order=[];for(var k=0;k<NP;k++)order.push((hi+k)%NP);done=[];cur=order[0];parts=[];beginTurn(true)}
+var GSTO=['Звёздик ведёт тебя в Волшебный парк! Первая лунка простая: потяни назад и отпусти.','Дорожка поворачивает. Ударь в стенку, и мячик отскочит за угол!','Грибная поляна! Грибки отталкивают мячик, целься между ними.','Осторожно, речка! Упадёт мячик в воду — штрафной удар. Ищи мостик.','Мельница крутится! Поймай момент между лопастями.','Песочница! Песок тормозит мячик, а горка тянет его вниз.','Горки сдвигают мячик вбок. Целься чуть выше!','Волшебная дверь! Мячик нырнёт в одну и выскочит из другой.','Последняя лунка — лабиринт! Пройди его, и парк спасён!'];
+function startHole(){H=HOLES[HL[hi]];GM.story('h'+HL[hi],GSTO[HL[hi]]||'');buildWalls();DF=null;BG=null;order=[];for(var k=0;k<NP;k++)order.push((hi+k)%NP);done=[];cur=order[0];parts=[];beginTurn(true)}
 function beginTurn(first){strokes=card[cur][hi]||0;ball={x:H.tee[0],y:H.tee[1],vx:0,vy:0,ip:0,sc:1};trail=[];phase='aim';aim=null;kaim=null;aiPlan=null;
  var nm=names();banner={t:NP>1?(MODE==='ai'&&cur===1?'Ход компьютера':MODE==='net'?(cur===NET.side?'Твой удар!':'Бьёт '+nm[cur]):'Бьёт '+nm[cur]):'Лунка '+(hi+1)+' · '+H.n,life:1.4,c:NP>1?PC[cur]:'#fff36b'};
  if(NP>1)SFX.turn();if(MODE==='ai'&&cur===1){pt=1.1;if(!DF)buildDF()}}

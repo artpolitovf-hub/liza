@@ -35,7 +35,8 @@ var LV=[["######", "#   ##", "#.$. #", "#@$  #", "# #  #", "######"], ["#######"
 var QL=new URLSearchParams(location.search).get('lv'),OWN=!!QL;if(OWN){LV=[QL.split('/').map(function(r){return r.replace(/_/g,' ')})]}
 var cv=document.getElementById('c'),x=cv.getContext('2d'),CS=48,L,W,H,walls,goals,boxes,pl,steps,hist,cur=0;
 var done=OWN?{}:JSON.parse(localStorage.getItem('ar-boxes')||'{}');
-function load(i){cur=i;var m=LV[i];H=m.length;W=Math.max.apply(0,m.map(function(r){return r.length}));walls={};goals={};boxes={};hist=[];steps=0;
+var BSTO=['Это склад игрушек. Помоги расставить ящики на кружочки! Толкай их, тянуть нельзя.','Молодец! Тут ящиков больше. Подумай, какой двигать первым.','Ящик в углу уже не вытащить. Застряла — жми «Назад».','Склад становится больше! Ищи свободный проход.','Иногда нужно сначала отодвинуть ящик в сторону, а потом вернуться.','Половина склада уже в порядке! Ты настоящая грузчица.','Узкий коридор. Кто пройдёт первым: ты или ящик?','Хитрый уровень! Попробуй начать с самого дальнего ящика.','Почти всё убрано! Не торопись, думай на шаг вперёд.','Это задачка для мастеров. Ты справишься!','Предпоследний! Звёздик в тебя верит.','Последний, самый трудный склад. Вперёд!'];
+function load(i){cur=i;if(!OWN&&BSTO[i])GM.story('b'+i,'Уровень '+(i+1)+'. '+BSTO[i]);var m=LV[i];H=m.length;W=Math.max.apply(0,m.map(function(r){return r.length}));walls={};goals={};boxes={};hist=[];steps=0;
  m.forEach(function(r,y){for(var x0=0;x0<W;x0++){var ch=r[x0]||' ',k=x0+','+y;if(ch==='#')walls[k]=1;if('.*+'.indexOf(ch)>=0)goals[k]=1;if('$*'.indexOf(ch)>=0)boxes[k]=1;if('@+'.indexOf(ch)>=0)pl=[x0,y]}});
  fit();ui();lvls()}
 function fit(){var mw=Math.min(innerWidth-20,640),mh=innerHeight-(matchMedia('(pointer:coarse)').matches?260:190);CS=Math.max(20,Math.floor(Math.min(mw/W,mh/H)));cv.width=W*CS;cv.height=H*CS;draw()}

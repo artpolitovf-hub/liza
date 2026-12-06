@@ -67,3 +67,16 @@ body>.top button{border:0!important;border-radius:12px!important;min-width:38px!
 .gm-toast.out{opacity:0;transform:translate(-50%,-20px);transition:.45s}
 .gm-toast b{color:#e0a100}.gm-bd{font-size:22px;vertical-align:middle}
 @keyframes gmT{from{transform:translate(-50%,-30px) scale(.8);opacity:0}}
+/* Звёздик */
+.gm-say{position:relative;z-index:2;margin-left:auto;flex:none;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.28);font-size:22px;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.gm-say:hover{background:rgba(255,255,255,.45)}
+.gm-pal{position:fixed;left:10px;bottom:10px;z-index:98;display:flex;align-items:flex-end;gap:6px;flex-direction:row-reverse;justify-content:flex-end;pointer-events:none;transform:translateY(140%);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.gm-pal.on{transform:none;pointer-events:auto;cursor:pointer}
+.gm-st{width:78px;height:78px;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3));animation:gmBob 2.4s ease-in-out infinite}
+.gm-st .gm-eye{transform-origin:50% 47%;animation:gmBl 4s infinite}
+.gm-pal.talk .gm-mo{transform-origin:50% 58%;animation:gmTk .22s infinite alternate}
+.gm-bub{background:#fff;color:#241a3d;border-radius:20px 20px 20px 6px;padding:10px 14px;margin-bottom:46px;max-width:min(330px,70vw);font:700 15px/1.35 Manrope,system-ui,sans-serif;box-shadow:0 10px 28px -8px rgba(36,26,61,.5)}
+.gm-bub b{color:#d48a00}
+@keyframes gmBob{50%{transform:translateY(-6px) rotate(-4deg)}}
+@keyframes gmBl{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes gmTk{to{transform:scaleY(1.7)}}
