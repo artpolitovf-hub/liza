@@ -97,7 +97,7 @@ function bindDraw2(){var f=d2El('d2fg');if(!f)return;var bg=d2El('d2bg'),tmp=d2E
   down=1;last=p;start=p;D2.acc=0;if(!D2.mg)d2Seg(x,p,p)};
  tmp.onpointermove=function(e){if(!down)return;var p=pos(e);if(D2.mg==='line'||D2.mg==='circle'){var t=tmp.getContext('2d');t.clearRect(0,0,960,600);d2Shape(t,start,p,D2.mg);last=p;return}d2Seg(d2Ctx(),last,p);last=p};
  tmp.onpointerup=tmp.onpointercancel=function(){if(!down)return;down=0;if(D2.mg==='line'||D2.mg==='circle'){tmp.getContext('2d').clearRect(0,0,960,600);d2Shape(d2Ctx(),start,last,D2.mg)}d2Keep()}}
-function d2Save(onlyFg,title,done){var c=d2Comp(960,600,onlyFg),png=c.toDataURL('image/png'),th=d2Comp(240,150,onlyFg).toDataURL('image/jpeg',.72),sm=d2Comp(480,300,onlyFg).toDataURL('image/jpeg',.8);
+function d2Save(onlyFg,title,done){var c=d2Comp(960,600,onlyFg),png=c.toDataURL('image/png'),th=onlyFg?d2Comp(240,150,1).toDataURL('image/png'):d2Comp(240,150).toDataURL('image/jpeg',.72),sm=d2Comp(480,300,onlyFg).toDataURL('image/jpeg',.8);
  ST.gal=ST.gal||[];ST.gal.unshift(onlyFg?png:sm);ST.gal=ST.gal.slice(0,12);try{localStorage.setItem('liza-gal',JSON.stringify(ST.gal))}catch(e){}
  if(ONLINE){d2Msg('Сохраняю…');gs('saveArt',png,title,th).then(function(){GL.list=null;galLoad();d2Msg('Сохранено!');if(done)done()}).catch(function(){d2Msg('Не сохранилось, попробуй ещё раз')})}else{d2Msg('Сохранено!');if(done)done()}}
 function d2Click(d){if(view!=='studio')return false;

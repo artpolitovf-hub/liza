@@ -1023,6 +1023,51 @@ body.gtalk .gfull.g2 .garm{animation-duration:1.6s}
 .d2-tlw canvas{width:min(480px,86vw);height:auto;border-radius:16px;background:#fff}.d2-tlw p{margin:0;font-weight:800}
 @media(max-width:1100px){.d2-wrap{grid-template-columns:240px minmax(0,1fr)}.d2-side{grid-column:1/-1}}
 @media(max-width:720px){.d2-wrap{grid-template-columns:minmax(0,1fr)}.d2-mid{order:-1}.d2-tools{display:grid;grid-template-columns:minmax(0,1fr)}.d2-brs{grid-template-columns:repeat(5,minmax(0,1fr))}.d2-mg{grid-template-columns:repeat(5,minmax(0,1fr))}.d2-cols{grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}.d2-side{order:-1}}
+/* Студия игродела 2.0 */
+.gm2{display:flex;flex-direction:column;gap:14px;max-width:1320px}
+.gm2-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border-radius:24px;padding:14px 18px;box-shadow:var(--sh)}
+.gm2-bar h1{margin:0;font:800 24px "Unbounded",sans-serif}.gm2-bar small{color:var(--mute);font-weight:700;font-size:13px}.gm2-bar .sp{flex:1}
+.gm2-types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gm2-types button{border:0;border-radius:22px;background:#fff;box-shadow:var(--sh);padding:10px 12px;display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;color:var(--ink);transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
+.gm2-types button:hover{transform:translateY(-3px)}
+.gm2-types svg{width:56px;height:56px;flex:none;border-radius:16px;background:color-mix(in srgb,var(--tc) 22%,#fff);padding:4px}
+.gm2-types b{display:block;font:800 15px "Unbounded",sans-serif}.gm2-types small{color:var(--mute);font-weight:700;font-size:12.5px}
+.gm2-types button.on{box-shadow:inset 0 0 0 3px var(--tc),var(--sh)}
+.gm2-pre{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.gm2-pre>b{font-weight:800;margin-right:4px}
+.gm2-pre button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:6px 12px;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;display:flex;gap:6px;align-items:center}
+.gm2-pre button.my{border-color:#ffd84d;background:#fff8d6}
+.gm2-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+.gm2-mid{display:flex;flex-direction:column;gap:8px}
+.gm2-cv{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--sh);background:#241a3d}
+.gm2-cv canvas{display:block;width:100%;height:auto;touch-action:none}
+.gm2-cv:fullscreen{display:grid;place-items:center;background:#120d33}.gm2-cv:fullscreen canvas{max-height:100vh;width:auto;max-width:100vw}
+.gm2-q{position:absolute;inset:0;display:grid;place-items:center;background:rgba(36,26,61,.55)}.gm2-q[hidden]{display:none}
+.gm2-qc{background:#fff;border-radius:24px;padding:18px 22px;max-width:90%;text-align:center;display:flex;flex-direction:column;gap:8px;animation:gm2pop .4s cubic-bezier(.3,1.8,.5,1)}
+.gm2-qc b{font:800 14px "Unbounded",sans-serif;color:var(--vio)}.gm2-qc p{margin:0;font:800 clamp(18px,2.4vw,26px) "Manrope",sans-serif}
+.gm2-qc small{color:var(--mute);font-weight:700}
+.gm2-qa{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.gm2-qa button{border:3px solid var(--pink);background:#fff;border-radius:16px;padding:10px 18px;font:800 18px "Manrope",sans-serif;color:var(--ink);cursor:pointer;min-width:90px}
+.gm2-qa button.ok{background:#d9f7e6;border-color:var(--grn)}.gm2-qa button.no{background:#ffe0e8}
+@keyframes gm2pop{from{transform:scale(.7);opacity:0}}
+.gm2-ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gm2-hint{margin:0;color:var(--mute);font-weight:700;font-size:13.5px}
+.gm2-side{background:#fff;border-radius:24px;padding:14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:6px}
+.gm2-side h4{margin:8px 0 2px;font:800 13px "Unbounded",sans-serif}
+.gm2-tabs{display:flex;gap:4px;background:#f4eefb;border-radius:14px;padding:4px}
+.gm2-tabs button{flex:1;border:0;background:none;border-radius:11px;padding:8px 4px;font-weight:800;font-size:13px;color:var(--mute);cursor:pointer}
+.gm2-tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(36,26,61,.1)}
+.gm2-arts{display:flex;flex-wrap:wrap;gap:6px}.gm2-arts button{width:54px;height:54px;border-radius:50%;border:3px solid var(--line);padding:0;overflow:hidden;background:#fff;cursor:pointer}
+.gm2-arts button.on{border-color:var(--lime)}.gm2-arts img{width:100%;height:100%;object-fit:cover}
+.gm2-note{margin:0;color:var(--mute);font-weight:700;font-size:13px;line-height:1.4}
+.gm2-rule{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:16px;background:#f7f3ee;margin-top:6px}
+.gm2-rule>b{font-size:16px}.gm2-w{font:800 12px "Unbounded",sans-serif;color:var(--vio)}
+.gm2-opts{display:flex;flex-wrap:wrap;gap:5px}.gm2-opts button{border:2px solid var(--line);background:#fff;border-radius:11px;padding:6px 9px;font-weight:800;font-size:12.5px;color:var(--ink);cursor:pointer}
+.gm2-opts button.on{background:var(--vio);border-color:var(--vio);color:#fff}
+.gm2-code{background:#241a3d;color:#fff;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.gm2-code b{font:800 13px "Unbounded",sans-serif;color:var(--lime)}.gm2-code p{margin:0;font-size:13px;font-weight:700;line-height:1.4;opacity:.9}
+.gm2-code code{font:700 12.5px ui-monospace,Menlo,monospace;background:rgba(255,255,255,.08);border-radius:8px;padding:6px 8px;overflow-wrap:anywhere;color:#bff0d6}
+@media(max-width:1000px){.gm2-wrap{grid-template-columns:minmax(0,1fr)}.gm2-types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.gm2-types svg{width:44px;height:44px}.gm2-types small{display:none}}
 </style>
 </head>
 <body>
@@ -1533,7 +1578,7 @@ function bindDraw2(){var f=d2El('d2fg');if(!f)return;var bg=d2El('d2bg'),tmp=d2E
   down=1;last=p;start=p;D2.acc=0;if(!D2.mg)d2Seg(x,p,p)};
  tmp.onpointermove=function(e){if(!down)return;var p=pos(e);if(D2.mg==='line'||D2.mg==='circle'){var t=tmp.getContext('2d');t.clearRect(0,0,960,600);d2Shape(t,start,p,D2.mg);last=p;return}d2Seg(d2Ctx(),last,p);last=p};
  tmp.onpointerup=tmp.onpointercancel=function(){if(!down)return;down=0;if(D2.mg==='line'||D2.mg==='circle'){tmp.getContext('2d').clearRect(0,0,960,600);d2Shape(d2Ctx(),start,last,D2.mg)}d2Keep()}}
-function d2Save(onlyFg,title,done){var c=d2Comp(960,600,onlyFg),png=c.toDataURL('image/png'),th=d2Comp(240,150,onlyFg).toDataURL('image/jpeg',.72),sm=d2Comp(480,300,onlyFg).toDataURL('image/jpeg',.8);
+function d2Save(onlyFg,title,done){var c=d2Comp(960,600,onlyFg),png=c.toDataURL('image/png'),th=onlyFg?d2Comp(240,150,1).toDataURL('image/png'):d2Comp(240,150).toDataURL('image/jpeg',.72),sm=d2Comp(480,300,onlyFg).toDataURL('image/jpeg',.8);
  ST.gal=ST.gal||[];ST.gal.unshift(onlyFg?png:sm);ST.gal=ST.gal.slice(0,12);try{localStorage.setItem('liza-gal',JSON.stringify(ST.gal))}catch(e){}
  if(ONLINE){d2Msg('Сохраняю…');gs('saveArt',png,title,th).then(function(){GL.list=null;galLoad();d2Msg('Сохранено!');if(done)done()}).catch(function(){d2Msg('Не сохранилось, попробуй ещё раз')})}else{d2Msg('Сохранено!');if(done)done()}}
 function d2Click(d){if(view!=='studio')return false;
@@ -1560,6 +1605,86 @@ function d2Click(d){if(view!=='studio')return false;
   return true}
  return false}
 var _x2c=x2Click;x2Click=function(d){return d2Click(d)||_x2c(d)};
+
+/* ---------- Студия игродела 2.0 ---------- */
+var GM2={tab:'look',q:null};
+var GM2T=[['catch','Ловилка','лови то, что падает','#ffd84d','<rect x="10" y="40" width="44" height="16" rx="6" fill="#ff8a3d"/><path d="M10 40h44l-4 16H14z" fill="#e0731f"/><circle cx="22" cy="14" r="6" fill="#ff2e6e"/><circle cx="40" cy="22" r="5" fill="#1fb36b"/><path d="M32 4l2.4 5 5.4.6-4 3.6 1.2 5.4-5-2.8-5 2.8 1.2-5.4-4-3.6 5.4-.6z" fill="#fff"/>'],
+ ['maze','Лабиринт','найди выход','#1fb36b','<rect x="6" y="6" width="52" height="52" rx="8" fill="#0d7a48"/><path d="M16 6v30h14M30 18h18v30M16 48h20" stroke="#bff0d6" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="48" cy="50" r="5" fill="#ffd84d"/>'],
+ ['jump','Прыгалка','прыгай через преграды','#3d8bff','<rect x="4" y="50" width="56" height="8" rx="4" fill="#1f5fd6"/><path d="M14 44q8-34 26-30" stroke="#fff" stroke-width="3" stroke-dasharray="4 4" fill="none"/><circle cx="14" cy="42" r="7" fill="#ffd84d"/><path d="M44 50l6-14 6 14z" fill="#ff2e6e"/>'],
+ ['quiz','Викторина','свои вопросы','#ff2e6e','<rect x="8" y="8" width="48" height="34" rx="10" fill="#fff"/><path d="M22 50l6-8h8z" fill="#fff"/><text x="32" y="34" text-anchor="middle" font-size="24" font-weight="800" fill="#ff2e6e" font-family="Unbounded,sans-serif">?</text>']];
+var GM2R={good:[['p1','+1 очко'],['p2','+2 очка'],['grow','+1 и герой растёт']],bad:[['life','минус жизнь'],['score','минус очко'],['none','ничего, просто «ой»']],at:[['0','никогда'],['5','5 очков'],['10','10 очков'],['15','15 очков']],then:[['en','вопрос English'],['math','вопрос по математике'],['rr','вопрос про звук Р'],['win','победа!'],['fast','игра ускоряется']]};
+var GM2EN=[['cat','кошка'],['dog','собака'],['sun','солнце'],['apple','яблоко'],['fish','рыба'],['star','звезда'],['house','дом'],['red','красный'],['blue','синий'],['tree','дерево'],['milk','молоко'],['bird','птица']];
+var GM2RR=['рыба','рак','ракета','корова','гора','роза','тигр','шар','краски','ведро','барабан','сыр'],GM2NR=['кот','мяч','лиса','слон','мама','кукла','луна','сок','дом','шапка','ёжик','пила'];
+function gm2Rules(c){c.rules=c.rules||{good:'p1',bad:'life',at:'10',then:'en'};return c.rules}
+function gm2Arts(){if(typeof ONLINE!=='undefined'&&ONLINE)return (GL.list||[]).filter(function(g){return g.kind==='art'}).map(function(g){return ['g:'+g.id,g.thumb||(GL.th[g.id]!=='…'&&GL.th[g.id])]}).filter(function(a){return a[1]}).slice(0,12);
+ return (ST.gal||[]).map(function(s,i){return ['l:'+i,s]}).slice(0,12)}
+var GM2IMG={};
+function gm2Src(k){var a=gm2Arts().find(function(x){return x[0]===k});return a?a[1]:null}
+function gmHeroDraw(x,c,X,Y){var src=c.heroArt&&gm2Src(c.heroArt),m=/(\d+)px/.exec(x.font),sz=(m?+m[1]:80)*(GM.big||1);
+ if(!src){if(GM.big&&GM.big>1){x.save();x.font=x.font.replace(/\d+px/,Math.round(sz)+'px');x['fillText'](c.hero,X,Y);x.restore()}else x['fillText'](c.hero,X,Y);return}
+ var im=GM2IMG[src];if(!im){im=new Image();im.src=src;GM2IMG[src]=im}
+ var w=sz*1.25,h=sz*1.25,cx=X,cy=Y;if(x.textBaseline==='bottom')cy=Y-h/2;else if(x.textBaseline==='middle')cy=Y;
+ var sc=1;try{var t=x.getTransform();sc=t.a<0?-1:1}catch(e){}
+ x.save();if(sc<0)x.scale(-1,1),cx=-cx;x.beginPath();x.arc(cx,cy,w/2,0,6.28);x.fillStyle='#fff';x.fill();x.lineWidth=5;x.strokeStyle='#ffd84d';x.stroke();x.clip();
+ if(im.complete&&im.naturalWidth){var r=Math.max(w/im.naturalWidth,h/im.naturalHeight);x.drawImage(im,cx-im.naturalWidth*r/2,cy-im.naturalHeight*r/2,im.naturalWidth*r,im.naturalHeight*r)}x.restore()}
+function gmRule(kind,px,py){var c=GM.cfg,R=gm2Rules(c),prev=GM.score;
+ if(kind==='bad'){if(R.bad==='life'){GM.life--;sfx.no();GM.flash=.3}else if(R.bad==='score'){GM.score=Math.max(0,GM.score-1);sfx.no();GM.flash=.2}else{try{sfx.tap()}catch(e){}}}
+ else{GM.score+=R.good==='p2'?2:1;if(R.good==='grow')GM.big=Math.min(1.7,(GM.big||1)+.06);try{sfx.tap()}catch(e){}GM.pop={x:px,y:py,t:.5}}
+ var a=document.getElementById('gsc'),l=document.getElementById('glf');if(a)a.textContent=GM.score;if(l)l.textContent='❤️'.repeat(Math.max(0,GM.life));
+ var at=+R.at;if(at&&Math.floor(prev/at)<Math.floor(GM.score/at)){
+  if(R.then==='win'){GM.t=999;return}
+  if(R.then==='fast'){GM.t+=8;GM.flash=.15;return}
+  gm2Ask(R.then)}}
+function gm2MakeQ(k){var sh=function(a){return a.map(function(v){return [Math.random(),v]}).sort(function(p,q){return p[0]-q[0]}).map(function(v){return v[1]})};
+ if(k==='en'){var w=GM2EN[Math.floor(Math.random()*GM2EN.length)],o=sh(GM2EN.filter(function(z){return z!==w})).slice(0,2).map(function(z){return z[0]}),a=sh([w[0]].concat(o));return {q:'Как по-английски «'+w[1]+'»?',a:a,k:a.indexOf(w[0])}}
+ if(k==='rr'){var r=GM2RR[Math.floor(Math.random()*GM2RR.length)],n=sh(GM2NR).slice(0,2),b=sh([r].concat(n));return {q:'В каком слове есть звук Р?',a:b,k:b.indexOf(r)}}
+ var x1=2+Math.floor(Math.random()*9),x2=1+Math.floor(Math.random()*9),plus=Math.random()<.6||x2>x1,res=plus?x1+x2:x1-x2,opts=sh([res,res+1+Math.floor(Math.random()*2),Math.max(0,res-1-Math.floor(Math.random()*2))].filter(function(v,i,s){return s.indexOf(v)===i}));
+ while(opts.length<3)opts.push(res+opts.length+2);opts=sh(opts);return {q:'Сколько будет '+x1+(plus?' + ':' − ')+x2+'?',a:opts.map(String),k:opts.indexOf(res)}}
+function gm2Ask(k){GM.pz=1;GM2.q=gm2MakeQ(k);var o=document.getElementById('gm2q');if(o){o.innerHTML=gm2QHtml();o.hidden=false}try{speak(GM2.q.q,{kind:'genie'})}catch(e){}}
+function gm2QHtml(){var q=GM2.q;if(!q)return '';return '<div class="gm2-qc"><b>Вопрос Джинна</b><p>'+esc(q.q)+'</p><div class="gm2-qa">'+q.a.map(function(a,i){return '<button data-gq2="'+i+'">'+esc(a)+'</button>'}).join('')+'</div><small>Верный ответ: +3 очка</small></div>'}
+function gm2Answer(i){var q=GM2.q,o=document.getElementById('gm2q');if(!q)return;var ok=i===q.k;
+ if(ok){GM.score+=3;sfx.great();try{speak('Правильно! Плюс три очка!',{kind:'genie'})}catch(e){}}else{sfx.no();try{speak('Правильный ответ: '+q.a[q.k],{kind:'genie'})}catch(e){}}
+ if(o){o.querySelectorAll('[data-gq2]').forEach(function(b,j){b.className=j===q.k?'ok':j===i?'no':'';b.disabled=true})}
+ var a=document.getElementById('gsc');if(a)a.textContent=GM.score;
+ setTimeout(function(){GM2.q=null;GM.pz=0;var o2=document.getElementById('gm2q');if(o2)o2.hidden=true},ok?900:1700)}
+function gm2Pick(k,t){var c=GM.cfg;return '<h4>'+t+'</h4><div class="gpick">'+GPICK[k].map(function(e){return '<button class="'+(c[k]===e&&!(k==='hero'&&c.heroArt)?'on':'')+'" data-gset="'+k+':'+e+'">'+e+'</button>'}).join('')+'</div>'}
+function gm2Look(c){var arts=gm2Arts();
+ return '<h4>Название игры</h4><input id="gname" class="gname" maxlength="30" value="'+esc(c.n||'')+'">'
+ +'<h4>Фон</h4><div class="mgrid sm">'+MBG.map(function(b){return '<button class="mopt '+(c.bg===b[0]?'on':'')+'" data-gset="bg:'+b[0]+'"><span>'+b[2]+'</span>'+b[1]+'</button>'}).join('')+'</div>'
+ +(c.type==='quiz'?'':gm2Pick('hero','Герой')
+ +'<h4>Или мой рисунок</h4>'+(arts.length?'<div class="gm2-arts">'+arts.map(function(a){return '<button class="'+(c.heroArt===a[0]?'on':'')+'" data-ghart="'+a[0]+'"><img src="'+a[1]+'" alt="Мой рисунок"></button>'}).join('')+'</div>':'<p class="gm2-note">Нарисуй героя в Рисовалке и нажми «Сделать мультик» или «В портфолио»: он появится здесь.</p>')
+ +gm2Pick('good',c.type==='maze'?'Цель: до чего дойти':c.type==='jump'?'Что собирать':'Что ловить')+gm2Pick('bad',c.type==='maze'?'Ловушки':c.type==='jump'?'Через что прыгать':'От чего уворачиваться'))
+ +'<h4>Скорость</h4><div class="mchips">'+[['.7','Медленно'],['1','Нормально'],['1.4','Быстро']].map(function(v){return '<button class="chip '+(String(c.sp)===v[0]?'on':'')+'" data-gset="sp:'+v[0]+'">'+v[1]+'</button>'}).join('')+'</div>'+gmPanelExtra(c)}
+function gm2RulesHtml(c){if(c.type!=='catch'&&c.type!=='jump')return '<p class="gm2-note">Правила «когда… то…» есть в Ловилке и Прыгалке. Выбери одну из них сверху.</p>';var R=gm2Rules(c);
+ var row=function(when,key,list){return '<div class="gm2-rule"><span class="gm2-w">Когда</span><b>'+when+'</b><span class="gm2-w">то</span><div class="gm2-opts">'+list.map(function(o){return '<button class="'+(String(R[key])===o[0]?'on':'')+'" data-grule="'+key+':'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div></div>'};
+ return row((c.type==='jump'?'собрала ':'поймала ')+c.good,'good',GM2R.good)+row('задела '+c.bad,'bad',GM2R.bad)
+ +'<div class="gm2-rule"><span class="gm2-w">Когда наберу</span><div class="gm2-opts">'+GM2R.at.map(function(o){return '<button class="'+(String(R.at)===o[0]?'on':'')+'" data-grule="at:'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>'+(+R.at?'<span class="gm2-w">то</span><div class="gm2-opts">'+GM2R.then.map(function(o){return '<button class="'+(R.then===o[0]?'on':'')+'" data-grule="then:'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>':'')+'</div>'
+ +'<div class="gm2-code"><b>Учусь программировать</b><p>Правило «когда… то…» — это настоящий код. Так пишут игры программисты:</p><code>когда поймала('+c.good+') → '+({p1:'очки + 1',p2:'очки + 2',grow:'очки + 1; герой.растёт()'})[R.good]+'</code><code>когда задела('+c.bad+') → '+({life:'жизни − 1',score:'очки − 1',none:'звук(«ой»)'})[R.bad]+'</code>'+(+R.at?'<code>если очки кратно '+R.at+' → '+({en:'вопрос(English)',math:'вопрос(математика)',rr:'вопрос(звук Р)',win:'победа()',fast:'скорость + 1'})[R.then]+'</code>':'')+'</div>'}
+function gmView2(){var c=GM.cfg;c.type=c.type||'catch';var tab=GM2.tab;
+ var pres=(c.type==='catch'?GPRE:GPRE2[c.type]).map(function(g,i){return '<button data-gpre="'+i+'"><span>'+g.hero+'</span>'+g.n+'</button>'}).join('')+S.games.filter(function(g){return (g.type||'catch')===c.type}).map(function(g){return '<button class="my" data-gmy="'+S.games.indexOf(g)+'"><span>'+g.hero+'</span>'+esc(g.n)+'</button>'}).join('');
+ var stat=GM.play?(c.type==='quiz'?'Отвечай на вопросы!':c.type==='maze'?'Жизни: <span id="glf">'+'❤️'.repeat(GM.life)+'</span>':'Очки: <span id="gsc">'+GM.score+'</span> · Жизни: <span id="glf">'+'❤️'.repeat(GM.life)+'</span>'):(GM.msg?esc(GM.msg):'');
+ return '<div class="gm2"><div class="gm2-bar"><div><h1>Студия игродела</h1><small>Собери свою игру, придумай правила и дай поиграть папе</small></div><span class="sp"></span><button class="chip" data-gdad>Дать поиграть папе</button><button class="chip pri" data-gsave>Сохранить игру</button></div>'
+ +'<div class="gm2-types">'+GM2T.map(function(t){return '<button class="'+(c.type===t[0]?'on':'')+'" data-gtype2="'+t[0]+'" style="--tc:'+t[3]+'"><svg viewBox="0 0 64 64" aria-hidden="true">'+t[4]+'</svg><span><b>'+t[1]+'</b><small>'+t[2]+'</small></span></button>'}).join('')+'</div>'
+ +'<div class="gm2-pre"><b>Готовые и мои игры</b>'+pres+'</div>'
+ +'<div class="gm2-wrap"><div class="gm2-mid"><div class="gm2-cv" id="gm2cv"><canvas id="gcv" width="'+MW+'" height="'+MH+'"></canvas><div class="gm2-q" id="gm2q"'+(GM2.q?'':' hidden')+'>'+gm2QHtml()+'</div></div>'
+ +'<div class="gm2-ctl">'+(GM.play?'<button class="go" data-gstop>Стоп</button>':'<button class="go" data-gplay>Играть</button>')+'<b class="gsc">'+stat+'</b></div>'
+ +(c.type==='maze'&&GM.play?'<div class="gpad"><button data-gmv="-1:0">▲</button><div><button data-gmv="0:-1">◀</button><button data-gmv="1:0">▼</button><button data-gmv="0:1">▶</button></div></div>':'')
+ +'<p class="gm2-hint">'+({catch:'Води героя пальцем или стрелками.',maze:'Нажимай на соседние клетки или стрелки.',jump:'Нажми на поле или пробел, чтобы прыгнуть.',quiz:'Нажимай на ответ.'})[c.type]+'</p></div>'
+ +'<aside class="gm2-side"><div class="gm2-tabs">'+[['look','Оформление'],['rules','Правила'],['qs',c.type==='quiz'?'Вопросы':'Учёба']].map(function(t){return '<button class="'+(tab===t[0]?'on':'')+'" data-gm2tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'
+ +(tab==='look'?gm2Look(c):tab==='rules'?gm2RulesHtml(c):(c.type==='quiz'?gmPanelExtra(c):'<div class="gm2-code"><b>Вопросы в игре</b><p>В правилах выбери «Когда наберу 10 очков → вопрос». Игра встанет на паузу, Джинн задаст вопрос, а за верный ответ даст +3 очка.</p><p>Есть вопросы по английскому, математике и звуку Р.</p></div><button class="chip pri" data-gm2tab="rules">Открыть правила</button>'))
+ +'</aside></div></div>'}
+function gm2Click(d){if(view!=='studio'||MV.tab!=='games')return false;
+ if(d.gm2tab){GM2.tab=d.gm2tab;render();return true}
+ if(d.grule){var p=d.grule.split(':');gm2Rules(GM.cfg)[p[0]]=p[1];render();return true}
+ if(d.ghart){GM.cfg.heroArt=d.ghart;render();return true}
+ if(d.gset&&d.gset.indexOf('hero:')===0){delete GM.cfg.heroArt}
+ if(d.gq2!==undefined){gm2Answer(+d.gq2);return true}
+ if(d.gplay!==undefined){GM.big=1;GM.pz=0;GM2.q=null}
+ if(d.gstop!==undefined){GM.pz=0;GM2.q=null}
+ if(d.gdad!==undefined){var w=document.getElementById('gm2cv');try{if(w&&w.requestFullscreen)w.requestFullscreen()}catch(e){}if(!GM.play){if(GM.cfg.type==='quiz'&&!(GM.cfg.qs||[]).length)return true;gmStart();GM.big=1;render()}return true}
+ return false}
+var _x2g=x2Click;x2Click=function(d){return gm2Click(d)||_x2g(d)};
+window.studioGames=function(){return (S.games||[]).map(function(g,i){return {id:'g'+i,title:g.n||'Моя игра',type:g.type||'catch',hero:g.hero||'⭐',bg:g.bg||'',thumb:null,play:function(){GM.cfg=JSON.parse(JSON.stringify(S.games[i]));GM.g=null;GM.msg='';view='studio';MV.tab='games';gmStart();GM.big=1;GM.pz=0;GM2.q=null;render();scrollTo(0,0)}}})};
 
 const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m===1?a:m>1&&m<5?b:c};
 function streak(){let n=0;const d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(S.days[k]){n++;d.setDate(d.getDate()-1)}else break}return n}
@@ -1756,7 +1881,7 @@ let ST={tool:'pen',color:'#ff2e6e',size:10,sym:0,stk:'⭐',frames:[null],cur:0,u
 try{ST.gal=JSON.parse(localStorage.getItem('liza-gal')||'[]')}catch(e){ST.gal=[]}
 const TOOLS=[['pen','Кисть'],['neon','Неон'],['rainbow','Радуга'],['glitter','Блёстки'],['stamp','Наклейки'],['eraser','Ластик']];
 const STABS=()=>`<div class="stabs"><button class="${MV.tab==='mult'?'on':''}" data-stab="mult">🎬 Мультстудия</button><button class="${MV.tab==='draw'?'on':''}" data-stab="draw">🎨 Рисовалка</button><button class="${MV.tab==='games'?'on':''}" data-stab="games">🎮 Игры</button><button class="${MV.tab==='gal'?'on':''}" data-stab="gal">🖼️ Галерея${GL.list&&GL.list.length?' · '+GL.list.length:''}</button></div>`;
-function studioView(){if(GL.list===null&&!GL.loading)galLoad();if(MV.tab==='games')return shell(`${STABS()}${gmView()}`,'studio');if(MV.tab==='gal')return shell(`${STABS()}${galView()}`,'studio');if(MV.tab==='mult')return shell(`${STABS()}${multView()}`,'studio');return shell(`${STABS()}${drawView2()}`,'studio');return shell(`${STABS()}<div class="studio">
+function studioView(){if(GL.list===null&&!GL.loading)galLoad();if(MV.tab==='games')return shell(`${STABS()}${gmView2()}`,'studio');if(MV.tab==='gal')return shell(`${STABS()}${galView()}`,'studio');if(MV.tab==='mult')return shell(`${STABS()}${multView()}`,'studio');return shell(`${STABS()}${drawView2()}`,'studio');return shell(`${STABS()}<div class="studio">
  <div class="sbar"><div class="sh"><h1>Рисовалка</h1><small>Рисуй неоном, радугой и блёстками. Рисунки из галереи можно оживить в Мультстудии</small></div><span class="sp"></span><button class="chip" data-st="undo">↶ Назад</button><button class="chip" data-st="clear">Очистить</button><button class="chip pri" data-st="save">В галерею</button></div>
  <div class="swrap"><aside class="tools">
   <div class="tg">${TOOLS.map(([k,n])=>`<button class="tl ${ST.tool===k?'on':''}" data-tool="${k}">${n}</button>`).join('')}</div>
@@ -2517,16 +2642,16 @@ function gmDraw2(x,c,dt,ts){
   for(let r=0;r<MZR;r++)for(let cc=0;cc<MZC;cc++){const X=cc*MZS,Y=MZY+r*MZS,v=g[r][cc];if(v===1){x.fillStyle='rgba(60,30,90,.82)';x.beginPath();x.roundRect?x.roundRect(X+3,Y+3,MZS-6,MZS-6,14):x.rect(X+3,Y+3,MZS-6,MZS-6);x.fill()}else{x.fillStyle='rgba(255,255,255,.62)';x.fillRect(X+1,Y+1,MZS-2,MZS-2)}
    if(v===2){x.fillStyle='#000';x.font=mEmoFont(48);x.textAlign='center';x.textBaseline='middle';x.fillText(c.bad,X+MZS/2,Y+MZS/2+Math.sin(ts/300+cc)*4)}}
   x.fillStyle='#000';x.font=mEmoFont(52);x.textAlign='center';x.textBaseline='middle';x.fillText(c.good,(MZC-.5)*MZS,MZY+(MZR-.5)*MZS+Math.sin(ts/250)*5);
-  const p=GM.play?GM.p:[0,0];x.font=mEmoFont(58);x.fillText(c.hero,(p[1]+.5)*MZS,MZY+(p[0]+.5)*MZS);if(GM.play)GM.t+=dt;return}
+  const p=GM.play?GM.p:[0,0];x.font=mEmoFont(58);gmHeroDraw(x,c,(p[1]+.5)*MZS,MZY+(p[0]+.5)*MZS);if(GM.play)GM.t+=dt;return}
  if(c.type==='jump'){const ground=MH-40;x.fillStyle='rgba(0,0,0,.12)';x.fillRect(0,ground,MW,40);
-  if(GM.play){GM.t+=dt;const sp=(330+GM.t*9)*c.sp;GM.dist+=sp*dt;GM.vy-=2300*dt;GM.y=Math.max(0,GM.y+GM.vy*dt);if(GM.y===0)GM.vy=0;
+  if(GM.play&&!GM.pz){GM.t+=dt;const sp=(330+GM.t*9)*c.sp;GM.dist+=sp*dt;GM.vy-=2300*dt;GM.y=Math.max(0,GM.y+GM.vy*dt);if(GM.y===0)GM.vy=0;
    if(Math.random()<dt*(0.9+GM.t/30)&&(!GM.obs.length||GM.obs[GM.obs.length-1].x<MW-260)){const bad=Math.random()<.6;GM.obs.push({x:MW+40,bad,h:bad?0:140+Math.random()*120})}
    GM.obs.forEach(o=>o.x-=sp*dt);
-   GM.obs=GM.obs.filter(o=>{const hx=180,hy=ground-GM.y-45;const oy=ground-o.h-35;if(Math.abs(o.x-hx)<48&&Math.abs(oy-hy)<55){if(o.bad){GM.life--;sfx.no();GM.flash=.3}else{GM.score++;sfx.tap&&sfx.tap();GM.pop={x:o.x,y:oy,t:.5}}const a=document.getElementById('gsc'),l=document.getElementById('glf');if(a)a.textContent=GM.score;if(l)l.textContent='❤️'.repeat(Math.max(0,GM.life));return false}return o.x>-60});
+   GM.obs=GM.obs.filter(o=>{const hx=180,hy=ground-GM.y-45;const oy=ground-o.h-35;if(Math.abs(o.x-hx)<48&&Math.abs(oy-hy)<55){gmRule(o.bad?'bad':'good',o.x,oy);return false}return o.x>-60});
    if(GM.life<=0||GM.t>=30){const win=GM.life>0;GM.play=0;GM.msg=win?`Ура! ${GM.score} очков! 🏆`:`Ой! ${GM.score} очков. Ещё раз?`;if(win){confetti();sfx.great();addStar(Math.min(3,1+Math.floor(GM.score/6)),'games')}render();return}}
   x.fillStyle='#000';x.textAlign='center';x.textBaseline='bottom';x.font=mEmoFont(64);(GM.obs||[]).forEach(o=>x.fillText(o.bad?c.bad:c.good,o.x,ground-o.h));
   if(GM.pop&&GM.pop.t>0){GM.pop.t-=dt;x.font='800 32px Unbounded,sans-serif';x.fillStyle='#ffd84d';x.fillText('+1',GM.pop.x,GM.pop.y-40*(1-GM.pop.t))}
-  x.fillStyle='#000';x.save();x.translate(180,ground-(GM.y||0));x.scale(-1,1);if(GM.play&&GM.y<=0)x.rotate(Math.sin(ts/80)*.06);x.font=mEmoFont(86);x.fillText(c.hero,0,0);x.restore();
+  x.fillStyle='#000';x.save();x.translate(180,ground-(GM.y||0));x.scale(-1,1);if(GM.play&&GM.y<=0)x.rotate(Math.sin(ts/80)*.06);x.font=mEmoFont(86);gmHeroDraw(x,c,0,0);x.restore();
   if(GM.play){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,MW,8);x.fillStyle='#ffd84d';x.fillRect(0,0,MW*(1-GM.t/30),8)}return}
  if(c.type==='quiz'){const qs=c.qs||[];x.textAlign='center';x.textBaseline='middle';
   if(!GM.play){x.fillStyle='rgba(20,8,40,.45)';x.fillRect(0,0,MW,MH);x.fillStyle='#fff';x.font='800 44px Unbounded,Manrope,sans-serif';x.fillText(c.n,MW/2,MH/2-30);x.font='700 24px Manrope,sans-serif';x.fillText(GM.msg||`${qs.length} вопросов · нажми «Играть»`,MW/2,MH/2+30);return}
@@ -2555,14 +2680,14 @@ function gmDraw(ts){const cv=document.getElementById('gcv');if(!cv){cancelAnimat
  if(c.type&&c.type!=='catch'){gmDraw2(x,c,dt,ts);if(GM.flash>0){GM.flash-=dt;x.fillStyle=`rgba(255,46,110,${GM.flash})`;x.fillRect(0,0,MW,MH)}
   if(!GM.play&&c.type!=='quiz'&&!GM.edit){x.fillStyle='rgba(20,8,40,.4)';x.fillRect(0,0,MW,MH);x.fillStyle='#fff';x.font='800 44px Unbounded,Manrope,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(GM.msg||c.n,MW/2,MH/2)}
   GM_RAF=requestAnimationFrame(gmDraw);return}
- if(GM.play){GM.t+=dt;if(GM.keys){GM.hx+=GM.keys*520*dt}GM.hx=Math.max(50,Math.min(MW-50,GM.hx));
+ if(GM.play&&!GM.pz){GM.t+=dt;if(GM.keys){GM.hx+=GM.keys*520*dt}GM.hx=Math.max(50,Math.min(MW-50,GM.hx));
   const rate=(1.1+GM.t/14)*c.sp;if(Math.random()<rate*dt*1.6){const bad=Math.random()<.28+GM.t/120;GM.items.push({x:40+Math.random()*(MW-80),y:-40,v:(150+Math.random()*90)*c.sp*(1+GM.t/40),bad,r:(Math.random()-.5)*2})}
   GM.items.forEach(it=>{it.y+=it.v*dt;it.a=(it.a||0)+it.r*dt});
-  GM.items=GM.items.filter(it=>{if(it.y>MH-120&&it.y<MH-30&&Math.abs(it.x-GM.hx)<62){if(it.bad){GM.life--;sfx.no();GM.flash=.3}else{GM.score++;sfx.tap&&sfx.tap();GM.pop={x:it.x,y:it.y,t:.5}}const a=document.getElementById('gsc'),l=document.getElementById('glf');if(a)a.textContent=GM.score;if(l)l.textContent='❤️'.repeat(Math.max(0,GM.life));return false}return it.y<MH+50});
+  GM.items=GM.items.filter(it=>{if(it.y>MH-120&&it.y<MH-30&&Math.abs(it.x-GM.hx)<62){gmRule(it.bad?'bad':'good',it.x,it.y);return false}return it.y<MH+50});
   if(GM.life<=0||GM.t>=30){const win=GM.life>0;GM.play=0;GM.best=Math.max(GM.best,GM.score);GM.msg=win?`Ура! ${GM.score} очков! 🏆`:`Ой! ${GM.score} очков. Ещё раз?`;if(win){confetti();sfx.great();addStar(Math.min(3,1+Math.floor(GM.score/10)),'games')}render();return}}
  x.fillStyle='#000';x.font=mEmoFont(60);x.textAlign='center';x.textBaseline='middle';GM.items.forEach(it=>{x.save();x.translate(it.x,it.y);x.rotate(it.a||0);x.fillText(it.bad?c.bad:c.good,0,0);x.restore()});
  if(GM.pop&&GM.pop.t>0){GM.pop.t-=dt;x.font='800 32px Unbounded,sans-serif';x.fillStyle='#ffd84d';x.fillText('+1',GM.pop.x,GM.pop.y-40*(1-GM.pop.t))}
- x.fillStyle='#000';x.font=mEmoFont(96);x.textBaseline='bottom';x.fillText(c.hero,GM.hx,MH-28);
+ x.fillStyle='#000';x.font=mEmoFont(96);x.textBaseline='bottom';gmHeroDraw(x,c,GM.hx,MH-28);
  if(GM.flash>0){GM.flash-=dt;x.fillStyle=`rgba(255,46,110,${GM.flash})`;x.fillRect(0,0,MW,MH)}
  if(GM.play){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,MW,8);x.fillStyle='#ffd84d';x.fillRect(0,0,MW*(1-GM.t/30),8)}
  else if(!GM.msg){x.fillStyle='rgba(20,8,40,.45)';x.fillRect(0,0,MW,MH);x.fillStyle='#fff';x.font='800 46px Unbounded,Manrope,sans-serif';x.textBaseline='middle';x.fillText(c.n,MW/2,MH/2-20);x.font='700 24px Manrope,sans-serif';x.fillText('Лови '+c.good+'  ·  избегай '+c.bad,MW/2,MH/2+30)}
