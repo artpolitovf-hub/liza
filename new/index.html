@@ -1684,6 +1684,7 @@ textarea.ted-i{resize:vertical}
 .wk-cf.wk-ph .wk-st{position:absolute;top:8px;left:10px;font-size:34px}
 .wk-m .wk-cf.wk-ph .wk-st{font-size:56px}
 .wk-phb{margin-top:10px}
+.lz-sync{font-weight:700;font-size:13px;margin:0 0 10px;padding:6px 12px;border-radius:12px;display:inline-block}.lz-sync.ok{background:#eafbf1;color:#138a50}.lz-sync.bad{background:#fff0e6;color:#c2410c}
 .gt-go{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%;margin-top:14px;padding:16px 20px;border:0;border-radius:20px;background:linear-gradient(135deg,#1fb36b,#16a3b8);color:#fff;cursor:pointer;text-align:left;box-shadow:0 8px 22px rgba(22,163,184,.28)}
 .gt-go span{font-size:30px}.gt-go b{font:800 19px "Manrope",sans-serif}.gt-go small{flex-basis:100%;margin-left:42px;opacity:.85;font-size:14px}
 .gt-p{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 16px;border-radius:20px;background:#efe6ff;border:2px solid #b89cff}
@@ -1738,7 +1739,7 @@ const SRV_TODAY=()=>{const d=new Date();return String(d.getDate()).padStart(2,"0
 var saveT=null,SRV_TASKS=null,SETMSG='';
 const gsAs=(code,fn,...args)=>new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>{if(code===window.P_CODE&&/AUTH:/.test(e&&e.message||e)){try{localStorage.removeItem('pcode')}catch(_){}}rej(e)}).call(code,fn,args));
 const gs=(fn,...args)=>gsAs(window.P_CODE,fn,...args);
-const save=()=>{try{localStorage.setItem(window.FRM?'liza-member':'liza',JSON.stringify(S))}catch(e){}if(ONLINE&&window.P_USER&&window.LZ_READY){clearTimeout(saveT);saveT=setTimeout(()=>{if(S.log&&S.log.length>200)S.log=S.log.slice(-200);gs('saveState',JSON.stringify(S)).catch(()=>{})},1200)}};
+const save=()=>{try{localStorage.setItem(window.FRM?'liza-member':'liza',JSON.stringify(S))}catch(e){}if(ONLINE&&window.P_USER&&window.LZ_READY){clearTimeout(saveT);saveT=setTimeout(()=>{if(S.log&&S.log.length>200)S.log=S.log.slice(-200);gs('saveState',JSON.stringify(S)).then(()=>{window.LZ_SAVED=Date.now();window.LZ_SERR='';var e=document.getElementById('lzsync');if(e)e.outerHTML=lzSync()}).catch(e=>{window.LZ_SERR=String(e&&e.message||e)})},1200)}};
 function onlineStart(c){if(c===undefined){c='';try{c=localStorage.getItem('pcode')||''}catch(_){}}
  google.script.run.withSuccessHandler(r=>{if(!r||!r.ok){try{localStorage.removeItem('pcode')}catch(_){}if(c)return onlineStart('');SETMSG='Вход не настроен. Нужна строка с ролью child в листе «Доступ»';view='setup';render();return}window.P_CODE=c;window.P_USER=r;bootLoad()}).withFailureHandler(e=>{SETMSG='Сервер не ответил. Проверьте интернет';view='setup';render()}).login(c)}
 const mergeSt=(a,b)=>{if(Array.isArray(a)&&Array.isArray(b))return b.length>a.length?b:a;if(a&&b&&typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)&&!Array.isArray(b)){const o=Object.assign({},a);for(const k in b)o[k]=(k in a)?mergeSt(a[k],b[k]):b[k];return o}if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);return a===undefined?b:a};
@@ -2781,6 +2782,9 @@ function wkCardPhoto(){wkAlbumPick(function(it){try{toast2('Загружаю ф�
 (function(){if(typeof alUpload!=='function')return;var _au=alUpload;alUpload=function(files){var n=files&&files.length||0,al=['all','fav','video'].indexOf(AL.f)>=0?'':AL.f;
  return Promise.resolve(_au(files)).then(function(){if(window.FRM&&n&&!CR.off){var me=crMe();crPost('Лиза','msg',(n>1?'📷 Прислал'+(wkFem(me)?'а':'')+' тебе '+n+' фото':'📷 Прислал'+(wkFem(me)?'а':'')+' тебе фото')+(al?' в альбом «'+al+'»':'')+'. Посмотри в «Мои фото»!').catch(function(){})}})}})();
 (function(){var _x=x2Click;x2Click=function(d){return wkPickClick(d)||_x(d)}})();
+/* индикатор: сохраняется ли прогресс Лизы на сервере */
+function lzSync(){if(window.FRM)return '';var t=window.LZ_SAVED,why=!ONLINE?'нет связи с сервером':!window.P_USER?'вход без кода Лизы — прогресс только в этом браузере':!window.LZ_READY?'загружаюсь…':window.LZ_SERR?'сервер не принял: '+esc(window.LZ_SERR).slice(0,80):'';
+ var ok=!why;return '<div class="lz-sync'+(ok?' ok':' bad')+'" id="lzsync">'+(ok?'☁️ Прогресс сохраняется на сервере'+(t?' · последний раз в '+new Date(t).toTimeString().slice(0,5):''):'⚠️ '+why)+'</div>'}
 
 /* ---------- новый вход: 5 музыкальных игр по дням ---------- */
 var LG=(function(){
@@ -3738,7 +3742,7 @@ function homeView(){
  worksLoad();const WL=worksAll().slice(0,6);
  const wk=`<section class="wk"><div class="shh"><h2>Мои работы</h2><em>${WL.length?'последние':'здесь появятся твои рисунки, мультики и фото'}</em><span class="sp"></span><button class="more" data-go="works">Все работы →</button></div>${WL.length?polGrid(WL):''}</section>`;
  if(!window.__hiSaid){window.__hiSaid=1;setTimeout(()=>{try{genieSay('Привет, Лиза! С чего начнём?')}catch(e){try{say('Привет, Лиза! С чего начнём?')}catch(_){}}},600)}
- return shell(`<div class="h3w"><div class="hh">${hero2}${ws}</div><button class="sec-q" data-go="secret"><span>🔒</span><b>Мои секреты и мечты</b><small>${(S.nb&&S.nb.keys)||0} 🔑</small></button>${duHome()}${dayS}
+ return shell(`<div class="h3w"><div class="hh">${hero2}${ws}</div>${lzSync()}<button class="sec-q" data-go="secret"><span>🔒</span><b>Мои секреты и мечты</b><small>${(S.nb&&S.nb.keys)||0} 🔑</small></button>${duHome()}${dayS}
  ${shelf('create','Творю','мультики, рисунки, фото',SHELF.create,1)}
  ${shelf('learn','Учусь','учёба внутри игры',SHELF.learn.slice(0,5),1)}
  ${shelf('watch','Смотрю и читаю','скоро откроется',SHELF.watch,1)}

@@ -162,3 +162,6 @@ function wkCardPhoto(){wkAlbumPick(function(it){try{toast2('Загружаю ф�
 (function(){if(typeof alUpload!=='function')return;var _au=alUpload;alUpload=function(files){var n=files&&files.length||0,al=['all','fav','video'].indexOf(AL.f)>=0?'':AL.f;
  return Promise.resolve(_au(files)).then(function(){if(window.FRM&&n&&!CR.off){var me=crMe();crPost('Лиза','msg',(n>1?'📷 Прислал'+(wkFem(me)?'а':'')+' тебе '+n+' фото':'📷 Прислал'+(wkFem(me)?'а':'')+' тебе фото')+(al?' в альбом «'+al+'»':'')+'. Посмотри в «Мои фото»!').catch(function(){})}})}})();
 (function(){var _x=x2Click;x2Click=function(d){return wkPickClick(d)||_x(d)}})();
+/* индикатор: сохраняется ли прогресс Лизы на сервере */
+function lzSync(){if(window.FRM)return '';var t=window.LZ_SAVED,why=!ONLINE?'нет связи с сервером':!window.P_USER?'вход без кода Лизы — прогресс только в этом браузере':!window.LZ_READY?'загружаюсь…':window.LZ_SERR?'сервер не принял: '+esc(window.LZ_SERR).slice(0,80):'';
+ var ok=!why;return '<div class="lz-sync'+(ok?' ok':' bad')+'" id="lzsync">'+(ok?'☁️ Прогресс сохраняется на сервере'+(t?' · последний раз в '+new Date(t).toTimeString().slice(0,5):''):'⚠️ '+why)+'</div>'}

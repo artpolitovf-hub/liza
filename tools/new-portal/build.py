@@ -156,4 +156,6 @@ g2c=open('genie2.css',encoding='utf-8').read()
 i=s.index('</style>');s=s[:i]+g2c+s[i:]
 # кабинет взрослого/подружки на устройстве Лизы не пишет в её localStorage
 s=rep(s,"const save=()=>{try{localStorage.setItem('liza',JSON.stringify(S))}","const save=()=>{try{localStorage.setItem(window.FRM?'liza-member':'liza',JSON.stringify(S))}")
+# индикатор сохранения на сервере
+s=rep(s,"gs('saveState',JSON.stringify(S)).catch(()=>{})","gs('saveState',JSON.stringify(S)).then(()=>{window.LZ_SAVED=Date.now();window.LZ_SERR='';var e=document.getElementById('lzsync');if(e)e.outerHTML=lzSync()}).catch(e=>{window.LZ_SERR=String(e&&e.message||e)})")
 open(sys.argv[2],'w',encoding='utf-8').write(s)
