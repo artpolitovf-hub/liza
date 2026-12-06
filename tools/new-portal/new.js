@@ -16,7 +16,7 @@ function shell(inner,cur){
  var tn=function(k){var go=k==='today'?'home':k;return '<button class="tn" data-go="'+go+'" aria-current="'+(g===k)+'">'+GIC[k]+'<span>'+GRP[k]+'</span></button>'};
  var bn=function(k,t){var go=k==='today'?'home':k;return '<button data-go="'+go+'" aria-current="'+(g===k)+'">'+GIC[k]+t+'</button>'};
  var ks=['today','learn','create','watch','works'];
- var crumb=(view!=='home'&&!GROUPS[view]&&g!=='today')?'<button class="crumb" data-go="'+g+'">← '+GRP[g]+'</button>':'';
+ var crumb=(view!=='home'&&!GROUPS[view]&&g!=='today'&&!(view==='read'&&RS.open))?'<button class="crumb" data-go="'+g+'">← '+GRP[g]+'</button>':'';
  var av=AVA_IMG?'<img src="'+AVA_IMG+'" alt="Лиза">':'Л';
  return '<div class="app2"><header class="hdr"><div class="hdr-in"><button class="lg2" data-go="home">'+LOGO2+'<span>Портал Лизы</span></button><nav class="tnav">'+ks.map(tn).join('')+'</nav>'
   +'<span class="hst" title="Аплодисменты">👏 '+S.stars+'</span><span class="hst" title="Дней подряд">'+FLAME(streak()>0,16)+' '+streak()+'</span>'
