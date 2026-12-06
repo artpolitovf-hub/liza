@@ -1,6 +1,6 @@
 /* ---------- Живые комнаты через Firebase: кто онлайн, приглашения, рисунок вместе, 5 в ряд и пинг-понг по сети, указатель второго (view 'live', префикс lv-) ---------- */
 var LVH='https:/'+'/';
-var LV={db:LVH+'liza-portal-default-rtdb.asia-southeast1.firebasedatabase.app',key:'AIzaSyDWTChpQcwngV28o84MwTDdZBdz__bk_GM',tok:'',exp:0,rt:'',es:{},on:{},room:null,id:'',side:0,peer:'',hb:0,raf:0,cur:{},lastCur:0,col:'#ff2e6e',sz:6,buf:[],bt:0,started:0};
+var LV={imc:{},photo:null,db:LVH+'liza-portal-default-rtdb.asia-southeast1.firebasedatabase.app',key:'AIzaSyDWTChpQcwngV28o84MwTDdZBdz__bk_GM',tok:'',exp:0,rt:'',es:{},on:{},room:null,id:'',side:0,peer:'',hb:0,raf:0,cur:{},lastCur:0,col:'#ff2e6e',sz:6,buf:[],bt:0,started:0};
 var LVG={draw:['🎨','Рисуем вместе'],five:['⭕','5 в ряд'],pong:['🏓','Пинг-понг']};
 function lvMe(){return crMe()}
 function lvAuth(){if(LV.tok&&Date.now()<LV.exp-120000)return Promise.resolve(LV.tok);
@@ -105,18 +105,26 @@ function lvRecord(sa,sb){if(LV.rec)return;LV.rec=1;var R=LV.room,me=lvMe(),w=sa>
  var rec={t:Date.now(),d:today,g:R.g==='five'?'five':'pong',a:R.a,b:R.b,sa:sa,sb:sb,w:w,lg:lg,net:1};X.res.push(rec);save();crPost(peer,'match','',rec).catch(function(){})}
 /* --- рисуем вместе --- */
 var LVSTP=['⭐','❤️','🌸','🐱','🐶','🦄','🌈','☀️','🏠','🌳','🚀','🎈'];
+function lvImgAt(x,im,X,Y,w){var h=w*im.naturalHeight/im.naturalWidth;x.save();x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=10;x.fillStyle='#fff';x.fillRect(X-w/2-6,Y-h/2-6,w+12,h+12);x.shadowBlur=0;x.drawImage(im,X-w/2,Y-h/2,w,h);x.restore()}
+function lvRedrawAll(){var cv=document.getElementById('lvcv');if(!cv)return;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,800,500);LV.drawn={};LV.redraw=1;lvDrawSync();LV.redraw=0}
+function lvPhotoBtn(){var b=document.querySelector('[data-lvphoto]');if(b){b.classList.toggle('on',!!LV.photo);b.textContent=LV.photo?'📷 Нажми, куда поставить':'📷 Фото'}}
+function lvPickPhoto(){var f=document.getElementById('lvfile');if(!f)return;f.value='';f.onchange=function(){var file=f.files&&f.files[0];if(!file)return;var u=URL.createObjectURL(file),im=new Image();
+ im.onload=function(){var k=Math.min(1,420/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  LV.photo=c.toDataURL('image/jpeg',.72);LV.stamp='';document.querySelectorAll('[data-lvstamp]').forEach(function(b){b.classList.remove('on')});lvPhotoBtn();try{toast2('Теперь нажми на рисунок, куда поставить фото')}catch(_){}};
+ im.onerror=function(){try{toast2('Это фото не открылось')}catch(_){}};im.src=u};f.click()}
 function lvStampAt(x,e,X,Y,Z){x.save();x.font=Z+'px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e,X,Y);x.restore()}
-function lvDrawHtml(){return '<canvas id="lvcv" width="800" height="500"></canvas><div class="cr-tools lv-tools">'+['#241a3d','#ff2e6e','#ff8a3d','#ffd84d','#1fb36b','#3d8bff','#7b3dff','#ffffff'].map(function(c){return '<button class="cr-col'+(LV.col===c?' on':'')+'" style="--c:'+c+'" data-lvcol="'+c+'"></button>'}).join('')+'<button class="cr-sz'+(LV.sz===4?' on':'')+'" data-lvsz="4">тонко</button><button class="cr-sz'+(LV.sz===14?' on':'')+'" data-lvsz="14">толсто</button></div><div class="cr-tools lv-stamps"><small>Наклейки:</small>'+LVSTP.map(function(e){return '<button class="lv-stp'+(LV.stamp===e?' on':'')+'" data-lvstamp="'+e+'">'+e+'</button>'}).join('')+'<span class="cr-sp"></span><button class="b3" data-lvclr="1">Очистить</button><button class="b1" data-lvsave="1">В портфолио</button></div>'}
+function lvDrawHtml(){return '<canvas id="lvcv" width="800" height="500"></canvas><div class="cr-tools lv-tools">'+['#241a3d','#ff2e6e','#ff8a3d','#ffd84d','#1fb36b','#3d8bff','#7b3dff','#ffffff'].map(function(c){return '<button class="cr-col'+(LV.col===c?' on':'')+'" style="--c:'+c+'" data-lvcol="'+c+'"></button>'}).join('')+'<button class="cr-sz'+(LV.sz===4?' on':'')+'" data-lvsz="4">тонко</button><button class="cr-sz'+(LV.sz===14?' on':'')+'" data-lvsz="14">толсто</button></div><div class="cr-tools lv-stamps"><small>Наклейки:</small>'+LVSTP.map(function(e){return '<button class="lv-stp'+(LV.stamp===e?' on':'')+'" data-lvstamp="'+e+'">'+e+'</button>'}).join('')+'<button class="b3 lv-ph'+(LV.photo?' on':'')+'" data-lvphoto="1">📷 Фото</button><input type="file" id="lvfile" accept="image/*" hidden><span class="cr-sp"></span><button class="b3" data-lvclr="1">Очистить</button><button class="b1" data-lvsave="1">В портфолио</button></div>'}
 function lvDrawBind(){var cv=document.getElementById('lvcv');if(!cv)return;LV.drawn={};var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,800,500);x.lineCap='round';x.lineJoin='round';lvDrawSync();
  var dn=0,last=null;function p(e){var b=cv.getBoundingClientRect();return [Math.round((e.clientX-b.left)/b.width*800),Math.round((e.clientY-b.top)/b.height*500)]}
- cv.onpointerdown=function(e){if(LV.stamp){var q0=p(e),z=LV.sz>8?96:56;lvStampAt(x,LV.stamp,q0[0],q0[1],z);lvW('rooms/'+LV.id+'/s',{n:lvMe(),e:LV.stamp,p:q0[0]+','+q0[1],w:z},'POST').then(function(r){if(r&&r.name)LV.drawn[r.name]=1});e.preventDefault();return}dn=1;last=p(e);LV.buf=[last];try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()};
+ cv.onpointerdown=function(e){if(LV.photo){var q1=p(e),ph=LV.photo,w=LV.sz>8?380:240;LV.photo=null;lvPhotoBtn();var im=new Image();im.onload=function(){lvImgAt(x,im,q1[0],q1[1],w)};im.src=ph;LV.imc[ph.slice(-40)]=im;lvW('rooms/'+LV.id+'/s',{n:lvMe(),im:ph,p:q1[0]+','+q1[1],w:w},'POST').then(function(r){if(r&&r.name)LV.drawn[r.name]=1});e.preventDefault();return}
+ if(LV.stamp){var q0=p(e),z=LV.sz>8?96:56;lvStampAt(x,LV.stamp,q0[0],q0[1],z);lvW('rooms/'+LV.id+'/s',{n:lvMe(),e:LV.stamp,p:q0[0]+','+q0[1],w:z},'POST').then(function(r){if(r&&r.name)LV.drawn[r.name]=1});e.preventDefault();return}dn=1;last=p(e);LV.buf=[last];try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()};
  cv.onpointermove=function(e){if(!dn)return;var q=p(e);x.strokeStyle=LV.col;x.lineWidth=LV.sz;x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(q[0],q[1]);x.stroke();last=q;LV.buf.push(q);if(LV.buf.length>12)lvFlush()};
  cv.onpointerup=cv.onpointercancel=function(){if(dn){dn=0;lvFlush();LV.buf=[]}}}
 function lvFlush(){if(LV.buf.length<1)return;var pts=LV.buf.slice();LV.buf=[pts[pts.length-1]];if(pts.length===1)pts.push(pts[0]);
  lvW('rooms/'+LV.id+'/s',{n:lvMe(),c:LV.col,w:LV.sz,p:pts.map(function(q){return q[0]+','+q[1]}).join(' ')},'POST').then(function(r){if(r&&r.name)LV.drawn[r.name]=1})}
 function lvDrawSync(){var cv=document.getElementById('lvcv'),R=LV.room;if(!cv||!R)return;var x=cv.getContext('2d');LV.drawn=LV.drawn||{};
  if(R.clr&&R.clr!==LV.clrSeen){LV.clrSeen=R.clr;LV.drawn={};x.fillStyle='#fff';x.fillRect(0,0,800,500)}
- Object.keys(R.s||{}).sort().forEach(function(k){if(LV.drawn[k])return;var s=R.s[k];LV.drawn[k]=1;if(s.n===lvMe()&&!LV.redraw)return;var P=String(s.p).split(' ').map(function(t){return t.split(',').map(Number)});if(s.e){lvStampAt(x,s.e,P[0][0],P[0][1],s.w||56);return}
+ Object.keys(R.s||{}).sort().forEach(function(k){if(LV.drawn[k])return;var s=R.s[k];LV.drawn[k]=1;if(s.n===lvMe()&&!LV.redraw)return;var P=String(s.p).split(' ').map(function(t){return t.split(',').map(Number)});if(s.e){lvStampAt(x,s.e,P[0][0],P[0][1],s.w||56);return}if(s.im){var ck=s.im.slice(-40),ci=LV.imc[ck];if(ci&&ci.complete&&ci.naturalWidth){lvImgAt(x,ci,P[0][0],P[0][1],s.w||240)}else if(!ci){ci=new Image();LV.imc[ck]=ci;ci.onload=lvRedrawAll;ci.src=s.im}return}
   x.strokeStyle=s.c;x.lineWidth=s.w;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(P[0][0],P[0][1]);P.forEach(function(q){x.lineTo(q[0],q[1])});x.stroke()})}
 /* --- 5 в ряд по сети: a ставит ✕ и ходит первой --- */
 function lvFiveDraw(){var el=document.getElementById('lvfive'),R=LV.room;if(!el||!R)return;var N=10,b=Array(N*N).fill(-1),M=R.m||{},ks=Object.keys(M).sort(),last=-1;
@@ -155,6 +163,7 @@ function lvClick(d){
  if(d.lvvo){if(d.lvvo==='on')lvVoOn();else if(d.lvvo==='off')lvVoOff();else if(LV.mic){LV.mute=!LV.mute;LV.mic.getTracks().forEach(function(t){t.enabled=!LV.mute});lvVoRefresh()}return true}
  if(d.lvquit){lvLeave();view=FRM?'friend':'duel';render();return true}
  if(d.lvst){lvW('rooms/'+LV.id+'/say',{n:lvMe(),s:d.lvst,t:{'.sv':'timestamp'}},'POST');return true}
+ if(d.lvphoto){if(LV.photo){LV.photo=null;lvPhotoBtn()}else lvPickPhoto();return true}
  if(d.lvstamp){LV.stamp=LV.stamp===d.lvstamp?'':d.lvstamp;document.querySelectorAll('[data-lvstamp]').forEach(function(b){b.classList.toggle('on',b.dataset.lvstamp===LV.stamp)});return true}
  if(d.lvcol){LV.stamp='';document.querySelectorAll('[data-lvstamp]').forEach(function(b){b.classList.remove('on')});LV.col=d.lvcol;document.querySelectorAll('[data-lvcol]').forEach(function(b){b.classList.toggle('on',b.dataset.lvcol===d.lvcol)});return true}
  if(d.lvsz){LV.sz=+d.lvsz;document.querySelectorAll('[data-lvsz]').forEach(function(b){b.classList.toggle('on',b.dataset.lvsz===d.lvsz)});return true}
