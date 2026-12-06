@@ -62,3 +62,27 @@ s=open(sys.argv[2],encoding='utf-8').read()
 s=rep(s,"x.fillText(AL.cl.txt,W/2,H-bot/2-10)}}","x.fillText(AL.cl.txt,W/2,H-bot/2-10)}alStk(x,W,H)}")
 s=rep(s,'<h4>Надпись</h4><input id="altxt"','${alStkUI()}<h4>Надпись</h4><input id="altxt"')
 open(sys.argv[2],'w',encoding='utf-8').write(s)
+s=open(sys.argv[2],encoding='utf-8').read()
+def cut(s,k,end):
+    i=s.index(k);j=s.index(end,i+len(k));return s[:i]+s[j+len(end):],i
+s,i1=cut(s,'const GHEAD=`','`;')
+s,i2=cut(s,'const GFACE=(sz=52)=>`','`;')
+s,i3=cut(s,'const GENIE_FULL=`','`;')
+gj=open('genie.js',encoding='utf-8').read()
+s=s[:i1]+gj+s[i1:]
+s=rep(s,"function genieSay(t){","function genieSay(t){gTalk(t);")
+gc=open('genie.css',encoding='utf-8').read()
+i=s.index('</style>');s=s[:i]+gc+s[i:]
+open(sys.argv[2],'w',encoding='utf-8').write(s)
+s=open(sys.argv[2],encoding='utf-8').read()
+i=s.index('function guideLine(){');j=s.index('Вперёд!`}',i)+len('Вперёд!`}')+1
+s=s[:i]+r'''function guideLine(){const sl=schoolLine();if(sl)return sl;const T5=tasksAll(),left=T5.filter((x,i)=>!S.tasks[today+i]);const dayDone=S.done['day:'+today];const n=left.length;
+ if(!n)return 'Все дела на сегодня сделаны, ты умница! Можно порисовать, посмотреть мультик или спросить меня о чём угодно.';
+ if(!dayDone)return n>1?`Давай сначала порычим, как тигрята: пять минут звука «Р». А потом ещё ${n-1} ${plural(n-1,'дело','дела','дел')} по урокам. Я рядом!`:'Давай порычим, как тигрята: пять минут звука «Р», и на сегодня всё!';
+ return `Разминка готова, р-р-р! Осталось ${n} ${plural(n,'дело','дела','дел')}. Первое: «${left[0][1].replace(/«|»/g,'').replace(/^Фоксфорд,?\s*/,'').slice(0,50)}». Справимся вместе?`}
+'''+s[j:]
+s=rep(s,"if(st==='live')return `Сейчас идёт ${n.subj.toLowerCase()} — беги на урок!`;","if(st==='live')return `Сейчас урок: ${n.subj.toLowerCase()}. Беги скорее, тебя ждут!`;")
+s=rep(s,"— ${n.subj.toLowerCase()}. Я тихонько напомню за 10 минут.`","будет ${n.subj.toLowerCase()}. Я напомню за 10 минут, не переживай.`")
+s=re.sub(r"<p>Почему, как, сколько, что значит\. Джинн объяснит просто и подскажет, но домашку за тебя не сделает [^<]*</p>","<p>Спрашивай что хочешь: почему, как, сколько, что значит. Я объясню просто, а с домашкой помогу подсказкой, ведь ты и сама справишься 😉</p>",s,count=1)
+s=rep(s,"<span class=\"kick\">Джинн из лампы</span><h2>Спроси о чём угодно</h2>","<span class=\"kick\">Джинн из лампы</span><h2>Спроси меня о чём угодно</h2>")
+open(sys.argv[2],'w',encoding='utf-8').write(s)

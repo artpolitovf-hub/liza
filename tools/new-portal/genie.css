@@ -1,0 +1,19 @@
+/* новый Джинн */
+.g2 .gbd,.g2 .gtl,.g2 .garm,.g2 .geye,.g2 .gsp path,.g2 .gsp circle,.g2 .gmo,.g2 .gsm{transform-box:fill-box}
+.gfull.g2 .gbd{animation:g2f 3.8s ease-in-out infinite;transform-origin:50% 100%}
+.gfull.g2 .gtl{animation:g2t 3.8s ease-in-out infinite;transform-origin:50% 100%}
+.gfull.g2 .garm{animation:g2w 2.6s ease-in-out infinite;transform-origin:0% 100%}
+.g2 .geye{animation:g2b 5s infinite;transform-origin:center}
+.g2 .gsp path,.g2 .gsp circle{animation:g2s 2.2s ease-in-out infinite;transform-origin:center}
+.g2 .gsp path:nth-child(2){animation-delay:.7s}.g2 .gsp path:nth-child(3){animation-delay:1.3s}.g2 .gsp circle{animation-delay:.4s}
+.g2 .gmo{transform-origin:center;transform:scale(0);opacity:0}
+body.gtalk .g2 .gmo{opacity:1;animation:g2m .18s ease-in-out infinite alternate}
+body.gtalk .g2 .gsm{opacity:0}
+body.gtalk .gfull.g2 .garm{animation-duration:1.2s}
+@keyframes g2f{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+@keyframes g2t{0%,100%{transform:skewX(0) scaleY(1)}50%{transform:skewX(-6deg) scaleY(1.04)}}
+@keyframes g2w{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg)}80%{transform:rotate(6deg)}90%{transform:rotate(-10deg)}}
+@keyframes g2b{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes g2s{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1.15);opacity:1}}
+@keyframes g2m{from{transform:scale(.35,.25)}to{transform:scale(1,1)}}
+@media (prefers-reduced-motion:reduce){.g2 *{animation:none!important}}
