@@ -7,34 +7,37 @@ var DUG=[
  {id:'five',ic:'⭕',t:'5 в ряд',s:'Поставь пять значков в линию',bg:'#ff2e6e',h:'Ходите по очереди. Кто первым поставит 5 своих значков в ряд (прямо или наискосок), тот выиграл.'}];
 var DUL={fam:'Семейный чемпионат',fr:'Чемпионат подружек'};
 var DUGN={n:'Джинн',e:'🧞',lg:'',bot:1};
-function duX(){if(!S.duel)S.duel={pl:[{n:'Папа',e:'👨',lg:'fam'},{n:'Мама',e:'👩',lg:'fam'}],res:[],best:{}};return S.duel}
-function duPl(n){if(n==='Лиза')return {n:'Лиза',e:'👧',lg:'*'};if(n==='Джинн')return DUGN;return duX().pl.find(function(p){return p.n===n})||{n:n,e:'🙂',lg:'fam'}}
+function duX(){if(!S.duel)S.duel={pl:window.FRM?[{n:FR.name,e:'🙂',lg:duMyLg()}]:[{n:'Папа',e:'👨',lg:'fam'},{n:'Вика',e:'👩',lg:'fam'}],res:[],best:{}};return S.duel}
+function duMe(){return window.FRM?FR.name:'Лиза'}
+function duMyLg(){var m=(CR.mem||[]).find(function(x){return x.name===FR.name});return m&&m.role!=='friend'?'fam':'fr'}
+function duPl(n){if(n==='Лиза')return {n:'Лиза',e:'👧',lg:'*'};if(window.FRM&&n===FR.name)return {n:n,e:'🙂',lg:duMyLg()};if(n==='Джинн')return DUGN;return duX().pl.find(function(p){return p.n===n})||{n:n,e:'🙂',lg:'fam'}}
 function duMonth(){return today.slice(0,7)}
 function duWeek(){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
 /* таблица лиги: очки за матчи сезона (месяц), победа +3, ничья +1, участие +1 */
 function duTable(lg,since){var X=duX(),T={};
  function row(n){return T[n]||(T[n]={n:n,m:0,w:0,p:0})}
  row('Лиза');X.pl.filter(function(p){return p.lg===lg}).forEach(function(p){row(p.n)});
- X.res.forEach(function(r){if(r.lg!==lg)return;if(since?r.t<since:r.d.slice(0,7)!==duMonth())return;
+ duAll().forEach(function(r){if(r.lg!==lg)return;if(since?r.t<since:r.d.slice(0,7)!==duMonth())return;
   [[r.a,r.w===0],[r.b,r.w===1]].forEach(function(z){var o=row(z[0]);o.m++;o.p+=1+(z[1]?3:r.w===-1?1:0);if(z[1])o.w++})});
  return Object.keys(T).map(function(k){return T[k]}).sort(function(a,b){return b.p-a.p||b.w-a.w||a.m-b.m})}
+function duAll(){var X=duX(),L=X.res.slice(),T={};L.forEach(function(r){T[r.t]=1});(CR.feed||[]).forEach(function(x){if(x.k==='match'&&x.data&&!T[x.data.t]){T[x.data.t]=1;L.push(x.data)}});return L}
 function duLeader(lg){var t=duTable(lg,duWeek());return t[0]&&t[0].p>0?t[0]:null}
 function duAva(n){var p=duPl(n);return '<span class="du-av">'+p.e+'</span>'}
 function duTableHtml(lg){var t=duTable(lg),wl=duLeader(lg);
  return '<div class="du-tb"><div class="du-tr du-th"><span>#</span><span>Игрок</span><span>Матчи</span><span>Победы</span><span>Очки</span></div>'
-  +t.map(function(r,i){return '<div class="du-tr'+(r.n==='Лиза'?' me':'')+'"><span class="du-pos">'+(i===0&&r.p>0?'🥇':i===1&&r.p>0?'🥈':i===2&&r.p>0?'🥉':i+1)+'</span><span class="du-nm">'+duAva(r.n)+esc(r.n)+(wl&&wl.n===r.n?' <i class="du-cup" title="Лидер недели">🏆</i>':'')+'</span><span>'+r.m+'</span><span>'+r.w+'</span><b>'+r.p+'</b></div>'}).join('')
+  +t.map(function(r,i){return '<div class="du-tr'+(r.n===duMe()?' me':'')+'"><span class="du-pos">'+(i===0&&r.p>0?'🥇':i===1&&r.p>0?'🥈':i===2&&r.p>0?'🥉':i+1)+'</span><span class="du-nm">'+duAva(r.n)+esc(r.n)+(wl&&wl.n===r.n?' <i class="du-cup" title="Лидер недели">🏆</i>':'')+'</span><span>'+r.m+'</span><span>'+r.w+'</span><b>'+r.p+'</b></div>'}).join('')
   +'</div>'}
-function duRecent(){var L=duX().res.slice(-6).reverse();if(!L.length)return '<p class="du-mute">Здесь появятся сыгранные матчи.</p>';
+function duRecent(){var L=duAll().sort(function(a,b){return a.t-b.t}).slice(-6).reverse();if(!L.length)return '<p class="du-mute">Здесь появятся сыгранные матчи.</p>';
  return '<div class="du-rc">'+L.map(function(r){var g=DUG.find(function(x){return x.id===r.g})||{ic:'🎮',t:''};var w=r.w===0?r.a:r.w===1?r.b:'';
   return '<div class="du-rci"><span class="du-rg">'+g.ic+'</span><span>'+esc(r.a)+' <b>'+r.sa+':'+r.sb+'</b> '+esc(r.b)+'</span><em>'+(w?'победа: '+esc(w):'ничья')+(r.lg?'':' · тренировка')+'</em></div>'}).join('')+'</div>'}
 /* блок на главной: вместе — сверху */
-function duHome(){var l=duLeader('fam'),t=duTable('fam'),me=t.find(function(r){return r.n==='Лиза'})||{p:0},pos=t.indexOf(me)+1;
+function duHome(){if(window.FRM)return '';var l=duLeader('fam'),t=duTable('fam'),me=t.find(function(r){return r.n==='Лиза'})||{p:0},pos=t.indexOf(me)+1;
  return '<section class="du-hm"><div class="du-hm-t"><span class="du-hm-ic">🏓⚡🧮</span><div><b>Играем вместе</b><p>'+(l?'Лидер недели: '+duAva(l.n)+esc(l.n)+' · ':'')+'Лиза в семейном чемпионате — '+(me.p?pos+' место, '+me.p+' '+plural(me.p,'очко','очка','очков'):'пока без очков, сыграй первый матч!')+'</p></div></div>'
   +'<div class="du-hm-a"><button class="b1" data-go="duel">Сыграть вдвоём</button><button class="b3" data-dug="pong" data-duopp="Джинн">Пинг-понг с Джинном</button></div></section>'}
 function duelView(){var X=duX();
  if(DU.run)return shell(duPlayHtml(),'duel');
  if(DU.g)return shell(duSetupHtml(),'duel');
- var lg=DU.tab,par=!!window.P_PCODE;
+ if(window.FRM)DU.tab=duMyLg();var lg=DU.tab,par=!!window.P_PCODE;
  var net='<section class="du-net"><div><b>Через интернет</b><p>Скоро: позовёшь маму, бабушку или подружку из дома. Рядом с игрой будет чат и голос, а матч сразу попадёт в таблицу.</p></div><span class="du-soon">скоро</span></section>';
  var games='<div class="du-gg">'+DUG.map(function(g){var b=X.best[g.id];return '<div class="du-gc" style="--c:'+g.bg+'"><div class="du-gi">'+g.ic+'</div><b>'+g.t+'</b><span>'+g.s+'</span>'+(b?'<em>'+duBestTxt(g.id,b)+'</em>':'')+'<div class="du-gb"><button class="b2" data-dug="'+g.id+'">Вдвоём</button><button class="b3" data-dug="'+g.id+'" data-duopp="Джинн">С Джинном</button></div></div>'}).join('')+'</div>';
  var pl=X.pl.filter(function(p){return p.lg===lg});
@@ -42,26 +45,26 @@ function duelView(){var X=duX();
   :'<button class="b3 du-addb" data-duadd="1">+ Добавить игрока</button>';
  var plh='<div class="du-pls">'+pl.map(function(p){return '<span class="du-pl">'+p.e+' '+esc(p.n)+(par?'<button data-dudel="'+esc(p.n)+'" title="Убрать">✕</button>':'')+'</span>'}).join('')+adder+'</div>';
  return shell('<div class="h3w du"><section class="du-top"><div><h1>Вместе</h1><p>Играй с семьёй и подружками. Кто больше наберёт очков за месяц, тот чемпион!</p></div><span class="gnav du-gn">'+GENIE_FULL+'</span></section>'
-  +'<section class="shelf"><div class="shh"><h2>Игры вдвоём</h2><em>на одном экране или с Джинном</em></div>'+games+'</section>'+net
-  +'<section class="du-ch"><div class="du-tabs">'+['fam','fr'].map(function(k){return '<button class="'+(lg===k?'on':'')+'" data-dutab="'+k+'">'+(k==='fam'?'👨‍👩‍👧 ':'👭 ')+DUL[k]+'</button>'}).join('')+'</div>'
+  +'<section class="shelf"><div class="shh"><h2>Игры вдвоём</h2><em>на одном экране или с Джинном</em></div>'+games+'</section>'+(typeof crHomeCard==='function'?crHomeCard():'')+net
+  +'<section class="du-ch"><div class="du-tabs">'+(window.FRM?[duMyLg()]:['fam','fr']).map(function(k){return '<button class="'+(lg===k?'on':'')+'" data-dutab="'+k+'">'+(k==='fam'?'👨‍👩‍👧 ':'👭 ')+DUL[k]+'</button>'}).join('')+'</div>'
   +'<p class="du-mute">Сезон: '+new Date().toLocaleDateString('ru-RU',{month:'long'})+'. Победа +3, ничья +1, за каждый матч +1. Лидер недели получает кубок 🏆.</p>'
   +duTableHtml(lg)+plh+'</section><section class="shelf"><div class="shh"><h2>Последние матчи</h2></div>'+duRecent()+'</section></div>','duel')}
 function duBestTxt(g,b){return g==='react'?'рекорд Лизы: '+b+' мс':g==='math'?'лучшая серия: '+b:g==='pong'?'длинный розыгрыш: '+b:'побед над Джинном: '+b}
 function duSetupHtml(){var g=DUG.find(function(x){return x.id===DU.g}),X=duX(),bot=DU.opp==='Джинн';
- var opp=bot?'':'<div class="du-row"><b>С кем играешь?</b><div class="du-chips">'+X.pl.map(function(p){return '<button class="'+(DU.opp===p.n?'on':'')+'" data-duopp="'+esc(p.n)+'">'+p.e+' '+esc(p.n)+'<small>'+(p.lg==='fam'?'семья':'подружка')+'</small></button>'}).join('')+'</div></div>';
+ var opp=bot||window.FRM?'':'<div class="du-row"><b>С кем играешь?</b><div class="du-chips">'+X.pl.map(function(p){return '<button class="'+(DU.opp===p.n?'on':'')+'" data-duopp="'+esc(p.n)+'">'+p.e+' '+esc(p.n)+'<small>'+(p.lg==='fam'?'семья':'подружка')+'</small></button>'}).join('')+'</div></div>';
  var lvl=bot?'<div class="du-row"><b>Джинн играет</b><div class="du-chips">'+['легко','средне','трудно'].map(function(t,i){return '<button class="'+(DU.lvl===i?'on':'')+'" data-dulvl="'+i+'">'+t+'</button>'}).join('')+'</div></div>':'';
  var ser='<div class="du-row"><b>Матч до</b><div class="du-chips">'+[1,2,3].map(function(n){return '<button class="'+(DU.ser===n?'on':'')+'" data-duser="'+n+'">'+n+' '+plural(n,'победы','побед','побед')+'</button>'}).join('')+'</div></div>';
- var fo=!bot&&DU.opp?'<div class="du-row"><b>Фора для Лизы</b><div class="du-chips"><button class="'+(duFora()?'on':'')+'" data-dufora="1">Да</button><button class="'+(!duFora()?'on':'')+'" data-dufora="0">Нет, на равных</button></div><small class="du-mute">'+duForaTxt(g.id)+'</small></div>':'';
+ var fo=!bot&&(DU.opp||window.FRM)?'<div class="du-row"><b>Фора для Лизы</b><div class="du-chips"><button class="'+(duFora()?'on':'')+'" data-dufora="1">Да</button><button class="'+(!duFora()?'on':'')+'" data-dufora="0">Нет, на равных</button></div><small class="du-mute">'+duForaTxt(g.id)+'</small></div>':'';
  return '<div class="h3w du"><button class="du-bk" data-duback="1">← Вместе</button><section class="du-set" style="--c:'+g.bg+'"><div class="du-gi big">'+g.ic+'</div><div><h1>'+g.t+'</h1><p>'+esc(g.h)+'</p></div></section>'
-  +'<section class="du-opts">'+opp+lvl+ser+fo+'<button class="b1 du-go" data-dustart="1"'+(bot||DU.opp?'':' disabled')+'>Начать матч</button></section></div>'}
-function duFora(){if(DU.fora!=null)return DU.fora;var p=duPl(DU.opp);return p.lg==='fam'}
+  +'<section class="du-opts">'+opp+lvl+ser+fo+'<button class="b1 du-go" data-dustart="1"'+(bot||DU.opp||window.FRM?'':' disabled')+'>Начать матч</button></section></div>'}
+function duFora(){if(DU.fora!=null)return DU.fora;if(window.FRM)return duMyLg()==='fam';var p=duPl(DU.opp);return p.lg==='fam'}
 function duForaTxt(g){return g==='pong'?'У Лизы ракетка больше, у соперника меньше.':g==='math'?'Сопернику достаются примеры потруднее.':g==='react'?'Сопернику добавляется 0,15 секунды.':'Лиза ходит первой и в каждой партии.'}
 /* ---------- матч ---------- */
-function duStartMatch(){var bot=DU.opp==='Джинн';DU.run={g:DU.g,a:'Лиза',b:bot?'Джинн':DU.opp,bot:bot,lvl:DU.lvl,fora:!bot&&duFora(),ser:DU.ser,wa:0,wb:0,st:null,over:0,lg:bot?'':duPl(DU.opp).lg};duNewRound()}
+function duStartMatch(){var bot=DU.opp==='Джинн',F=window.FRM;DU.run={g:DU.g,a:bot&&F?FR.name:'Лиза',b:bot?'Джинн':F?FR.name:DU.opp,bot:bot,lvl:DU.lvl,fora:!bot&&duFora(),ser:DU.ser,wa:0,wb:0,st:null,over:0,lg:bot?'':F?duMyLg():duPl(DU.opp).lg};duNewRound()}
 function duNewRound(){var r=DU.run;r.st=null;r.msg=''}
 function duPlayHtml(){var r=DU.run,g=DUG.find(function(x){return x.id===r.g});
  var sb='<div class="du-sb"><span class="du-sa">'+duAva(r.a)+esc(r.a)+'</span><span class="du-ss"><b>'+r.wa+'</b> : <b>'+r.wb+'</b><small>партии · до '+r.ser+'</small></span><span class="du-sbb">'+esc(r.b)+duAva(r.b)+'</span></div>';
- var end=r.over?'<div class="du-end"><div class="du-endb"><div class="du-tro">'+(r.wa>r.wb?'🏆':'🤝')+'</div><h2>'+(r.wa>r.wb?'Победа Лизы!':r.wb>r.wa?'Победа: '+esc(r.b)+'!':'Ничья!')+'</h2><p>'+r.wa+' : '+r.wb+(r.lg?' · +'+(r.wa>r.wb?4:1)+' '+plural(r.wa>r.wb?4:1,'очко','очка','очков')+' Лизе в «'+DUL[r.lg]+'»':' · тренировка с Джинном')+'</p><div class="du-gb"><button class="b1" data-durev="1">Реванш</button><button class="b3" data-duback="1">Другая игра</button></div></div></div>':'';
+ var end=r.over?'<div class="du-end"><div class="du-endb"><div class="du-tro">'+(r.wa>r.wb?'🏆':'🤝')+'</div><h2>'+(r.wa>r.wb?'Победа: '+esc(r.a)+'!':r.wb>r.wa?'Победа: '+esc(r.b)+'!':'Ничья!')+'</h2><p>'+r.wa+' : '+r.wb+(r.lg?' · +'+(r.wa>r.wb?4:1)+' '+plural(r.wa>r.wb?4:1,'очко','очка','очков')+' '+esc(r.a)+' в «'+DUL[r.lg]+'»':' · тренировка с Джинном')+'</p><div class="du-gb"><button class="b1" data-durev="1">Реванш</button><button class="b3" data-duback="1">Другая игра</button></div></div></div>':'';
  return '<div class="du du-pw"><div class="du-bar"><button class="du-bk" data-duquit="1">← Выйти</button><b>'+g.ic+' '+g.t+'</b>'+(r.fora?'<span class="du-fo">фора</span>':'')+'</div>'+sb+'<div class="du-stage du-'+r.g+'" id="dustage"></div>'+end+'</div>'}
 function duRoundWin(w){var r=DU.run;if(!r||r.over)return;if(w===0)r.wa++;else r.wb++;duStopLoops();
  if(r.wa>=r.ser||r.wb>=r.ser){r.over=1;duFinish()}else{try{sfx.ok()}catch(e){}setTimeout(function(){if(DU.run===r){duNewRound();render()}},900)}
@@ -69,8 +72,9 @@ function duRoundWin(w){var r=DU.run;if(!r||r.over)return;if(w===0)r.wa++;else r.
 function duFinish(){var r=DU.run,X=duX(),w=r.wa>r.wb?0:r.wb>r.wa?1:-1;
  X.res.push({t:Date.now(),d:today,g:r.g,a:r.a,b:r.b,sa:r.wa,sb:r.wb,w:w,lg:r.lg});if(X.res.length>300)X.res=X.res.slice(-300);
  if(r.bot&&w===0&&r.g==='five')X.best.five=(X.best.five||0)+1;
- var k='du:'+today;if((S.done[k]||0)<5)addStar(w===0?3:1,k);else save();
- try{if(w===0){sfx.great();confetti();genieSay(r.bot?'Ты обыграла меня! Ещё разок?':'Победа! Лиза, ты чемпион матча!')}else genieSay(r.bot?'В этот раз я. Реванш?':'Хорошая игра! Реванш?')}catch(e){}
+ var k='du:'+today;if(!window.FRM&&(S.done[k]||0)<5)addStar(w===0?3:1,k);else save();
+ var opp=r.a===duMe()?r.b:r.a;if(r.lg&&ONLINE&&window.P_CODE!=null&&(CR.mem||[]).some(function(m){return m.name===opp})){var rec=X.res[X.res.length-1];crPost(opp,'match','',rec).catch(function(){})}
+ try{if(w===0){sfx.great();confetti();genieSay(r.bot?'Ты обыграла меня! Ещё разок?':'Победа! '+r.a+', ты чемпион матча!')}else genieSay(r.bot?'В этот раз я. Реванш?':'Хорошая игра! Реванш?')}catch(e){}
  setTimeout(render,700)}
 function duStopLoops(){cancelAnimationFrame(DU.raf);DU.raf=0;DU.tm.forEach(clearTimeout);DU.tm=[]}
 function duStop(){duStopLoops()}
@@ -78,7 +82,7 @@ function duBind(){duStopLoops();var r=DU.run,el=document.getElementById('dustage
  if(r.g==='pong')duPong(el);else if(r.g==='math')duMath(el);else if(r.g==='react')duReact(el);else duFive(el)}
 function duLater(f,ms){DU.tm.push(setTimeout(f,ms))}
 /* ---------- пинг-понг ---------- */
-function duPong(el){var r=DU.run,W=800,H=480;el.innerHTML='<canvas id="dupc" width="'+W+'" height="'+H+'"></canvas><div class="du-hint">'+(r.bot?'Тяни пальцем или мышкой по полю, клавиши W и S':'Лиза — левая половина, соперник — правая')+'</div>';
+function duPong(el){var r=DU.run,W=800,H=480;el.innerHTML='<canvas id="dupc" width="'+W+'" height="'+H+'"></canvas><div class="du-hint">'+(r.bot?'Тяни пальцем или мышкой по полю, клавиши W и S':esc(r.a)+' — левая половина, '+esc(r.b)+' — правая')+'</div>';
  var cv=el.querySelector('canvas'),x=cv.getContext('2d');
  var st=r.st||(r.st={sa:0,sb:0,ya:H/2,yb:H/2,bx:W/2,by:H/2,vx:0,vy:0,serve:1.2,dir:Math.random()<.5?-1:1,hits:0,best:0});
  var ha=r.fora?120:90,hb=r.fora?72:90,keys={},tch={};
@@ -120,7 +124,7 @@ function duQ(hard){var o=Math.random(),a,b,q,ans;
  var opts=[ans];while(opts.length<3){var v=ans+(Math.floor(Math.random()*7)-3)*(hard?2:1);if(v>=0&&opts.indexOf(v)<0)opts.push(v)}opts.sort(function(){return Math.random()-.5});return {q:q,a:ans,o:opts}}
 function duMath(el){var r=DU.run,st=r.st||(r.st={sa:0,sb:0,lock:[0,0],strk:0,cur:null});
  function nq(){st.cur=[duQ(false),duQ(r.fora)];draw();if(r.bot){var d=[4200,3000,2000][r.lvl]+Math.random()*1200;duLater(function(){if(!DU.run||DU.run.st!==st)return;if(Math.random()<[.75,.85,.93][r.lvl])pick(1,st.cur[1].a);else pick(1,-999)},d)}}
- function half(i){var q=st.cur[i];return '<div class="du-mh'+(st.lock[i]>Date.now()?' lock':'')+'" data-side="'+i+'"><div class="du-mn">'+(i?esc(r.b):'Лиза')+' · '+(i?st.sb:st.sa)+'/7</div><div class="du-mq">'+q.q+' = ?</div><div class="du-mo">'+q.o.map(function(v,k){return '<button data-duans="'+i+':'+v+'"'+(i&&r.bot?' disabled':'')+'><small>'+(i?[8,9,0][k]:k+1)+'</small>'+v+'</button>'}).join('')+'</div></div>'}
+ function half(i){var q=st.cur[i];return '<div class="du-mh'+(st.lock[i]>Date.now()?' lock':'')+'" data-side="'+i+'"><div class="du-mn">'+(i?esc(r.b):esc(r.a))+' · '+(i?st.sb:st.sa)+'/7</div><div class="du-mq">'+q.q+' = ?</div><div class="du-mo">'+q.o.map(function(v,k){return '<button data-duans="'+i+':'+v+'"'+(i&&r.bot?' disabled':'')+'><small>'+(i?[8,9,0][k]:k+1)+'</small>'+v+'</button>'}).join('')+'</div></div>'}
  function draw(){el.innerHTML='<div class="du-mw">'+half(0)+half(1)+'</div>'}
  function pick(i,v){if(!st.cur||st.lock[i]>Date.now())return;if(v===st.cur[i].a){if(i===0){st.sa++;st.strk++;var X=duX();if(st.strk>(X.best.math||0))X.best.math=st.strk}else{st.sb++;st.strk=0}try{sfx.ok()}catch(e){}
    if(st.sa>=7||st.sb>=7){var w=st.sa>=7?0:1;r.st=null;save();duRoundWin(w);return}DU.tm.forEach(clearTimeout);DU.tm=[];nq()}
@@ -130,14 +134,14 @@ function duMath(el){var r=DU.run,st=r.st||(r.st={sa:0,sb:0,lock:[0,0],strk:0,cur
  if(st.cur)draw();else nq()}
 /* ---------- реакция ---------- */
 function duReact(el){var r=DU.run,st=r.st||(r.st={sa:0,sb:0,ph:0,t0:0});
- function draw(msg){el.innerHTML='<div class="du-rw ph'+st.ph+'"><button class="du-rb" data-dur="0"><b>Лиза</b><span>'+st.sa+'/5</span></button><div class="du-rl"><i></i><p>'+(msg||'')+'</p></div><button class="du-rb" data-dur="1"'+(r.bot?' disabled':'')+'><b>'+esc(r.b)+'</b><span>'+st.sb+'/5</span></button></div>'}
+ function draw(msg){el.innerHTML='<div class="du-rw ph'+st.ph+'"><button class="du-rb" data-dur="0"><b>'+esc(r.a)+'</b><span>'+st.sa+'/5</span></button><div class="du-rl"><i></i><p>'+(msg||'')+'</p></div><button class="du-rb" data-dur="1"'+(r.bot?' disabled':'')+'><b>'+esc(r.b)+'</b><span>'+st.sb+'/5</span></button></div>'}
  function go(){st.ph=1;draw('Приготовились…');duLater(function(){st.ph=2;st.t0=performance.now();draw('ЖМИ!');
    if(r.bot)duLater(function(){press(1)},[430,330,250][r.lvl]+Math.random()*120)},1500+Math.random()*2500)}
- function press(i){if(st.ph===1){DU.tm.forEach(clearTimeout);DU.tm=[];point(1-i,(i?esc(r.b):'Лиза')+' нажал'+(i?'':'а')+' рано!');return}
+ function press(i){if(st.ph===1){DU.tm.forEach(clearTimeout);DU.tm=[];point(1-i,(i?esc(r.b):esc(r.a))+' — рано!');return}
   if(st.ph!==2)return;var ms=performance.now()-st.t0;if(i===1&&r.fora)ms+=150;
   if(i===1&&r.fora){var wait=150;st.ph=3;duLater(function(){if(st.ph===3)win(1,ms)},wait);st.pend=1;return}
   if(st.ph===3&&i===0){st.ph=2}win(i,ms)}
- function win(i,ms){if(st.ph===4)return;st.ph=4;DU.tm.forEach(clearTimeout);DU.tm=[];if(i===0){var X=duX(),m=Math.round(ms);if(!X.best.react||m<X.best.react)X.best.react=m}point(i,(i?esc(r.b):'Лиза')+' — '+Math.round(ms)+' мс')}
+ function win(i,ms){if(st.ph===4)return;st.ph=4;DU.tm.forEach(clearTimeout);DU.tm=[];if(i===0){var X=duX(),m=Math.round(ms);if(!X.best.react||m<X.best.react)X.best.react=m}point(i,(i?esc(r.b):esc(r.a))+' — '+Math.round(ms)+' мс')}
  function point(i,msg){if(i===0)st.sa++;else st.sb++;st.ph=4;try{sfx.tap()}catch(e){}draw(msg);
   if(st.sa>=5||st.sb>=5){var w=st.sa>=5?0:1;r.st=null;save();duLater(function(){duRoundWin(w)},900);return}duLater(go,1400)}
  el.onpointerdown=function(e){var b=e.target.closest('[data-dur]');if(!b||b.disabled)return;e.preventDefault();var i=+b.dataset.dur;if(st.ph===3&&i===0){st.ph=2;win(0,performance.now()-st.t0);return}press(i)};
@@ -146,7 +150,7 @@ function duReact(el){var r=DU.run,st=r.st||(r.st={sa:0,sb:0,ph:0,t0:0});
 /* ---------- 5 в ряд ---------- */
 function duFive(el){var r=DU.run,N=10,st=r.st||(r.st={b:Array(N*N).fill(-1),turn:(r.fora||r.bot?0:(r.wa+r.wb)%2),last:-1,win:null});
  function line(i,p){var x=i%N,y=Math.floor(i/N),best=[];[[1,0],[0,1],[1,1],[1,-1]].forEach(function(d){var c=[i];[1,-1].forEach(function(s){var k=1;while(1){var xx=x+d[0]*k*s,yy=y+d[1]*k*s;if(xx<0||yy<0||xx>=N||yy>=N||st.b[yy*N+xx]!==p)break;c.push(yy*N+xx);k++}});if(c.length>best.length)best=c});return best}
- function draw(){el.innerHTML='<div class="du-fw"><div class="du-ft">'+(st.win?'':'Ходит: '+(st.turn?esc(r.b)+' <i class="o">○</i>':'Лиза <i class="x">✕</i>'))+'</div><div class="du-fb">'+st.b.map(function(v,i){return '<button data-duf="'+i+'" class="'+(v===0?'x':v===1?'o':'')+(i===st.last?' last':'')+(st.win&&st.win.indexOf(i)>=0?' win':'')+'"'+(v>=0||st.win||(r.bot&&st.turn)?' disabled':'')+'>'+(v===0?'✕':v===1?'○':'')+'</button>'}).join('')+'</div></div>'}
+ function draw(){el.innerHTML='<div class="du-fw"><div class="du-ft">'+(st.win?'':'Ходит: '+(st.turn?esc(r.b)+' <i class="o">○</i>':esc(r.a)+' <i class="x">✕</i>'))+'</div><div class="du-fb">'+st.b.map(function(v,i){return '<button data-duf="'+i+'" class="'+(v===0?'x':v===1?'o':'')+(i===st.last?' last':'')+(st.win&&st.win.indexOf(i)>=0?' win':'')+'"'+(v>=0||st.win||(r.bot&&st.turn)?' disabled':'')+'>'+(v===0?'✕':v===1?'○':'')+'</button>'}).join('')+'</div></div>'}
  function put(i){if(st.win||st.b[i]>=0)return;var p=st.turn;st.b[i]=p;st.last=i;try{sfx.tap()}catch(e){}var l=line(i,p);
   if(l.length>=5){st.win=l;draw();r.st=null;save();duLater(function(){duRoundWin(p)},1100);return}
   if(st.b.indexOf(-1)<0){st.win=[];draw();r.st=null;duLater(function(){duNewRound();render()},1100);return}
@@ -169,7 +173,7 @@ function duClick(d){
  if(d.dulvl){DU.lvl=+d.dulvl;render();return true}
  if(d.duser){DU.ser=+d.duser;render();return true}
  if(d.dufora){DU.fora=d.dufora==='1';render();return true}
- if(d.dustart){if(!DU.opp)return true;duStartMatch();render();scrollTo(0,0);return true}
+ if(d.dustart){if(!DU.opp&&!window.FRM)return true;duStartMatch();render();scrollTo(0,0);return true}
  if(d.durev){duStartMatch();render();return true}
  if(d.duquit){duStopLoops();DU.run=null;render();return true}
  if(d.duback){duStopLoops();DU.run=null;DU.g=null;render();return true}

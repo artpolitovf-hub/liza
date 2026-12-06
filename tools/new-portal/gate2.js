@@ -22,7 +22,7 @@ var V=[
  {id:'xylo',k:'Ксилофон-радуга',t:'Сыграй как Джинн',x:'Джинн сыграет короткий мотив на радужном ксилофоне. Сыграй его так же.',bg:'#7b3dff',ink:'#fff',g:'Привет, Лиза! Я принёс радужный ксилофон. Сыграю тебе мотив, а ты повтори.',w:'Ты сыграла как настоящий музыкант!'},
  {id:'bub',k:'Поющие пузыри',t:HI?'Лопай высокие':'Лопай низкие',x:HI?'Пузыри поют на разные голоса. Лопай только те, что звучат высоко, тонко, как птичка.':'Пузыри поют на разные голоса. Лопай только те, что звучат низко, басом, как медведь.',bg:'#ff2e6e',ink:'#fff',g:'Привет, Лиза! Сегодня всё в пузырях. '+(HI?'Лопай только высокие, тоненькие.':'Лопай только низкие, басовитые.')+' Слушай внимательно!',w:'Все нужные пузыри лопнули!'}
 ];
-var cur=dn%5,prog=0,goal=4,busy=0,tm=[],seq=[],pos=0,live=0,E={};
+var AD=0,cur=dn%5,prog=0,goal=4,busy=0,tm=[],seq=[],pos=0,live=0,E={};
 function el(id){return document.getElementById(id)}
 function later(f,ms){tm.push(setTimeout(function(){if(el('lgfd'))f()},ms))}
 function stop(){tm.forEach(clearTimeout);tm=[];live=0;busy=0}
@@ -30,7 +30,7 @@ function dots(){var d=el('lgdots');if(!d)return;var h='';for(var k=0;k<goal;k++)
 function setP(n){prog=n;dots()}
 function msg(t){var m=el('lgmsg');if(!m)return;m.textContent=t;m.classList.add('lg-on');clearTimeout(msg.t);msg.t=setTimeout(function(){m.classList.remove('lg-on')},1600)}
 function win(){stop();fan();el('lgwt').textContent=AD?'Добро пожаловать в кабинет!':V[cur].w;el('lgwin').classList.add('lg-on');try{confetti()}catch(e){}setTimeout(function(){try{speak(AD?'Получилось! Добро пожаловать!':'Ура, получилось! Дверь открыта!',{rate:.95})}catch(e){}},500);
- setTimeout(function(){if(el('lgwin')&&view==='pin'){view=AD?'parent':'home';AD=0;render()}},3200)}
+ setTimeout(function(){if(el('lgwin')&&view==='pin'){view=AD===2?'friend':AD?'parent':'home';AD=0;render()}},3200)}
 function wrong(t){oops();var s=el('lgst');s.classList.remove('lg-shake');void s.offsetWidth;s.classList.add('lg-shake');msg(t)}
 function playSeq(){busy=1;pos=0;if(E.reset)E.reset();setP(0);msg('Слушай…');seq.forEach(function(i,k){later(function(){E.show(i);E.snd(i)},700+k*650)});later(function(){busy=0;if(E.home)E.home();msg('Теперь ты!')},700+seq.length*650+200)}
 function tapRep(i){if(busy||!live)return;E.snd(i);E.show(i);if(i===seq[pos]){pos++;if(E.ok)E.ok(i);setP(pos);if(pos===seq.length){busy=1;later(win,600)}}else{busy=1;wrong('Почти! Послушай ещё раз');later(playSeq,1300)}}
@@ -38,13 +38,15 @@ function inside(){var a=[];try{var T5=tasksAll(),left=T5.filter(function(x,i){re
  try{var W=wsToday();a.push(['#fff3c4','#ff8a3d','Мастерская дня',String(W[1]).slice(0,46)+'…'])}catch(e){}
  a.push(['#e3eeff','#3d8bff','Кинозал и чтение','ролики, истории и новости']);
  return a.map(function(r){return '<div class="lg-row"><i style="background:'+r[0]+'"><svg width="26" height="26" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="'+r[1]+'"/><path d="M9 14l3.5 3.5L19 11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></i><div><b>'+esc(r[2])+'</b><small>'+esc(r[3])+'</small></div></div>'}).join('')}
+function adRows(L){return L.map(function(r){return '<div class="lg-row"><i style="background:'+r[0]+'"><svg width="26" height="26" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="'+r[1]+'"/><path d="M9 14l3.5 3.5L19 11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></i><div><b>'+esc(r[2])+'</b><small>'+esc(r[3])+'</small></div></div>'}).join('')}
+function adIn2(){return adRows([['#ffe1ea','#ff2e6e','Чат с Лизой','сообщения и наклейки'],['#fff3c4','#ff8a3d','Вызов на рекорд','побей её счёт'],['#e3eeff','#3d8bff','Рисунок по очереди','одна начинает, другая дорисовывает']])}
 function adIn(){return [['#ffe1ea','#ff2e6e','Неделя Лизы','дела, звёзды, творчество'],['#e3eeff','#3d8bff','Кинозал','каналы, история просмотров'],['#fff3c4','#ff8a3d','Вместе','семейный чемпионат и игры вдвоём']].map(function(r){return '<div class="lg-row"><i style="background:'+r[0]+'"><svg width="26" height="26" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="'+r[1]+'"/><path d="M9 14l3.5 3.5L19 11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></i><div><b>'+esc(r[2])+'</b><small>'+esc(r[3])+'</small></div></div>'}).join('')}
 function view2(){var v=V[cur];
- return '<div class="lgp"><div class="lg-wrap"><div class="lg-top"><div class="lg-logo">'+(typeof LOGO2!=='undefined'?LOGO2:'<i>Л</i>')+'Портал Лизы</div><span class="lg-dt">'+esc(now.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}))+'</span><span class="lg-sp"></span>'+(AD?'<button class="lg-par" id="lgkid">← К Лизе</button>':'<button class="lg-par" data-go="pgate">Я родитель: вход по коду</button>')+'</div>'
+ return '<div class="lgp"><div class="lg-wrap"><div class="lg-top"><div class="lg-logo">'+(typeof LOGO2!=='undefined'?LOGO2:'<i>Л</i>')+'Портал Лизы</div><span class="lg-dt">'+esc(now.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}))+'</span><span class="lg-sp"></span>'+(AD===2?'<button class="lg-par" id="lgout">Сменить вход</button>':AD?'<button class="lg-par" id="lgkid">← К Лизе</button>':'<button class="lg-par" data-frcode="1">Мой кабинет (не Лиза)</button><button class="lg-par" data-go="pgate">Я родитель: вход по коду</button>')+'</div>'
  +'<div class="lg-main"><section class="lg-stage" id="lgst" style="--sbg:'+v.bg+';--sink:'+v.ink+'"><div class="lg-shd"><em>'+v.k+'</em><h1>'+v.t+'</h1><p>'+v.x+'</p></div><div class="lg-field" id="lgfd"></div>'
  +'<div class="lg-ctl"><button class="lg-cb" id="lgag">'+(v.id==='rain'?'Колокольчик ещё раз':'Послушать ещё раз')+'</button><div class="lg-dots" id="lgdots"></div></div><div class="lg-msg" id="lgmsg"></div>'
- +'<div class="lg-cover" id="lgcv"><button id="lggo">Сыграть</button></div><div class="lg-win" id="lgwin"><div><b>Получилось!</b><p id="lgwt"></p><button id="lgin">'+(AD?'В кабинет родителей':'Войти в портал')+'</button></div></div></section>'
- +'<aside class="lg-side"><div class="lg-gc"><div class="lg-gw">'+GENIE_FULL+'</div><div class="lg-bubl">'+(AD?'Вход для взрослых: та же игра дня, что и у Лизы. Сыграйте — и кабинет откроется.':v.g)+'</div></div><div class="lg-in"><h3>'+(AD?'В кабинете':'Внутри тебя ждут')+'</h3>'+(AD?adIn():inside())+'</div></aside></div></div></div>'}
+ +'<div class="lg-cover" id="lgcv"><button id="lggo">Сыграть</button></div><div class="lg-win" id="lgwin"><div><b>Получилось!</b><p id="lgwt"></p><button id="lgin">'+(AD===2?'В мой кабинет':AD?'В кабинет родителей':'Войти в портал')+'</button></div></div></section>'
+ +'<aside class="lg-side"><div class="lg-gc"><div class="lg-gw">'+GENIE_FULL+'</div><div class="lg-bubl">'+(AD===2?'Привет, '+esc(window.FR&&FR.name||'')+'! Сыграй мелодию дня, как Лиза, — и заходи.':AD?'Вход для взрослых: та же игра дня, что и у Лизы. Сыграйте — и кабинет откроется.':v.g)+'</div></div><div class="lg-in"><h3>'+(AD===2?'Вместе с Лизой':AD?'В кабинете':'Внутри тебя ждут')+'</h3>'+(AD===2?adIn2():AD?adIn():inside())+'</div></aside></div></div></div>'}
 function bind(){stop();var fd=el('lgfd');if(!fd)return;var v=V[cur];E={};
  if(v.id==='bub')el('lgag').style.display='none';
  if(v.id==='stars'){goal=4;var P=[[12,74],[25,58],[37,66],[50,47],[62,55],[75,38],[87,44]],h='<svg class="lg-lines" viewBox="0 0 100 100" preserveAspectRatio="none" id="lgln"></svg>';
@@ -78,11 +80,12 @@ function bind(){stop();var fd=el('lgfd');if(!fd)return;var v=V[cur];E={};
   E.start=function(){fd.style.setProperty('--h',fd.clientHeight+'px');msg(HI?'Только высокие!':'Только низкие!');later(sp,600)};
   E.tapEl=function(b){if(!b.classList.contains('lg-bub')||b.classList.contains('lg-ok'))return;if((b.dataset.h==='1')===HI){b.classList.add('lg-ok');tn(1500,.08,'sine',.2);setP(prog+1);if(prog>=goal)later(win,400)}else{wrong(HI?'Это низкий звук':'Это высокий звук');b.classList.add('lg-ok')}}}
  setP(0);
+ var ko=el('lgout');if(ko)ko.onclick=function(e){e.stopPropagation();try{localStorage.removeItem('pcode');localStorage.removeItem('lzmember')}catch(_){}location.reload()};
  var kb=el('lgkid');if(kb)kb.onclick=function(e){e.stopPropagation();AD=0;render()};
- el('lgin').onclick=function(e){e.stopPropagation();view=AD?'parent':'home';AD=0;render()};
+ el('lgin').onclick=function(e){e.stopPropagation();view=AD===2?'friend':AD?'parent':'home';AD=0;render()};
  el('lggo').onclick=function(e){e.stopPropagation();ac();el('lgcv').style.display='none';live=1;try{gTalk(v.g)}catch(x){}E.start()};
  el('lgag').onclick=function(e){e.stopPropagation();if(!live)return;if(E.again)E.again();else if(!busy)playSeq()};
  fd.onpointerdown=function(e){var b=e.target.closest('button');if(!b||!live)return;e.preventDefault();if(E.tapEl)E.tapEl(b);else if(b.dataset.li!==undefined)E.tap(+b.dataset.li)};
 }
-return {view:view2,bind:bind,stop:stop,pick:function(i){cur=i},adult:function(v){AD=v?1:0}};
+return {view:view2,bind:bind,stop:stop,pick:function(i){cur=i},adult:function(v){AD=v===2?2:v?1:0}};
 })();

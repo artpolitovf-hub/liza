@@ -1497,6 +1497,69 @@ textarea.ted-i{resize:vertical}
 }
 .du-pong canvas{max-width:calc((100vh - 250px)*1.667);margin:0 auto}
 .du-fb button.o{font-size:clamp(20px,4.4vw,34px)}
+/* ---------- «Круг» (cr-) ---------- */
+.cr-top{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(120deg,#ff2e6e,#7b3dff);color:#fff;border-radius:28px;padding:22px 26px;margin:10px 0 18px}
+.cr-top h1{font:800 30px "Unbounded",Manrope,sans-serif;margin:0 0 6px}
+.cr-top p{margin:0;font-weight:600;opacity:.92}
+.cr-top .du-chips button{background:rgba(255,255,255,.2);color:#fff}
+.cr-top .du-chips button.on{background:#fff;color:var(--vio)}
+.cr-gn{width:90px;height:90px;flex:none}
+.cr-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start}
+.cr-card{background:#fff;border-radius:24px;padding:18px;box-shadow:var(--sh);margin-bottom:18px}
+.cr-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.cr-h b{font:800 18px "Unbounded",Manrope,sans-serif}
+.cr-mute{color:var(--mute);font-weight:600;font-size:13px}
+.cr-msgs{height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:8px;background:#faf7ff;border-radius:18px}
+.cr-empty{margin:auto;text-align:center}
+.cr-m{max-width:78%;align-self:flex-start;display:flex;flex-direction:column}
+.cr-m.me{align-self:flex-end;align-items:flex-end}
+.cr-b{background:#fff;border-radius:16px 16px 16px 4px;padding:8px 12px;font-weight:600;box-shadow:0 1px 2px rgba(36,26,61,.08);word-break:break-word}
+.cr-m.me .cr-b{background:var(--vio);color:#fff;border-radius:16px 16px 4px 16px}
+.cr-m small{font-size:11px;color:var(--mute);margin:2px 6px}
+.cr-big{font-size:34px;line-height:1}
+.cr-st{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0 8px}
+.cr-st button{width:40px;height:40px;border-radius:12px;background:var(--panel2);font-size:22px}
+.cr-st.sm button{width:32px;height:32px;font-size:17px;border-radius:10px}
+.cr-in{display:flex;gap:8px}
+.cr-in input{flex:1;min-width:0;border:2px solid var(--line);border-radius:14px;padding:12px;font:600 15px Manrope,sans-serif}
+.cr-in input:focus{outline:none;border-color:var(--vio)}
+.cr-err{color:var(--wine);font-weight:700;font-size:13px;margin:6px 0 0}
+.cr-who{margin:0 0 10px;font-weight:700}
+.cr-cvw{border-radius:18px;overflow:hidden;border:2px solid var(--line);background:#fff}
+.cr-cvw canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.cr-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.cr-col{width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px rgba(0,0,0,.12)}
+.cr-col.on{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--vio)}
+.cr-sz{padding:6px 10px;border-radius:10px;background:var(--panel2);font-weight:700;font-size:13px}
+.cr-sz.on{background:var(--vio);color:#fff}
+.cr-sp{flex:1}
+.cr-tools .b1,.cr-tools .b3{padding:10px 14px}
+.cr-ci{display:flex;gap:10px;align-items:center;background:#fff8d6;border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.cr-ci.done{background:#e8f8ef}
+.cr-ci>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.cr-ci small{color:var(--mute);font-weight:600}
+.cr-ci em{font-style:normal;font-weight:700;color:var(--grn);font-size:13px}
+.cr-ic{font-size:26px}
+.cr-chs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.cr-chg{background:var(--panel2);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:4px;font-weight:700}
+.cr-chg small{color:var(--mute);font-weight:600}
+.cr-chg button{margin-top:4px;padding:8px 10px;font-size:13px}
+.cr-chg button[disabled]{opacity:.45}
+.cr-sh,.cr-mine{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.cr-mine{margin-bottom:14px}
+.cr-shi,.cr-mi{background:var(--panel2);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.cr-th{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#fff;display:grid;place-items:center;font-size:30px}
+.cr-th img{width:100%;height:100%;object-fit:cover}
+.cr-mi em{font-style:normal;color:var(--grn);font-weight:700}
+.cr-mi button{padding:6px 8px;font-size:12px}
+.cr-rx{display:flex;gap:4px;flex-wrap:wrap}
+.cr-rx span{background:#fff;border-radius:10px;padding:2px 6px;font-weight:700}
+.cr-hc{display:flex;align-items:center;gap:12px;background:#ffe1ea;border-radius:22px;padding:14px 18px;margin:18px 0;flex-wrap:wrap}
+.cr-hc b{font:800 18px "Unbounded",Manrope,sans-serif}
+.cr-hc span{flex:1;font-weight:700;color:var(--wine)}
+.cr-app .bnav{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cr-bn button b{font-size:20px;line-height:1}
+@media (max-width:860px){.cr-grid{grid-template-columns:1fr}.cr-top{padding:18px}.cr-top h1{font-size:24px}.cr-gn{width:64px;height:64px}.cr-msgs{height:240px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ff2e6e">
 </head>
@@ -1540,7 +1603,7 @@ function onlineStart(c){if(c===undefined){c='';try{c=localStorage.getItem('pcode
  google.script.run.withSuccessHandler(r=>{if(!r||!r.ok){try{localStorage.removeItem('pcode')}catch(_){}if(c)return onlineStart('');SETMSG='Вход не настроен. Нужна строка с ролью child в листе «Доступ»';view='setup';render();return}window.P_CODE=c;window.P_USER=r;bootLoad()}).withFailureHandler(e=>{SETMSG='Сервер не ответил. Проверьте интернет';view='setup';render()}).login(c)}
 const mergeSt=(a,b)=>{if(Array.isArray(a)&&Array.isArray(b))return b.length>a.length?b:a;if(a&&b&&typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)&&!Array.isArray(b)){const o=Object.assign({},a);for(const k in b)o[k]=(k in a)?mergeSt(a[k],b[k]):b[k];return o}if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);return a===undefined?b:a};
 function errHook(){window.__errSend=m=>gs('log','Ошибка страницы',0,m).catch(()=>{});(window.__ERRQ||[]).slice(0,5).forEach(m=>window.__errSend(m));window.__errShow=()=>{if(!window.P_USER||window.P_USER.role!=='parent'||!document.body)return;let b=document.getElementById('perr');if(!b){b=document.createElement('div');b.id='perr';b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#fee4e2;color:#b42318;border:1px solid #fda29b;border-radius:12px;padding:8px 12px;font:12px/1.4 monospace;white-space:pre-wrap;max-height:40vh;overflow:auto;cursor:pointer';b.title='Скрыть';b.onclick=()=>b.remove();document.body.appendChild(b)}b.textContent='Ошибка (пришлите снимок): '+(window.__ERRQ||[]).slice(-3).join(' | ')};if((window.__ERRQ||[]).length)window.__errShow()}
-function bootLoad(){return gs('boot').then(b=>{
+function bootLoad(){if(window.P_USER&&P_USER.role!=='child'&&localStorage.getItem('lzmember')==='1')return frBoot(P_USER);return gs('boot').then(b=>{
   if(b.avatar)AVA_IMG=b.avatar;
   let sv=null;if(b.state){try{sv=JSON.parse(b.state)}catch(e){}}
   const first=!S._sync;if(sv)S=first?mergeSt(sv,S):Object.assign(S,sv);S._sync=1;window.LZ_READY=1;if(first||!sv)save();
@@ -1641,7 +1704,7 @@ var LOGO2='<svg viewBox="0 0 44 44" role="img" aria-label="Портал Лизы
 function thumb(k){return '<span class="th">'+(THB[k]||THB.today)+'</span>'}
 var TOAST2=null;
 function toast2(m){var o=document.getElementById('toast2');if(o)o.remove();var t=document.createElement('div');t.id='toast2';t.className='toast2';t.textContent=m;document.body.appendChild(t);clearTimeout(TOAST2);TOAST2=setTimeout(function(){t.remove()},2600)}
-function shell(inner,cur){
+function shell(inner,cur){if(window.FRM)return frShell(inner,cur);
  var g=V2G[view]||V2G[cur]||'today';
  var tn=function(k){var go=k==='today'?'home':k;return '<button class="tn" data-go="'+go+'" aria-current="'+(g===k)+'">'+GIC[k]+'<span>'+GRP[k]+'</span></button>'};
  var bn=function(k,t){var go=k==='today'?'home':k;return '<button data-go="'+go+'" aria-current="'+(g===k)+'">'+GIC[k]+t+'</button>'};
@@ -1939,34 +2002,37 @@ var DUG=[
  {id:'five',ic:'⭕',t:'5 в ряд',s:'Поставь пять значков в линию',bg:'#ff2e6e',h:'Ходите по очереди. Кто первым поставит 5 своих значков в ряд (прямо или наискосок), тот выиграл.'}];
 var DUL={fam:'Семейный чемпионат',fr:'Чемпионат подружек'};
 var DUGN={n:'Джинн',e:'🧞',lg:'',bot:1};
-function duX(){if(!S.duel)S.duel={pl:[{n:'Папа',e:'👨',lg:'fam'},{n:'Мама',e:'👩',lg:'fam'}],res:[],best:{}};return S.duel}
-function duPl(n){if(n==='Лиза')return {n:'Лиза',e:'👧',lg:'*'};if(n==='Джинн')return DUGN;return duX().pl.find(function(p){return p.n===n})||{n:n,e:'🙂',lg:'fam'}}
+function duX(){if(!S.duel)S.duel={pl:window.FRM?[{n:FR.name,e:'🙂',lg:duMyLg()}]:[{n:'Папа',e:'👨',lg:'fam'},{n:'Вика',e:'👩',lg:'fam'}],res:[],best:{}};return S.duel}
+function duMe(){return window.FRM?FR.name:'Лиза'}
+function duMyLg(){var m=(CR.mem||[]).find(function(x){return x.name===FR.name});return m&&m.role!=='friend'?'fam':'fr'}
+function duPl(n){if(n==='Лиза')return {n:'Лиза',e:'👧',lg:'*'};if(window.FRM&&n===FR.name)return {n:n,e:'🙂',lg:duMyLg()};if(n==='Джинн')return DUGN;return duX().pl.find(function(p){return p.n===n})||{n:n,e:'🙂',lg:'fam'}}
 function duMonth(){return today.slice(0,7)}
 function duWeek(){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
 /* таблица лиги: очки за матчи сезона (месяц), победа +3, ничья +1, участие +1 */
 function duTable(lg,since){var X=duX(),T={};
  function row(n){return T[n]||(T[n]={n:n,m:0,w:0,p:0})}
  row('Лиза');X.pl.filter(function(p){return p.lg===lg}).forEach(function(p){row(p.n)});
- X.res.forEach(function(r){if(r.lg!==lg)return;if(since?r.t<since:r.d.slice(0,7)!==duMonth())return;
+ duAll().forEach(function(r){if(r.lg!==lg)return;if(since?r.t<since:r.d.slice(0,7)!==duMonth())return;
   [[r.a,r.w===0],[r.b,r.w===1]].forEach(function(z){var o=row(z[0]);o.m++;o.p+=1+(z[1]?3:r.w===-1?1:0);if(z[1])o.w++})});
  return Object.keys(T).map(function(k){return T[k]}).sort(function(a,b){return b.p-a.p||b.w-a.w||a.m-b.m})}
+function duAll(){var X=duX(),L=X.res.slice(),T={};L.forEach(function(r){T[r.t]=1});(CR.feed||[]).forEach(function(x){if(x.k==='match'&&x.data&&!T[x.data.t]){T[x.data.t]=1;L.push(x.data)}});return L}
 function duLeader(lg){var t=duTable(lg,duWeek());return t[0]&&t[0].p>0?t[0]:null}
 function duAva(n){var p=duPl(n);return '<span class="du-av">'+p.e+'</span>'}
 function duTableHtml(lg){var t=duTable(lg),wl=duLeader(lg);
  return '<div class="du-tb"><div class="du-tr du-th"><span>#</span><span>Игрок</span><span>Матчи</span><span>Победы</span><span>Очки</span></div>'
-  +t.map(function(r,i){return '<div class="du-tr'+(r.n==='Лиза'?' me':'')+'"><span class="du-pos">'+(i===0&&r.p>0?'🥇':i===1&&r.p>0?'🥈':i===2&&r.p>0?'🥉':i+1)+'</span><span class="du-nm">'+duAva(r.n)+esc(r.n)+(wl&&wl.n===r.n?' <i class="du-cup" title="Лидер недели">🏆</i>':'')+'</span><span>'+r.m+'</span><span>'+r.w+'</span><b>'+r.p+'</b></div>'}).join('')
+  +t.map(function(r,i){return '<div class="du-tr'+(r.n===duMe()?' me':'')+'"><span class="du-pos">'+(i===0&&r.p>0?'🥇':i===1&&r.p>0?'🥈':i===2&&r.p>0?'🥉':i+1)+'</span><span class="du-nm">'+duAva(r.n)+esc(r.n)+(wl&&wl.n===r.n?' <i class="du-cup" title="Лидер недели">🏆</i>':'')+'</span><span>'+r.m+'</span><span>'+r.w+'</span><b>'+r.p+'</b></div>'}).join('')
   +'</div>'}
-function duRecent(){var L=duX().res.slice(-6).reverse();if(!L.length)return '<p class="du-mute">Здесь появятся сыгранные матчи.</p>';
+function duRecent(){var L=duAll().sort(function(a,b){return a.t-b.t}).slice(-6).reverse();if(!L.length)return '<p class="du-mute">Здесь появятся сыгранные матчи.</p>';
  return '<div class="du-rc">'+L.map(function(r){var g=DUG.find(function(x){return x.id===r.g})||{ic:'🎮',t:''};var w=r.w===0?r.a:r.w===1?r.b:'';
   return '<div class="du-rci"><span class="du-rg">'+g.ic+'</span><span>'+esc(r.a)+' <b>'+r.sa+':'+r.sb+'</b> '+esc(r.b)+'</span><em>'+(w?'победа: '+esc(w):'ничья')+(r.lg?'':' · тренировка')+'</em></div>'}).join('')+'</div>'}
 /* блок на главной: вместе — сверху */
-function duHome(){var l=duLeader('fam'),t=duTable('fam'),me=t.find(function(r){return r.n==='Лиза'})||{p:0},pos=t.indexOf(me)+1;
+function duHome(){if(window.FRM)return '';var l=duLeader('fam'),t=duTable('fam'),me=t.find(function(r){return r.n==='Лиза'})||{p:0},pos=t.indexOf(me)+1;
  return '<section class="du-hm"><div class="du-hm-t"><span class="du-hm-ic">🏓⚡🧮</span><div><b>Играем вместе</b><p>'+(l?'Лидер недели: '+duAva(l.n)+esc(l.n)+' · ':'')+'Лиза в семейном чемпионате — '+(me.p?pos+' место, '+me.p+' '+plural(me.p,'очко','очка','очков'):'пока без очков, сыграй первый матч!')+'</p></div></div>'
   +'<div class="du-hm-a"><button class="b1" data-go="duel">Сыграть вдвоём</button><button class="b3" data-dug="pong" data-duopp="Джинн">Пинг-понг с Джинном</button></div></section>'}
 function duelView(){var X=duX();
  if(DU.run)return shell(duPlayHtml(),'duel');
  if(DU.g)return shell(duSetupHtml(),'duel');
- var lg=DU.tab,par=!!window.P_PCODE;
+ if(window.FRM)DU.tab=duMyLg();var lg=DU.tab,par=!!window.P_PCODE;
  var net='<section class="du-net"><div><b>Через интернет</b><p>Скоро: позовёшь маму, бабушку или подружку из дома. Рядом с игрой будет чат и голос, а матч сразу попадёт в таблицу.</p></div><span class="du-soon">скоро</span></section>';
  var games='<div class="du-gg">'+DUG.map(function(g){var b=X.best[g.id];return '<div class="du-gc" style="--c:'+g.bg+'"><div class="du-gi">'+g.ic+'</div><b>'+g.t+'</b><span>'+g.s+'</span>'+(b?'<em>'+duBestTxt(g.id,b)+'</em>':'')+'<div class="du-gb"><button class="b2" data-dug="'+g.id+'">Вдвоём</button><button class="b3" data-dug="'+g.id+'" data-duopp="Джинн">С Джинном</button></div></div>'}).join('')+'</div>';
  var pl=X.pl.filter(function(p){return p.lg===lg});
@@ -1974,26 +2040,26 @@ function duelView(){var X=duX();
   :'<button class="b3 du-addb" data-duadd="1">+ Добавить игрока</button>';
  var plh='<div class="du-pls">'+pl.map(function(p){return '<span class="du-pl">'+p.e+' '+esc(p.n)+(par?'<button data-dudel="'+esc(p.n)+'" title="Убрать">✕</button>':'')+'</span>'}).join('')+adder+'</div>';
  return shell('<div class="h3w du"><section class="du-top"><div><h1>Вместе</h1><p>Играй с семьёй и подружками. Кто больше наберёт очков за месяц, тот чемпион!</p></div><span class="gnav du-gn">'+GENIE_FULL+'</span></section>'
-  +'<section class="shelf"><div class="shh"><h2>Игры вдвоём</h2><em>на одном экране или с Джинном</em></div>'+games+'</section>'+net
-  +'<section class="du-ch"><div class="du-tabs">'+['fam','fr'].map(function(k){return '<button class="'+(lg===k?'on':'')+'" data-dutab="'+k+'">'+(k==='fam'?'👨‍👩‍👧 ':'👭 ')+DUL[k]+'</button>'}).join('')+'</div>'
+  +'<section class="shelf"><div class="shh"><h2>Игры вдвоём</h2><em>на одном экране или с Джинном</em></div>'+games+'</section>'+(typeof crHomeCard==='function'?crHomeCard():'')+net
+  +'<section class="du-ch"><div class="du-tabs">'+(window.FRM?[duMyLg()]:['fam','fr']).map(function(k){return '<button class="'+(lg===k?'on':'')+'" data-dutab="'+k+'">'+(k==='fam'?'👨‍👩‍👧 ':'👭 ')+DUL[k]+'</button>'}).join('')+'</div>'
   +'<p class="du-mute">Сезон: '+new Date().toLocaleDateString('ru-RU',{month:'long'})+'. Победа +3, ничья +1, за каждый матч +1. Лидер недели получает кубок 🏆.</p>'
   +duTableHtml(lg)+plh+'</section><section class="shelf"><div class="shh"><h2>Последние матчи</h2></div>'+duRecent()+'</section></div>','duel')}
 function duBestTxt(g,b){return g==='react'?'рекорд Лизы: '+b+' мс':g==='math'?'лучшая серия: '+b:g==='pong'?'длинный розыгрыш: '+b:'побед над Джинном: '+b}
 function duSetupHtml(){var g=DUG.find(function(x){return x.id===DU.g}),X=duX(),bot=DU.opp==='Джинн';
- var opp=bot?'':'<div class="du-row"><b>С кем играешь?</b><div class="du-chips">'+X.pl.map(function(p){return '<button class="'+(DU.opp===p.n?'on':'')+'" data-duopp="'+esc(p.n)+'">'+p.e+' '+esc(p.n)+'<small>'+(p.lg==='fam'?'семья':'подружка')+'</small></button>'}).join('')+'</div></div>';
+ var opp=bot||window.FRM?'':'<div class="du-row"><b>С кем играешь?</b><div class="du-chips">'+X.pl.map(function(p){return '<button class="'+(DU.opp===p.n?'on':'')+'" data-duopp="'+esc(p.n)+'">'+p.e+' '+esc(p.n)+'<small>'+(p.lg==='fam'?'семья':'подружка')+'</small></button>'}).join('')+'</div></div>';
  var lvl=bot?'<div class="du-row"><b>Джинн играет</b><div class="du-chips">'+['легко','средне','трудно'].map(function(t,i){return '<button class="'+(DU.lvl===i?'on':'')+'" data-dulvl="'+i+'">'+t+'</button>'}).join('')+'</div></div>':'';
  var ser='<div class="du-row"><b>Матч до</b><div class="du-chips">'+[1,2,3].map(function(n){return '<button class="'+(DU.ser===n?'on':'')+'" data-duser="'+n+'">'+n+' '+plural(n,'победы','побед','побед')+'</button>'}).join('')+'</div></div>';
- var fo=!bot&&DU.opp?'<div class="du-row"><b>Фора для Лизы</b><div class="du-chips"><button class="'+(duFora()?'on':'')+'" data-dufora="1">Да</button><button class="'+(!duFora()?'on':'')+'" data-dufora="0">Нет, на равных</button></div><small class="du-mute">'+duForaTxt(g.id)+'</small></div>':'';
+ var fo=!bot&&(DU.opp||window.FRM)?'<div class="du-row"><b>Фора для Лизы</b><div class="du-chips"><button class="'+(duFora()?'on':'')+'" data-dufora="1">Да</button><button class="'+(!duFora()?'on':'')+'" data-dufora="0">Нет, на равных</button></div><small class="du-mute">'+duForaTxt(g.id)+'</small></div>':'';
  return '<div class="h3w du"><button class="du-bk" data-duback="1">← Вместе</button><section class="du-set" style="--c:'+g.bg+'"><div class="du-gi big">'+g.ic+'</div><div><h1>'+g.t+'</h1><p>'+esc(g.h)+'</p></div></section>'
-  +'<section class="du-opts">'+opp+lvl+ser+fo+'<button class="b1 du-go" data-dustart="1"'+(bot||DU.opp?'':' disabled')+'>Начать матч</button></section></div>'}
-function duFora(){if(DU.fora!=null)return DU.fora;var p=duPl(DU.opp);return p.lg==='fam'}
+  +'<section class="du-opts">'+opp+lvl+ser+fo+'<button class="b1 du-go" data-dustart="1"'+(bot||DU.opp||window.FRM?'':' disabled')+'>Начать матч</button></section></div>'}
+function duFora(){if(DU.fora!=null)return DU.fora;if(window.FRM)return duMyLg()==='fam';var p=duPl(DU.opp);return p.lg==='fam'}
 function duForaTxt(g){return g==='pong'?'У Лизы ракетка больше, у соперника меньше.':g==='math'?'Сопернику достаются примеры потруднее.':g==='react'?'Сопернику добавляется 0,15 секунды.':'Лиза ходит первой и в каждой партии.'}
 /* ---------- матч ---------- */
-function duStartMatch(){var bot=DU.opp==='Джинн';DU.run={g:DU.g,a:'Лиза',b:bot?'Джинн':DU.opp,bot:bot,lvl:DU.lvl,fora:!bot&&duFora(),ser:DU.ser,wa:0,wb:0,st:null,over:0,lg:bot?'':duPl(DU.opp).lg};duNewRound()}
+function duStartMatch(){var bot=DU.opp==='Джинн',F=window.FRM;DU.run={g:DU.g,a:bot&&F?FR.name:'Лиза',b:bot?'Джинн':F?FR.name:DU.opp,bot:bot,lvl:DU.lvl,fora:!bot&&duFora(),ser:DU.ser,wa:0,wb:0,st:null,over:0,lg:bot?'':F?duMyLg():duPl(DU.opp).lg};duNewRound()}
 function duNewRound(){var r=DU.run;r.st=null;r.msg=''}
 function duPlayHtml(){var r=DU.run,g=DUG.find(function(x){return x.id===r.g});
  var sb='<div class="du-sb"><span class="du-sa">'+duAva(r.a)+esc(r.a)+'</span><span class="du-ss"><b>'+r.wa+'</b> : <b>'+r.wb+'</b><small>партии · до '+r.ser+'</small></span><span class="du-sbb">'+esc(r.b)+duAva(r.b)+'</span></div>';
- var end=r.over?'<div class="du-end"><div class="du-endb"><div class="du-tro">'+(r.wa>r.wb?'🏆':'🤝')+'</div><h2>'+(r.wa>r.wb?'Победа Лизы!':r.wb>r.wa?'Победа: '+esc(r.b)+'!':'Ничья!')+'</h2><p>'+r.wa+' : '+r.wb+(r.lg?' · +'+(r.wa>r.wb?4:1)+' '+plural(r.wa>r.wb?4:1,'очко','очка','очков')+' Лизе в «'+DUL[r.lg]+'»':' · тренировка с Джинном')+'</p><div class="du-gb"><button class="b1" data-durev="1">Реванш</button><button class="b3" data-duback="1">Другая игра</button></div></div></div>':'';
+ var end=r.over?'<div class="du-end"><div class="du-endb"><div class="du-tro">'+(r.wa>r.wb?'🏆':'🤝')+'</div><h2>'+(r.wa>r.wb?'Победа: '+esc(r.a)+'!':r.wb>r.wa?'Победа: '+esc(r.b)+'!':'Ничья!')+'</h2><p>'+r.wa+' : '+r.wb+(r.lg?' · +'+(r.wa>r.wb?4:1)+' '+plural(r.wa>r.wb?4:1,'очко','очка','очков')+' '+esc(r.a)+' в «'+DUL[r.lg]+'»':' · тренировка с Джинном')+'</p><div class="du-gb"><button class="b1" data-durev="1">Реванш</button><button class="b3" data-duback="1">Другая игра</button></div></div></div>':'';
  return '<div class="du du-pw"><div class="du-bar"><button class="du-bk" data-duquit="1">← Выйти</button><b>'+g.ic+' '+g.t+'</b>'+(r.fora?'<span class="du-fo">фора</span>':'')+'</div>'+sb+'<div class="du-stage du-'+r.g+'" id="dustage"></div>'+end+'</div>'}
 function duRoundWin(w){var r=DU.run;if(!r||r.over)return;if(w===0)r.wa++;else r.wb++;duStopLoops();
  if(r.wa>=r.ser||r.wb>=r.ser){r.over=1;duFinish()}else{try{sfx.ok()}catch(e){}setTimeout(function(){if(DU.run===r){duNewRound();render()}},900)}
@@ -2001,8 +2067,9 @@ function duRoundWin(w){var r=DU.run;if(!r||r.over)return;if(w===0)r.wa++;else r.
 function duFinish(){var r=DU.run,X=duX(),w=r.wa>r.wb?0:r.wb>r.wa?1:-1;
  X.res.push({t:Date.now(),d:today,g:r.g,a:r.a,b:r.b,sa:r.wa,sb:r.wb,w:w,lg:r.lg});if(X.res.length>300)X.res=X.res.slice(-300);
  if(r.bot&&w===0&&r.g==='five')X.best.five=(X.best.five||0)+1;
- var k='du:'+today;if((S.done[k]||0)<5)addStar(w===0?3:1,k);else save();
- try{if(w===0){sfx.great();confetti();genieSay(r.bot?'Ты обыграла меня! Ещё разок?':'Победа! Лиза, ты чемпион матча!')}else genieSay(r.bot?'В этот раз я. Реванш?':'Хорошая игра! Реванш?')}catch(e){}
+ var k='du:'+today;if(!window.FRM&&(S.done[k]||0)<5)addStar(w===0?3:1,k);else save();
+ var opp=r.a===duMe()?r.b:r.a;if(r.lg&&ONLINE&&window.P_CODE!=null&&(CR.mem||[]).some(function(m){return m.name===opp})){var rec=X.res[X.res.length-1];crPost(opp,'match','',rec).catch(function(){})}
+ try{if(w===0){sfx.great();confetti();genieSay(r.bot?'Ты обыграла меня! Ещё разок?':'Победа! '+r.a+', ты чемпион матча!')}else genieSay(r.bot?'В этот раз я. Реванш?':'Хорошая игра! Реванш?')}catch(e){}
  setTimeout(render,700)}
 function duStopLoops(){cancelAnimationFrame(DU.raf);DU.raf=0;DU.tm.forEach(clearTimeout);DU.tm=[]}
 function duStop(){duStopLoops()}
@@ -2010,7 +2077,7 @@ function duBind(){duStopLoops();var r=DU.run,el=document.getElementById('dustage
  if(r.g==='pong')duPong(el);else if(r.g==='math')duMath(el);else if(r.g==='react')duReact(el);else duFive(el)}
 function duLater(f,ms){DU.tm.push(setTimeout(f,ms))}
 /* ---------- пинг-понг ---------- */
-function duPong(el){var r=DU.run,W=800,H=480;el.innerHTML='<canvas id="dupc" width="'+W+'" height="'+H+'"></canvas><div class="du-hint">'+(r.bot?'Тяни пальцем или мышкой по полю, клавиши W и S':'Лиза — левая половина, соперник — правая')+'</div>';
+function duPong(el){var r=DU.run,W=800,H=480;el.innerHTML='<canvas id="dupc" width="'+W+'" height="'+H+'"></canvas><div class="du-hint">'+(r.bot?'Тяни пальцем или мышкой по полю, клавиши W и S':esc(r.a)+' — левая половина, '+esc(r.b)+' — правая')+'</div>';
  var cv=el.querySelector('canvas'),x=cv.getContext('2d');
  var st=r.st||(r.st={sa:0,sb:0,ya:H/2,yb:H/2,bx:W/2,by:H/2,vx:0,vy:0,serve:1.2,dir:Math.random()<.5?-1:1,hits:0,best:0});
  var ha=r.fora?120:90,hb=r.fora?72:90,keys={},tch={};
@@ -2052,7 +2119,7 @@ function duQ(hard){var o=Math.random(),a,b,q,ans;
  var opts=[ans];while(opts.length<3){var v=ans+(Math.floor(Math.random()*7)-3)*(hard?2:1);if(v>=0&&opts.indexOf(v)<0)opts.push(v)}opts.sort(function(){return Math.random()-.5});return {q:q,a:ans,o:opts}}
 function duMath(el){var r=DU.run,st=r.st||(r.st={sa:0,sb:0,lock:[0,0],strk:0,cur:null});
  function nq(){st.cur=[duQ(false),duQ(r.fora)];draw();if(r.bot){var d=[4200,3000,2000][r.lvl]+Math.random()*1200;duLater(function(){if(!DU.run||DU.run.st!==st)return;if(Math.random()<[.75,.85,.93][r.lvl])pick(1,st.cur[1].a);else pick(1,-999)},d)}}
- function half(i){var q=st.cur[i];return '<div class="du-mh'+(st.lock[i]>Date.now()?' lock':'')+'" data-side="'+i+'"><div class="du-mn">'+(i?esc(r.b):'Лиза')+' · '+(i?st.sb:st.sa)+'/7</div><div class="du-mq">'+q.q+' = ?</div><div class="du-mo">'+q.o.map(function(v,k){return '<button data-duans="'+i+':'+v+'"'+(i&&r.bot?' disabled':'')+'><small>'+(i?[8,9,0][k]:k+1)+'</small>'+v+'</button>'}).join('')+'</div></div>'}
+ function half(i){var q=st.cur[i];return '<div class="du-mh'+(st.lock[i]>Date.now()?' lock':'')+'" data-side="'+i+'"><div class="du-mn">'+(i?esc(r.b):esc(r.a))+' · '+(i?st.sb:st.sa)+'/7</div><div class="du-mq">'+q.q+' = ?</div><div class="du-mo">'+q.o.map(function(v,k){return '<button data-duans="'+i+':'+v+'"'+(i&&r.bot?' disabled':'')+'><small>'+(i?[8,9,0][k]:k+1)+'</small>'+v+'</button>'}).join('')+'</div></div>'}
  function draw(){el.innerHTML='<div class="du-mw">'+half(0)+half(1)+'</div>'}
  function pick(i,v){if(!st.cur||st.lock[i]>Date.now())return;if(v===st.cur[i].a){if(i===0){st.sa++;st.strk++;var X=duX();if(st.strk>(X.best.math||0))X.best.math=st.strk}else{st.sb++;st.strk=0}try{sfx.ok()}catch(e){}
    if(st.sa>=7||st.sb>=7){var w=st.sa>=7?0:1;r.st=null;save();duRoundWin(w);return}DU.tm.forEach(clearTimeout);DU.tm=[];nq()}
@@ -2062,14 +2129,14 @@ function duMath(el){var r=DU.run,st=r.st||(r.st={sa:0,sb:0,lock:[0,0],strk:0,cur
  if(st.cur)draw();else nq()}
 /* ---------- реакция ---------- */
 function duReact(el){var r=DU.run,st=r.st||(r.st={sa:0,sb:0,ph:0,t0:0});
- function draw(msg){el.innerHTML='<div class="du-rw ph'+st.ph+'"><button class="du-rb" data-dur="0"><b>Лиза</b><span>'+st.sa+'/5</span></button><div class="du-rl"><i></i><p>'+(msg||'')+'</p></div><button class="du-rb" data-dur="1"'+(r.bot?' disabled':'')+'><b>'+esc(r.b)+'</b><span>'+st.sb+'/5</span></button></div>'}
+ function draw(msg){el.innerHTML='<div class="du-rw ph'+st.ph+'"><button class="du-rb" data-dur="0"><b>'+esc(r.a)+'</b><span>'+st.sa+'/5</span></button><div class="du-rl"><i></i><p>'+(msg||'')+'</p></div><button class="du-rb" data-dur="1"'+(r.bot?' disabled':'')+'><b>'+esc(r.b)+'</b><span>'+st.sb+'/5</span></button></div>'}
  function go(){st.ph=1;draw('Приготовились…');duLater(function(){st.ph=2;st.t0=performance.now();draw('ЖМИ!');
    if(r.bot)duLater(function(){press(1)},[430,330,250][r.lvl]+Math.random()*120)},1500+Math.random()*2500)}
- function press(i){if(st.ph===1){DU.tm.forEach(clearTimeout);DU.tm=[];point(1-i,(i?esc(r.b):'Лиза')+' нажал'+(i?'':'а')+' рано!');return}
+ function press(i){if(st.ph===1){DU.tm.forEach(clearTimeout);DU.tm=[];point(1-i,(i?esc(r.b):esc(r.a))+' — рано!');return}
   if(st.ph!==2)return;var ms=performance.now()-st.t0;if(i===1&&r.fora)ms+=150;
   if(i===1&&r.fora){var wait=150;st.ph=3;duLater(function(){if(st.ph===3)win(1,ms)},wait);st.pend=1;return}
   if(st.ph===3&&i===0){st.ph=2}win(i,ms)}
- function win(i,ms){if(st.ph===4)return;st.ph=4;DU.tm.forEach(clearTimeout);DU.tm=[];if(i===0){var X=duX(),m=Math.round(ms);if(!X.best.react||m<X.best.react)X.best.react=m}point(i,(i?esc(r.b):'Лиза')+' — '+Math.round(ms)+' мс')}
+ function win(i,ms){if(st.ph===4)return;st.ph=4;DU.tm.forEach(clearTimeout);DU.tm=[];if(i===0){var X=duX(),m=Math.round(ms);if(!X.best.react||m<X.best.react)X.best.react=m}point(i,(i?esc(r.b):esc(r.a))+' — '+Math.round(ms)+' мс')}
  function point(i,msg){if(i===0)st.sa++;else st.sb++;st.ph=4;try{sfx.tap()}catch(e){}draw(msg);
   if(st.sa>=5||st.sb>=5){var w=st.sa>=5?0:1;r.st=null;save();duLater(function(){duRoundWin(w)},900);return}duLater(go,1400)}
  el.onpointerdown=function(e){var b=e.target.closest('[data-dur]');if(!b||b.disabled)return;e.preventDefault();var i=+b.dataset.dur;if(st.ph===3&&i===0){st.ph=2;win(0,performance.now()-st.t0);return}press(i)};
@@ -2078,7 +2145,7 @@ function duReact(el){var r=DU.run,st=r.st||(r.st={sa:0,sb:0,ph:0,t0:0});
 /* ---------- 5 в ряд ---------- */
 function duFive(el){var r=DU.run,N=10,st=r.st||(r.st={b:Array(N*N).fill(-1),turn:(r.fora||r.bot?0:(r.wa+r.wb)%2),last:-1,win:null});
  function line(i,p){var x=i%N,y=Math.floor(i/N),best=[];[[1,0],[0,1],[1,1],[1,-1]].forEach(function(d){var c=[i];[1,-1].forEach(function(s){var k=1;while(1){var xx=x+d[0]*k*s,yy=y+d[1]*k*s;if(xx<0||yy<0||xx>=N||yy>=N||st.b[yy*N+xx]!==p)break;c.push(yy*N+xx);k++}});if(c.length>best.length)best=c});return best}
- function draw(){el.innerHTML='<div class="du-fw"><div class="du-ft">'+(st.win?'':'Ходит: '+(st.turn?esc(r.b)+' <i class="o">○</i>':'Лиза <i class="x">✕</i>'))+'</div><div class="du-fb">'+st.b.map(function(v,i){return '<button data-duf="'+i+'" class="'+(v===0?'x':v===1?'o':'')+(i===st.last?' last':'')+(st.win&&st.win.indexOf(i)>=0?' win':'')+'"'+(v>=0||st.win||(r.bot&&st.turn)?' disabled':'')+'>'+(v===0?'✕':v===1?'○':'')+'</button>'}).join('')+'</div></div>'}
+ function draw(){el.innerHTML='<div class="du-fw"><div class="du-ft">'+(st.win?'':'Ходит: '+(st.turn?esc(r.b)+' <i class="o">○</i>':esc(r.a)+' <i class="x">✕</i>'))+'</div><div class="du-fb">'+st.b.map(function(v,i){return '<button data-duf="'+i+'" class="'+(v===0?'x':v===1?'o':'')+(i===st.last?' last':'')+(st.win&&st.win.indexOf(i)>=0?' win':'')+'"'+(v>=0||st.win||(r.bot&&st.turn)?' disabled':'')+'>'+(v===0?'✕':v===1?'○':'')+'</button>'}).join('')+'</div></div>'}
  function put(i){if(st.win||st.b[i]>=0)return;var p=st.turn;st.b[i]=p;st.last=i;try{sfx.tap()}catch(e){}var l=line(i,p);
   if(l.length>=5){st.win=l;draw();r.st=null;save();duLater(function(){duRoundWin(p)},1100);return}
   if(st.b.indexOf(-1)<0){st.win=[];draw();r.st=null;duLater(function(){duNewRound();render()},1100);return}
@@ -2101,7 +2168,7 @@ function duClick(d){
  if(d.dulvl){DU.lvl=+d.dulvl;render();return true}
  if(d.duser){DU.ser=+d.duser;render();return true}
  if(d.dufora){DU.fora=d.dufora==='1';render();return true}
- if(d.dustart){if(!DU.opp)return true;duStartMatch();render();scrollTo(0,0);return true}
+ if(d.dustart){if(!DU.opp&&!window.FRM)return true;duStartMatch();render();scrollTo(0,0);return true}
  if(d.durev){duStartMatch();render();return true}
  if(d.duquit){duStopLoops();DU.run=null;render();return true}
  if(d.duback){duStopLoops();DU.run=null;DU.g=null;render();return true}
@@ -2115,6 +2182,109 @@ addEventListener('keyup',function(e){var K=DU.keys;if(!K)return;var k=e.key.toLo
 XV.duel=duelView;V2G.duel='duel';GRP.duel='Вместе';
 GIC.duel='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8" r="3"/><path d="M2.5 20c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><path d="M13 15.4c1-.3 2.1-.4 3.5-.4 2.7 0 4.9 1.7 5.5 5"/></svg>';
 (function(){var _x=x2Click;x2Click=function(d){return duClick(d)||_x(d)}})();
+
+/* ---------- «Круг»: подружки (кабинет подружки view 'friend', у Лизы view 'circle', префикс cr-) ---------- */
+var FR={name:'',on:0};window.FRM=0;
+var CR={feed:[],since:'',mem:[],iv:0,busy:0,col:'#ff2e6e',sz:6,pend:null,seen:{},msg:''};
+var CRST=['❤️','😂','😮','👏','🌟','🦄','🐱','🔥'];
+var CRG=[['blocks','Блокопад','🧱'],['2048','2048','🔢']];
+function crF(n,e){return /а$/.test(n)?n.slice(0,-1)+e:n}
+function crMe(){return FRM?FR.name:'Лиза'}
+function crFriends(){return CR.mem.filter(function(m){return m.role!=='child'&&m.name!==crMe()}).map(function(m){return m.name})}
+function crOther(){if(FRM)return 'Лиза';var f=crFriends();if(!CR.who||f.indexOf(CR.who)<0)CR.who=f[0]||'';return CR.who}
+function crPoll(){if(CR.busy||CR.off||!ONLINE)return Promise.resolve();CR.busy=1;
+ return gs('circleFeed',CR.since).then(function(r){CR.busy=0;if(r.members)CR.mem=r.members;(r.list||[]).forEach(function(x){if(!CR.feed.some(function(y){return y.id===x.id}))CR.feed.push(x)});
+  if(CR.feed.length)CR.since=CR.feed[CR.feed.length-1].id;if(CR.feed.length>400)CR.feed=CR.feed.slice(-400);
+  if((view==='friend'||view==='circle'||(view==='duel'&&!DU.run&&!DU.g))&&!crTyping())crRefresh()}).catch(function(e){CR.busy=0;if(/Неизвестная функция|не может выполнять/.test(String(e&&e.message||e)))CR.off=1})}
+function crTyping(){var a=document.activeElement;return a&&a.id==='crin'&&a.value}
+function crRefresh(){var y=scrollY;render();scrollTo(0,y)}
+function crPost(to,k,t,data){return gs('circlePost',to,k,t||'',data==null?null:data).then(function(r){CR.feed.push({id:r.id,d:r.d,from:crMe(),to:to,k:k,t:r.t!=null?r.t:(t||''),data:data});CR.since=r.id;return r})}
+function crPair(x,o){return (x.from===crMe()&&x.to===o)||(x.from===o&&x.to===crMe())}
+function crTime(d){return String(d||'').slice(11,16)}
+/* чат */
+function crChat(o){var L=CR.feed.filter(function(x){return (x.k==='msg'||x.k==='voice')&&crPair(x,o)}).slice(-60);
+ return '<section class="cr-card cr-chat"><div class="cr-h"><b>💬 Чат с '+esc(crF(o,'ой'))+'</b><span class="cr-mute">только для вас двоих</span></div><div class="cr-msgs" id="crmsgs">'
+  +(L.length?L.map(function(x){var me=x.from===crMe();return '<div class="cr-m'+(me?' me':'')+'"><div class="cr-b">'+(x.data&&x.data.st?'<span class="cr-big">'+esc(x.data.st)+'</span>':esc(x.t))+'</div><small>'+crTime(x.d)+'</small></div>'}).join(''):'<p class="cr-mute cr-empty">Напиши первой! Например: «Привет! Сыграем?»</p>')
+  +'</div><div class="cr-st">'+CRST.map(function(s){return '<button data-crst="'+s+'" aria-label="Наклейка">'+s+'</button>'}).join('')+'</div>'
+  +'<div class="cr-in"><input id="crin" maxlength="200" placeholder="Сообщение…" autocomplete="off"><button class="b1" data-crsend="1">Отправить</button></div>'+(CR.msg?'<p class="cr-err">'+esc(CR.msg)+'</p>':'')+'</section>'}
+/* вызовы на рекорд (игры Игротеки, где есть счёт) */
+function crBest(g){try{return arX().best[g]||0}catch(e){return 0}}
+function crCh(o){var L=CR.feed.filter(function(x){return x.k==='challenge'&&crPair(x,o)}).slice(-6).reverse();
+ var res=function(id){return CR.feed.filter(function(x){return x.k==='result'&&x.data&&x.data.id===id})[0]};
+ var send='<div class="cr-chs">'+CRG.map(function(g){var b=crBest(g[0]);return '<div class="cr-chg"><span>'+g[2]+' '+g[1]+'</span><small>твой рекорд: '+(b||'—')+'</small><button class="b3" data-crch="'+g[0]+'"'+(b?'':' disabled')+'>Вызвать '+esc(crF(o,'у'))+'</button></div>'}).join('')+'</div>';
+ var inc=L.map(function(x){var g=CRG.find(function(z){return z[0]===x.data.g})||['','Игра','🎮'],r=res(x.id),mine=x.from===crMe();
+  return '<div class="cr-ci'+(r?' done':'')+'"><span class="cr-ic">'+g[2]+'</span><div><b>'+(mine?'Ты вызвала '+esc(x.to):esc(x.from)+' вызывает тебя')+'</b><small>'+g[1]+': побить '+x.data.s+'</small>'+(r?'<em>'+esc(r.from)+' побила: '+r.data.s+' 🏆</em>':'')+'</div>'+(!mine&&!r?'<button class="b1" data-cracc="'+x.id+'">Принять</button>':'')+'</div>'}).join('');
+ return '<section class="cr-card"><div class="cr-h"><b>🏆 Вызов на рекорд</b><span class="cr-mute">набери очки в игре и брось вызов</span></div>'+(inc||'')+send+'</section>'}
+addEventListener('message',function(e){var m=e.data;if(!m||!m.ar||e.origin!==location.origin||!CR.pend)return;var p=CR.pend;
+ if(m.game===p.g&&m.score!=null&&+m.score>p.s){CR.pend=null;crPost(p.from,'result','',{id:p.id,g:p.g,s:+m.score}).catch(function(){});try{sfx.great();confetti();toast2('Рекорд побит! '+m.score+' > '+p.s)}catch(_){}}});
+/* рисунок по очереди */
+function crTurns(o){return CR.feed.filter(function(x){return x.k==='turn'&&crPair(x,o)})}
+function crDraw(o){var T=crTurns(o),last=T[T.length-1],n=T.length;
+ var who=!last?'Начни рисунок, а '+esc(o)+' продолжит.':last.from===crMe()?'Ждём, что дорисует '+esc(o)+'. Можно добавить ещё.':esc(last.from)+' нарисовала, твоя очередь!';
+ return '<section class="cr-card cr-dw"><div class="cr-h"><b>🎨 Рисунок по очереди</b><span class="cr-mute">'+(n?'ход '+(n+1):'новый рисунок')+'</span></div><p class="cr-who">'+who+'</p>'
+  +'<div class="cr-cvw"><canvas id="crcv" width="480" height="320"></canvas></div><div class="cr-tools">'+['#241a3d','#ff2e6e','#ff8a3d','#ffd84d','#1fb36b','#3d8bff','#7b3dff','#ffffff'].map(function(c){return '<button class="cr-col'+(CR.col===c?' on':'')+'" style="--c:'+c+'" data-crcol="'+c+'" aria-label="Цвет"></button>'}).join('')
+  +'<button class="cr-sz'+(CR.sz===4?' on':'')+'" data-crsz="4">тонко</button><button class="cr-sz'+(CR.sz===12?' on':'')+'" data-crsz="12">толсто</button><span class="cr-sp"></span>'+(n?'<button class="b3" data-crnew="1">Новый</button>':'')+'<button class="b1" data-crturn="1">Передать '+esc(crF(o,'е'))+' →</button></div></section>'}
+function crBindDraw(){var cv=document.getElementById('crcv');if(!cv)return;var x=cv.getContext('2d'),o=crOther(),T=crTurns(o),last=CR.fresh?null:T[T.length-1];
+ x.fillStyle='#fff';x.fillRect(0,0,480,320);
+ if(CR.img&&CR.imgFor===o)x.drawImage(CR.img,0,0);else if(last&&last.data&&last.data.img){var im=new Image();im.onload=function(){x.drawImage(im,0,0)};im.src=last.data.img}
+ var dn=0,lx=0,ly=0;function p(e){var b=cv.getBoundingClientRect();return [(e.clientX-b.left)/b.width*480,(e.clientY-b.top)/b.height*320]}
+ cv.onpointerdown=function(e){dn=1;var q=p(e);lx=q[0];ly=q[1];try{cv.setPointerCapture(e.pointerId)}catch(_){}x.fillStyle=CR.col;x.beginPath();x.arc(lx,ly,CR.sz/2,0,7);x.fill();e.preventDefault()};
+ cv.onpointermove=function(e){if(!dn)return;var q=p(e);x.strokeStyle=CR.col;x.lineWidth=CR.sz;x.lineCap='round';x.beginPath();x.moveTo(lx,ly);x.lineTo(q[0],q[1]);x.stroke();lx=q[0];ly=q[1]};
+ cv.onpointerup=cv.onpointercancel=function(){if(dn){dn=0;var im=new Image();im.src=cv.toDataURL('image/png');CR.img=im;CR.imgFor=o}}}
+/* работы Лизы, которыми она поделилась, и отклики */
+function crReacts(id){var c={};CR.feed.forEach(function(x){if(x.k==='react'&&x.data&&x.data.id===id){c[x.data.s]=(c[x.data.s]||[]).concat([x.from])}});return c}
+function crShares(){var L=CR.feed.filter(function(x){return x.k==='share'}).slice(-12).reverse();
+ if(!L.length)return FRM?'<p class="cr-mute">Лиза ещё не поделилась работами.</p>':'';
+ return '<div class="cr-sh">'+L.map(function(x){var R=crReacts(x.id),mine=x.from===crMe();
+  return '<div class="cr-shi"><div class="cr-th">'+(x.data&&x.data.th?'<img src="'+esc(x.data.th)+'" alt="">':'<span>'+(x.data&&x.data.ic||'🎨')+'</span>')+'</div><b>'+esc(x.t||'Работа')+'</b>'
+   +'<div class="cr-rx">'+Object.keys(R).map(function(s){return '<span title="'+esc(R[s].join(', '))+'">'+s+' '+R[s].length+'</span>'}).join('')+'</div>'
+   +(mine?'':'<div class="cr-st sm">'+CRST.slice(0,6).map(function(s){return '<button data-crrx="'+x.id+'" data-s="'+s+'">'+s+'</button>'}).join('')+'</div>')+'</div>'}).join('')+'</div>'}
+function crShareMine(){worksLoad();var W=worksAll().slice(0,8),done={};CR.feed.forEach(function(x){if(x.k==='share'&&x.data)done[x.data.id]=1});
+ if(!W.length)return '<p class="cr-mute">Здесь будут твои работы, чтобы показать их подружкам.</p>';
+ return '<div class="cr-mine">'+W.map(function(w,i){return '<div class="cr-mi"><div class="cr-th">'+(w.th?'<img src="'+esc(w.th)+'" alt="">':'<span>'+w.ic+'</span>')+'</div><small>'+esc(w.t)+'</small>'+(done[w.id]?'<em>показано ✓</em>':'<button class="b3" data-crshare="'+i+'">Показать</button>')+'</div>'}).join('')+'</div>'}
+/* кабинет подружки */
+function frShell(inner,cur){var k=[['friend','Мой кабинет','🏠'],['duel','Игры с Лизой','🏓'],['arcade','Игротека','🎮']];
+ return '<div class="app2 cr-app"><header class="hdr"><div class="hdr-in"><button class="lgo" data-go="friend">'+LOGO2+'<span>'+esc(FR.name)+'</span></button><nav class="tnav">'+k.map(function(t){return '<button class="tn" data-go="'+t[0]+'" aria-current="'+(view===t[0])+'">'+t[2]+' <span>'+t[1]+'</span></button>'}).join('')+'</nav><button class="hav" data-go="pin" title="Выйти">'+esc(FR.name.charAt(0))+'</button></div></header>'
+  +'<main class="main m2">'+inner+'</main><nav class="bnav cr-bn">'+k.map(function(t){return '<button data-go="'+t[0]+'" aria-current="'+(view===t[0])+'"><b>'+t[2]+'</b>'+t[1]+'</button>'}).join('')+'</nav></div>'}
+function frView(){var o='Лиза';
+ return shell('<div class="h3w cr"><section class="cr-top"><div><h1>Привет, '+esc(FR.name)+'!</h1><p>Здесь всё, что вы делаете вместе с Лизой: чат, вызовы, общий рисунок и игры.</p></div><span class="gnav cr-gn">'+GENIE_FULL+'</span></section>'
+  +'<div class="cr-grid"><div>'+crChat(o)+crDraw(o)+'</div><div>'+crCh(o)+'<section class="cr-card"><div class="cr-h"><b>🖼 Работы Лизы</b><span class="cr-mute">поставь наклейку</span></div>'+crShares()+'</section>'
+  +'<section class="cr-card"><div class="cr-h"><b>🏓 Сыграть вдвоём</b></div><p class="cr-mute">Когда вы вместе — на одном экране. Матчи идут в «Чемпионат подружек».</p><div class="du-gb"><button class="b2" data-go="duel">Игры вдвоём</button><button class="b3" data-go="arcade">Игротека</button></div></section></div></div></div>','friend')}
+/* у Лизы: «Подружки» */
+function crView(){var F=crFriends(),o=crOther();
+ if(!F.length)return shell('<div class="h3w cr"><button class="du-bk" data-go="duel">← Вместе</button><section class="cr-top"><div><h1>Мой круг</h1><p>Когда папа добавит родных или подружку, здесь появится ваш чат, вызовы и общий рисунок.</p></div></section></div>','circle');
+ return shell('<div class="h3w cr"><button class="du-bk" data-go="duel">← Вместе</button><section class="cr-top"><div><h1>Мой круг</h1><div class="du-chips">'+F.map(function(f){return '<button class="'+(f===o?'on':'')+'" data-crwho="'+esc(f)+'">'+esc(f)+'</button>'}).join('')+'</div></div><span class="gnav cr-gn">'+GENIE_FULL+'</span></section>'
+  +'<div class="cr-grid"><div>'+crChat(o)+crDraw(o)+'</div><div>'+crCh(o)+'<section class="cr-card"><div class="cr-h"><b>🖼 Показать кругу</b><span class="cr-mute">родные и подружки поставят наклейку</span></div>'+crShareMine()+crShares()+'</section></div></div></div>','circle')}
+function crHomeCard(){if(FRM||!crFriends().length)return '';var o=crOther(),n=CR.feed.filter(function(x){return x.to==='Лиза'&&!CR.seen[x.id]&&x.k!=='react'}).length;
+ return '<section class="cr-hc"><b>👭 Мой круг</b><span>'+esc(crFriends().join(', '))+(n?' · новое: '+n:'')+'</span><button class="b1" data-go="circle">Открыть</button></section>'}
+function crBind(){if(!ONLINE)return;if(!CR.p0){CR.p0=1;crPoll()}if(!CR.iv)CR.iv=setInterval(function(){if(view==='friend'||view==='circle'||view==='duel')crPoll();else{clearInterval(CR.iv);CR.iv=0}},20000);
+ var m=document.getElementById('crmsgs');if(m)m.scrollTop=m.scrollHeight;crBindDraw();
+ if(view==='circle'||view==='friend')CR.feed.forEach(function(x){if(x.to===crMe())CR.seen[x.id]=1});
+ var i=document.getElementById('crin');if(i)i.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();crClick({crsend:1})}}}
+function crClick(d){
+ if(d.crsend){var i=document.getElementById('crin'),t=(i&&i.value||'').trim();if(!t)return true;CR.msg='';i.value='';crPost(crOther(),'msg',t).then(crRefresh).catch(function(e){CR.msg='Не отправилось, попробуй ещё раз';crRefresh()});return true}
+ if(d.crst){crPost(crOther(),'msg','',{st:d.crst}).then(crRefresh).catch(function(){});return true}
+ if(d.crwho){CR.who=d.crwho;CR.img=null;CR.fresh=0;render();return true}
+ if(d.crcol){CR.col=d.crcol;document.querySelectorAll('.cr-col').forEach(function(b){b.classList.toggle('on',b.dataset.crcol===d.crcol)});return true}
+ if(d.crsz){CR.sz=+d.crsz;document.querySelectorAll('.cr-sz').forEach(function(b){b.classList.toggle('on',b.dataset.crsz===d.crsz)});return true}
+ if(d.crnew){CR.fresh=1;CR.img=null;render();return true}
+ if(d.crturn){var cv=document.getElementById('crcv');if(!cv)return true;var u=cv.toDataURL('image/jpeg',.6);if(u.length>44000)u=cv.toDataURL('image/jpeg',.35);
+  crPost(crOther(),'turn','',{img:u}).then(function(){CR.fresh=0;CR.img=null;try{sfx.ok();toast2('Рисунок передан!')}catch(_){}render()}).catch(function(){try{toast2('Не отправилось, попробуй ещё раз')}catch(_){}});return true}
+ if(d.crch){var b=crBest(d.crch);if(!b)return true;crPost(crOther(),'challenge','',{g:d.crch,s:b}).then(function(){try{toast2('Вызов отправлен!')}catch(_){}render()}).catch(function(){});return true}
+ if(d.cracc){var x=CR.feed.find(function(y){return y.id===d.cracc});if(!x)return true;CR.pend={id:x.id,g:x.data.g,s:x.data.s,from:x.from};AR.open=x.data.g;view='arcade';render();scrollTo(0,0);try{toast2('Побей '+x.data.s+'!')}catch(_){}return true}
+ if(d.crrx){crPost('','react','',{id:d.crrx,s:d.s}).then(crRefresh).catch(function(){});return true}
+ if(d.crshare!==undefined){var w=worksAll()[+d.crshare];if(!w)return true;var th=w.th&&w.th.length<40000?w.th:'';crPost('','share',w.t,{id:w.id,th:th,ic:w.ic}).then(function(){try{toast2('Показано!')}catch(_){}render()}).catch(function(){});return true}
+ if(d.frcode){frCodeView();return true}
+ if(d.go==='pin'&&window.FRM){LG.adult(2);view='pin';render();return true}
+ return false}
+/* вход подружки: один раз код на устройстве, дальше — музыкальная игра дня */
+function frBoot(r){FR.name=r.name;FR.on=1;window.FRM=1;window.P_USER=null;
+ return gs('friendBoot').then(function(b){if(b.members)CR.mem=b.members;LG.adult(2);view='pin';render();crPoll()}).catch(function(e){SETMSG='Не получилось загрузить кабинет: '+(e&&e.message||e);view='setup';render()})}
+function frCodeView(){var c=prompt('Твой код (его даёт папа Лизы):');if(!c)return;c=c.trim();
+ google.script.run.withSuccessHandler(function(r){if(r&&r.ok&&r.role!=='child'){try{localStorage.setItem('pcode',c);localStorage.setItem('lzmember','1')}catch(_){}window.P_CODE=c;frBoot(r)}else{try{toast2('Код не подошёл')}catch(_){}}}).withFailureHandler(function(){try{toast2('Сервер не ответил')}catch(_){}}).login(c)}
+/* подключение */
+XV.friend=frView;XV.circle=crView;V2G.circle='duel';V2G.friend='today';
+(function(){var _x=x2Click;x2Click=function(d){return crClick(d)||_x(d)}})();
 
 /* ---------- новый вход: 5 музыкальных игр по дням ---------- */
 var LG=(function(){
@@ -2148,7 +2318,7 @@ function dots(){var d=el('lgdots');if(!d)return;var h='';for(var k=0;k<goal;k++)
 function setP(n){prog=n;dots()}
 function msg(t){var m=el('lgmsg');if(!m)return;m.textContent=t;m.classList.add('lg-on');clearTimeout(msg.t);msg.t=setTimeout(function(){m.classList.remove('lg-on')},1600)}
 function win(){stop();fan();el('lgwt').textContent=AD?'Добро пожаловать в кабинет!':V[cur].w;el('lgwin').classList.add('lg-on');try{confetti()}catch(e){}setTimeout(function(){try{speak(AD?'Получилось! Добро пожаловать!':'Ура, получилось! Дверь открыта!',{rate:.95})}catch(e){}},500);
- setTimeout(function(){if(el('lgwin')&&view==='pin'){view=AD?'parent':'home';AD=0;render()}},3200)}
+ setTimeout(function(){if(el('lgwin')&&view==='pin'){view=AD===2?'friend':AD?'parent':'home';AD=0;render()}},3200)}
 function wrong(t){oops();var s=el('lgst');s.classList.remove('lg-shake');void s.offsetWidth;s.classList.add('lg-shake');msg(t)}
 function playSeq(){busy=1;pos=0;if(E.reset)E.reset();setP(0);msg('Слушай…');seq.forEach(function(i,k){later(function(){E.show(i);E.snd(i)},700+k*650)});later(function(){busy=0;if(E.home)E.home();msg('Теперь ты!')},700+seq.length*650+200)}
 function tapRep(i){if(busy||!live)return;E.snd(i);E.show(i);if(i===seq[pos]){pos++;if(E.ok)E.ok(i);setP(pos);if(pos===seq.length){busy=1;later(win,600)}}else{busy=1;wrong('Почти! Послушай ещё раз');later(playSeq,1300)}}
@@ -2156,13 +2326,15 @@ function inside(){var a=[];try{var T5=tasksAll(),left=T5.filter(function(x,i){re
  try{var W=wsToday();a.push(['#fff3c4','#ff8a3d','Мастерская дня',String(W[1]).slice(0,46)+'…'])}catch(e){}
  a.push(['#e3eeff','#3d8bff','Кинозал и чтение','ролики, истории и новости']);
  return a.map(function(r){return '<div class="lg-row"><i style="background:'+r[0]+'"><svg width="26" height="26" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="'+r[1]+'"/><path d="M9 14l3.5 3.5L19 11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></i><div><b>'+esc(r[2])+'</b><small>'+esc(r[3])+'</small></div></div>'}).join('')}
+function adRows(L){return L.map(function(r){return '<div class="lg-row"><i style="background:'+r[0]+'"><svg width="26" height="26" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="'+r[1]+'"/><path d="M9 14l3.5 3.5L19 11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></i><div><b>'+esc(r[2])+'</b><small>'+esc(r[3])+'</small></div></div>'}).join('')}
+function adIn2(){return adRows([['#ffe1ea','#ff2e6e','Чат с Лизой','сообщения и наклейки'],['#fff3c4','#ff8a3d','Вызов на рекорд','побей её счёт'],['#e3eeff','#3d8bff','Рисунок по очереди','одна начинает, другая дорисовывает']])}
 function adIn(){return [['#ffe1ea','#ff2e6e','Неделя Лизы','дела, звёзды, творчество'],['#e3eeff','#3d8bff','Кинозал','каналы, история просмотров'],['#fff3c4','#ff8a3d','Вместе','семейный чемпионат и игры вдвоём']].map(function(r){return '<div class="lg-row"><i style="background:'+r[0]+'"><svg width="26" height="26" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="'+r[1]+'"/><path d="M9 14l3.5 3.5L19 11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></i><div><b>'+esc(r[2])+'</b><small>'+esc(r[3])+'</small></div></div>'}).join('')}
 function view2(){var v=V[cur];
- return '<div class="lgp"><div class="lg-wrap"><div class="lg-top"><div class="lg-logo">'+(typeof LOGO2!=='undefined'?LOGO2:'<i>Л</i>')+'Портал Лизы</div><span class="lg-dt">'+esc(now.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}))+'</span><span class="lg-sp"></span>'+(AD?'<button class="lg-par" id="lgkid">← К Лизе</button>':'<button class="lg-par" data-go="pgate">Я родитель: вход по коду</button>')+'</div>'
+ return '<div class="lgp"><div class="lg-wrap"><div class="lg-top"><div class="lg-logo">'+(typeof LOGO2!=='undefined'?LOGO2:'<i>Л</i>')+'Портал Лизы</div><span class="lg-dt">'+esc(now.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}))+'</span><span class="lg-sp"></span>'+(AD===2?'<button class="lg-par" id="lgout">Сменить вход</button>':AD?'<button class="lg-par" id="lgkid">← К Лизе</button>':'<button class="lg-par" data-frcode="1">Мой кабинет (не Лиза)</button><button class="lg-par" data-go="pgate">Я родитель: вход по коду</button>')+'</div>'
  +'<div class="lg-main"><section class="lg-stage" id="lgst" style="--sbg:'+v.bg+';--sink:'+v.ink+'"><div class="lg-shd"><em>'+v.k+'</em><h1>'+v.t+'</h1><p>'+v.x+'</p></div><div class="lg-field" id="lgfd"></div>'
  +'<div class="lg-ctl"><button class="lg-cb" id="lgag">'+(v.id==='rain'?'Колокольчик ещё раз':'Послушать ещё раз')+'</button><div class="lg-dots" id="lgdots"></div></div><div class="lg-msg" id="lgmsg"></div>'
- +'<div class="lg-cover" id="lgcv"><button id="lggo">Сыграть</button></div><div class="lg-win" id="lgwin"><div><b>Получилось!</b><p id="lgwt"></p><button id="lgin">'+(AD?'В кабинет родителей':'Войти в портал')+'</button></div></div></section>'
- +'<aside class="lg-side"><div class="lg-gc"><div class="lg-gw">'+GENIE_FULL+'</div><div class="lg-bubl">'+(AD?'Вход для взрослых: та же игра дня, что и у Лизы. Сыграйте — и кабинет откроется.':v.g)+'</div></div><div class="lg-in"><h3>'+(AD?'В кабинете':'Внутри тебя ждут')+'</h3>'+(AD?adIn():inside())+'</div></aside></div></div></div>'}
+ +'<div class="lg-cover" id="lgcv"><button id="lggo">Сыграть</button></div><div class="lg-win" id="lgwin"><div><b>Получилось!</b><p id="lgwt"></p><button id="lgin">'+(AD===2?'В мой кабинет':AD?'В кабинет родителей':'Войти в портал')+'</button></div></div></section>'
+ +'<aside class="lg-side"><div class="lg-gc"><div class="lg-gw">'+GENIE_FULL+'</div><div class="lg-bubl">'+(AD===2?'Привет, '+esc(window.FR&&FR.name||'')+'! Сыграй мелодию дня, как Лиза, — и заходи.':AD?'Вход для взрослых: та же игра дня, что и у Лизы. Сыграйте — и кабинет откроется.':v.g)+'</div></div><div class="lg-in"><h3>'+(AD===2?'Вместе с Лизой':AD?'В кабинете':'Внутри тебя ждут')+'</h3>'+(AD===2?adIn2():AD?adIn():inside())+'</div></aside></div></div></div>'}
 function bind(){stop();var fd=el('lgfd');if(!fd)return;var v=V[cur];E={};
  if(v.id==='bub')el('lgag').style.display='none';
  if(v.id==='stars'){goal=4;var P=[[12,74],[25,58],[37,66],[50,47],[62,55],[75,38],[87,44]],h='<svg class="lg-lines" viewBox="0 0 100 100" preserveAspectRatio="none" id="lgln"></svg>';
@@ -2196,13 +2368,14 @@ function bind(){stop();var fd=el('lgfd');if(!fd)return;var v=V[cur];E={};
   E.start=function(){fd.style.setProperty('--h',fd.clientHeight+'px');msg(HI?'Только высокие!':'Только низкие!');later(sp,600)};
   E.tapEl=function(b){if(!b.classList.contains('lg-bub')||b.classList.contains('lg-ok'))return;if((b.dataset.h==='1')===HI){b.classList.add('lg-ok');tn(1500,.08,'sine',.2);setP(prog+1);if(prog>=goal)later(win,400)}else{wrong(HI?'Это низкий звук':'Это высокий звук');b.classList.add('lg-ok')}}}
  setP(0);
+ var ko=el('lgout');if(ko)ko.onclick=function(e){e.stopPropagation();try{localStorage.removeItem('pcode');localStorage.removeItem('lzmember')}catch(_){}location.reload()};
  var kb=el('lgkid');if(kb)kb.onclick=function(e){e.stopPropagation();AD=0;render()};
- el('lgin').onclick=function(e){e.stopPropagation();view=AD?'parent':'home';AD=0;render()};
+ el('lgin').onclick=function(e){e.stopPropagation();view=AD===2?'friend':AD?'parent':'home';AD=0;render()};
  el('lggo').onclick=function(e){e.stopPropagation();ac();el('lgcv').style.display='none';live=1;try{gTalk(v.g)}catch(x){}E.start()};
  el('lgag').onclick=function(e){e.stopPropagation();if(!live)return;if(E.again)E.again();else if(!busy)playSeq()};
  fd.onpointerdown=function(e){var b=e.target.closest('button');if(!b||!live)return;e.preventDefault();if(E.tapEl)E.tapEl(b);else if(b.dataset.li!==undefined)E.tap(+b.dataset.li)};
 }
-return {view:view2,bind:bind,stop:stop,pick:function(i){cur=i},adult:function(v){AD=v?1:0}};
+return {view:view2,bind:bind,stop:stop,pick:function(i){cur=i},adult:function(v){AD=v===2?2:v?1:0}};
 })();
 
 /* ---------- Рисовалка 2.0 ---------- */
@@ -4247,6 +4420,7 @@ function render(){
  if(view==='travel')trvBind();
  if(view==='pin')LG.bind();else LG.stop();
  if(view==='duel')duBind();else duStop();
+ if(view==='duel'||view==='circle'||view==='friend')crBind();
  if(view!=='pin'&&view!=='loading'&&view!=='setup')shrCheck();
  if(view==='parent'&&ONLINE&&MYRID===null){MYRID=[];rzSync()}
  if(view==='studio'){if(MV.tab==='mult')bindMult();else if(MV.tab==='games')bindGames();else if(MV.tab==='draw'){bindStudio();bindDraw2()}else bindDraw2()}else{clearInterval(stTimer);if(MV_RAF){cancelAnimationFrame(MV_RAF);MV_RAF=0;mMusicStop();MV.play=0}}
