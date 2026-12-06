@@ -7,7 +7,7 @@
  worksLoad();const WL=worksAll().slice(0,6);
  const wk=`<section class="wk"><div class="shh"><h2>Мои работы</h2><em>${WL.length?'последние':'здесь появятся твои рисунки, мультики и фото'}</em><span class="sp"></span><button class="more" data-go="works">Все работы →</button></div>${WL.length?polGrid(WL):''}</section>`;
  if(!window.__hiSaid){window.__hiSaid=1;setTimeout(()=>{try{genieSay('Привет, Лиза! С чего начнём?')}catch(e){try{say('Привет, Лиза! С чего начнём?')}catch(_){}}},600)}
- return shell(`<div class="h3w"><div class="hh">${hero2}${ws}</div>${dayS}
+ return shell(`<div class="h3w"><div class="hh">${hero2}${ws}</div>${duHome()}${dayS}
  ${shelf('create','Творю','мультики, рисунки, фото',SHELF.create,1)}
  ${shelf('learn','Учусь','учёба внутри игры',SHELF.learn.slice(0,5),1)}
  ${shelf('watch','Смотрю и читаю','скоро откроется',SHELF.watch,1)}

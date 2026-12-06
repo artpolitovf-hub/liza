@@ -41,7 +41,7 @@ s=s.replace('<div class="logo"><i></i><span style="margin-left:14px">liza</span>
 s=s.replace('<div class="logo"><i></i><span style="margin-left:14px">liza · родители</span></div>','<div class="logo lgx">${LOGO2}<span>Портал Лизы · родителям</span></div>')
 open(sys.argv[2],'w',encoding='utf-8').write(s)
 s=open(sys.argv[2],encoding='utf-8').read()
-js2=open('new2.js',encoding='utf-8').read()+'\n'+open('arcade.js',encoding='utf-8').read()
+js2=open('new2.js',encoding='utf-8').read()+'\n'+open('arcade.js',encoding='utf-8').read()+'\n'+open('duel.js',encoding='utf-8').read()
 s=rep(s,"const plural=(n,a,b,c)=>",js2+"\nconst plural=(n,a,b,c)=>")
 s=rep(s,"view==='home'?homeView():GROUPS[view]?groupView(view):","view==='home'?homeView():GROUPS[view]?groupView(view):XV[view]?XV[view]():")
 s=rep(s,"const b=e.target.closest('button');if(!b)return;const d=b.dataset;","const b=e.target.closest('button');if(!b)return;const d=b.dataset;\n if(x2Click(d))return;")
@@ -130,4 +130,9 @@ s=rep(s,"S.kino.seen[d.kv]=1;","S.kino.seen[d.kv]=1;S.kino.hist=(S.kino.hist||[]
 s=rep(s,"const plural=(n,a,b,c)=>",open('share2.js',encoding='utf-8').read()+"\nconst plural=(n,a,b,c)=>")
 s=rep(s,"if(view==='pin')LG.bind();else LG.stop();","if(view==='pin')LG.bind();else LG.stop();\n if(view!=='pin'&&view!=='loading'&&view!=='setup')shrCheck();")
 s=rep(s,"</head>",'<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ff2e6e">\n</head>')
+open(sys.argv[2],'w',encoding='utf-8').write(s)
+s=open(sys.argv[2],encoding='utf-8').read()
+dcs=open('duel.css',encoding='utf-8').read()
+i=s.index('</style>');s=s[:i]+dcs+s[i:]
+s=rep(s,"if(view==='pin')LG.bind();else LG.stop();","if(view==='pin')LG.bind();else LG.stop();\n if(view==='duel')duBind();else duStop();")
 open(sys.argv[2],'w',encoding='utf-8').write(s)

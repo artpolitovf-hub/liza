@@ -1,0 +1,122 @@
+/* ---------- «Вместе» (du-) ---------- */
+.du-hm{background:linear-gradient(120deg,#3d8bff,#7b3dff);color:#fff;border-radius:28px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 22px}
+.du-hm-t{display:flex;gap:14px;align-items:center;min-width:0}
+.du-hm-ic{font-size:30px;letter-spacing:2px;flex:none}
+.du-hm b{font:800 20px "Unbounded",Manrope,sans-serif}
+.du-hm p{margin:4px 0 0;opacity:.92;font-weight:600}
+.du-hm .du-av{background:rgba(255,255,255,.2)}
+.du-hm-a{display:flex;gap:8px;flex-wrap:wrap}
+.du-hm .b3{background:rgba(255,255,255,.95)}
+.du-av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f1ebff;margin-right:6px;font-size:16px;vertical-align:middle}
+.du-top{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border-radius:28px;padding:22px 26px;box-shadow:var(--sh);margin-bottom:18px}
+.du-top h1{font:800 30px "Unbounded",Manrope,sans-serif;margin:0}
+.du-top p{margin:6px 0 0;color:var(--mute);font-weight:600}
+.du-gn{width:96px;height:96px;flex:none}
+.du-gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.du-gc{background:#fff;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh);border-top:6px solid var(--c)}
+.du-gc b{font:800 18px "Unbounded",Manrope,sans-serif}
+.du-gc span{color:var(--mute);font-weight:600;font-size:14px}
+.du-gc em{font-style:normal;font-size:13px;font-weight:700;color:var(--vio)}
+.du-gi{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:30px;background:color-mix(in srgb,var(--c) 16%,#fff)}
+.du-gi.big{width:84px;height:84px;font-size:48px;border-radius:24px;flex:none}
+.du-gb{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.du-gb button{padding:10px 16px}
+.du-net{margin:18px 0;background:#fff8d6;border:2px dashed #ffd84d;border-radius:24px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.du-net p{margin:4px 0 0;color:var(--mute);font-weight:600}
+.du-soon{background:var(--lime);border-radius:12px;padding:6px 12px;font-weight:800;font-size:13px;flex:none}
+.du-ch{background:#fff;border-radius:28px;padding:20px;box-shadow:var(--sh);margin-bottom:18px}
+.du-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.du-tabs button,.du-chips button{padding:10px 16px;border-radius:14px;background:var(--panel2);font-weight:700}
+.du-tabs button.on,.du-chips button.on{background:var(--vio);color:#fff}
+.du-mute{color:var(--mute);font-weight:600;font-size:14px}
+.du-tb{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.du-tr{display:grid;grid-template-columns:44px 1fr 70px 70px 64px;align-items:center;gap:6px;padding:8px 10px;border-radius:14px;font-weight:700}
+.du-tr:nth-child(odd){background:#faf7ff}
+.du-tr.me{background:#ffe1ea}
+.du-th{font-size:12px;color:var(--mute);background:none!important;text-transform:uppercase;letter-spacing:.03em}
+.du-tr b{font:800 18px "Unbounded",Manrope,sans-serif;color:var(--wine)}
+.du-pos{font-size:20px;text-align:center}
+.du-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.du-cup{font-style:normal}
+.du-pls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.du-pl{background:var(--panel2);border-radius:14px;padding:8px 12px;font-weight:700;display:inline-flex;gap:6px;align-items:center}
+.du-pl button{width:22px;height:22px;border-radius:50%;background:#fff;font-size:11px;color:var(--wine)}
+.du-addb{padding:8px 14px}
+.du-add{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.du-add input,.du-add select{border:2px solid var(--line);border-radius:14px;padding:10px 12px;font:600 15px Manrope,sans-serif}
+.du-add input{flex:1;min-width:160px}
+.du-rc{display:flex;flex-direction:column;gap:6px}
+.du-rci{display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:10px 14px;font-weight:600;flex-wrap:wrap}
+.du-rci em{margin-left:auto;font-style:normal;color:var(--mute);font-size:13px}
+.du-rg{font-size:22px}
+.du-bk{padding:10px 14px;border-radius:14px;background:#fff;font-weight:700;box-shadow:var(--sh)}
+.du-set{display:flex;gap:18px;align-items:center;background:#fff;border-radius:28px;padding:22px;margin:14px 0;box-shadow:var(--sh);border-left:8px solid var(--c)}
+.du-set h1{font:800 26px "Unbounded",Manrope,sans-serif;margin:0}
+.du-set p{margin:6px 0 0;color:var(--mute);font-weight:600}
+.du-opts{background:#fff;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:18px;box-shadow:var(--sh)}
+.du-row{display:flex;flex-direction:column;gap:8px}
+.du-chips{display:flex;gap:8px;flex-wrap:wrap}
+.du-chips small{display:block;font-size:11px;opacity:.75}
+.du-go{align-self:flex-start;padding:14px 28px;font-size:17px}
+.du-go[disabled]{opacity:.45}
+.du-pw{position:relative}
+.du-bar{display:flex;gap:12px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.du-bar b{font:800 18px "Unbounded",Manrope,sans-serif}
+.du-fo{background:var(--lime);border-radius:10px;padding:4px 10px;font-weight:800;font-size:12px}
+.du-sb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:#241a3d;color:#fff;border-radius:20px;padding:10px 16px;margin-bottom:10px;font-weight:800}
+.du-sbb{text-align:right}
+.du-sbb .du-av{margin:0 0 0 6px}
+.du-ss{text-align:center;font:800 24px "Unbounded",Manrope,sans-serif}
+.du-ss small{display:block;font:600 11px Manrope,sans-serif;opacity:.7}
+.du-stage{background:#fff;border-radius:24px;overflow:hidden;box-shadow:var(--sh);touch-action:none;user-select:none;-webkit-user-select:none}
+.du-stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.du-hint{padding:8px 14px;color:var(--mute);font-weight:600;font-size:13px;text-align:center}
+.du-mw{display:grid;grid-template-columns:1fr 1fr;min-height:340px}
+.du-mh{padding:20px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;transition:opacity .2s}
+.du-mh+.du-mh{border-left:3px dashed var(--line);background:#f5f9ff}
+.du-mh.lock{opacity:.35}
+.du-mn{font-weight:800;color:var(--mute)}
+.du-mq{font:800 clamp(28px,5vw,46px) "Unbounded",Manrope,sans-serif}
+.du-mo{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.du-mo button{min-width:84px;padding:16px 10px;border-radius:18px;background:var(--vio);color:#fff;font:800 26px "Unbounded",Manrope,sans-serif;position:relative}
+.du-mh+.du-mh .du-mo button{background:var(--blue)}
+.du-mo button small{position:absolute;top:4px;left:8px;font:700 11px Manrope,sans-serif;opacity:.7}
+.du-mo button[disabled]{opacity:.7}
+.du-rw{display:grid;grid-template-columns:1fr auto 1fr;min-height:340px;align-items:stretch}
+.du-rb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#ffe1ea;font-weight:800;font-size:20px;border-radius:0}
+.du-rb+.du-rl+.du-rb,.du-rw .du-rb:last-child{background:#e1edff}
+.du-rb span{font:800 30px "Unbounded",Manrope,sans-serif}
+.du-rl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;width:180px}
+.du-rl i{width:110px;height:110px;border-radius:50%;background:#d8d2e4;transition:background .1s}
+.du-rl p{margin:0;font-weight:800;text-align:center;min-height:2.6em}
+.ph1 .du-rl i{background:#ff5a5f}
+.ph2 .du-rl i,.ph3 .du-rl i{background:#1fb36b;box-shadow:0 0 0 12px rgba(31,179,107,.2)}
+.du-fw{padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.du-ft{font-weight:800;min-height:1.4em}
+.du-ft i{font-style:normal}
+.du-fb{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:min(100%,520px)}
+.du-fb button{aspect-ratio:1;border-radius:10px;background:var(--panel2);font:800 clamp(16px,3.4vw,26px) Manrope,sans-serif;display:grid;place-items:center;padding:0}
+.du-fb button.x,.du-ft .x{color:#ff2e6e}
+.du-fb button.o,.du-ft .o{color:#3d8bff}
+.du-fb button.last{box-shadow:inset 0 0 0 2px #ffd84d}
+.du-fb button.win{background:#ffd84d}
+.du-fb button[disabled]{cursor:default}
+.du-end{position:fixed;inset:0;display:grid;place-items:center;background:rgba(36,26,61,.45);z-index:40;padding:16px}
+.du-endb{background:#fff;border-radius:28px;padding:26px 30px;text-align:center;max-width:420px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+.du-tro{font-size:64px}
+.du-endb h2{font:800 24px "Unbounded",Manrope,sans-serif;margin:6px 0}
+.du-endb p{color:var(--mute);font-weight:600}
+.du-endb .du-gb{justify-content:center}
+@media (max-width:760px){
+ .du-top{padding:18px}.du-top h1{font-size:24px}.du-gn{width:70px;height:70px}
+ .du-tr{grid-template-columns:34px 1fr 46px 46px 46px;font-size:14px;padding:8px 6px}
+ .du-th{font-size:10px}
+ .du-mw{grid-template-columns:1fr;min-height:0}.du-mh+.du-mh{border-left:0;border-top:3px dashed var(--line)}
+ .du-mh{padding:14px}
+ .du-mo button{min-width:70px;font-size:22px;padding:12px 8px}
+ .du-rw{min-height:300px;grid-template-columns:1fr 110px 1fr}.du-rl{width:110px;padding:8px}.du-rl i{width:70px;height:70px}
+ .du-set{flex-direction:column;align-items:flex-start}
+ .du-hm{padding:16px}
+}
+.du-pong canvas{max-width:calc((100vh - 250px)*1.667);margin:0 auto}
+.du-fb button.o{font-size:clamp(20px,4.4vw,34px)}

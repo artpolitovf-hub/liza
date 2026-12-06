@@ -15,14 +15,14 @@ function shell(inner,cur){
  var g=V2G[view]||V2G[cur]||'today';
  var tn=function(k){var go=k==='today'?'home':k;return '<button class="tn" data-go="'+go+'" aria-current="'+(g===k)+'">'+GIC[k]+'<span>'+GRP[k]+'</span></button>'};
  var bn=function(k,t){var go=k==='today'?'home':k;return '<button data-go="'+go+'" aria-current="'+(g===k)+'">'+GIC[k]+t+'</button>'};
- var ks=['today','learn','create','watch','works'];
+ var ks=['today','duel','learn','create','watch','works'];
  var crumb=(view!=='home'&&!GROUPS[view]&&g!=='today'&&!(view==='read'&&RS.open))?snav(g):'';
  var av=AVA_IMG?'<img src="'+AVA_IMG+'" alt="Лиза">':'Л';
  return '<div class="app2"><header class="hdr"><div class="hdr-in"><button class="lgo" data-go="home">'+LOGO2+'<span>Портал Лизы</span></button><nav class="tnav">'+ks.map(tn).join('')+'</nav>'
   +'<span class="hst" title="Аплодисменты">👏 '+S.stars+'</span><span class="hst" title="Дней подряд">'+FLAME(streak()>0,16)+' '+streak()+'</span>'
   +'<button class="hpar" data-go="pgate">Родителям</button><button class="hav" data-go="pin" aria-label="Выйти" title="Выйти">'+av+'</button></div></header>'
   +'<main class="main m2">'+crumb+lpcCard()+inner+'</main>'
-  +'<nav class="bnav">'+bn('today','Сегодня')+bn('learn','Учусь')+bn('create','Творю')+bn('watch','Смотрю')+bn('works','Работы')+'</nav></div>'}
+  +'<nav class="bnav">'+bn('today','Сегодня')+bn('duel','Вместе')+bn('learn','Учусь')+bn('create','Творю')+bn('watch','Смотрю')+bn('works','Работы')+'</nav></div>'}
 
 /* мастерская дня: каждый день новая практика */
 var WS=[
