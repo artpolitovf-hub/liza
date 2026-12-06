@@ -1681,6 +1681,22 @@ textarea.ted-i{resize:vertical}
 .wk-cf.wk-ph .wk-st{position:absolute;top:8px;left:10px;font-size:34px}
 .wk-m .wk-cf.wk-ph .wk-st{font-size:56px}
 .wk-phb{margin-top:10px}
+.gt-go{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%;margin-top:14px;padding:16px 20px;border:0;border-radius:20px;background:linear-gradient(135deg,#1fb36b,#16a3b8);color:#fff;cursor:pointer;text-align:left;box-shadow:0 8px 22px rgba(22,163,184,.28)}
+.gt-go span{font-size:30px}.gt-go b{font:800 19px "Manrope",sans-serif}.gt-go small{flex-basis:100%;margin-left:42px;opacity:.85;font-size:14px}
+.gt-p{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 16px;border-radius:20px;background:#efe6ff;border:2px solid #b89cff}
+.gt-p .gt-w{flex:1;display:flex;flex-direction:column;gap:2px}.gt-p .gt-w b{font:800 17px "Manrope",sans-serif}.gt-p .gt-w span{font-size:15px;color:#5b4a86;min-height:1.2em}
+.gt-p.gt-listen{background:#e6fff2;border-color:#1fb36b}.gt-p.gt-listen .gt-face{animation:gpulse 1.2s infinite}
+.gt-p.gt-think .gt-w span::after{content:" ✨"}.gt-p.gt-speak{background:#fff4e0;border-color:#ffb02e}
+.gt-stop{border:0;border-radius:14px;padding:12px 16px;background:#ff2e6e;color:#fff;font:800 15px "Manrope",sans-serif;cursor:pointer}
+.gnp{margin:16px 0;padding:18px;border-radius:22px;background:#fff;border:1px solid var(--line)}
+.gnp-h{display:flex;gap:12px;align-items:flex-start}.gnp-h h3{margin:0 0 4px}
+.gnp-f{display:flex;gap:8px;margin:12px 0}.gnp-f input{flex:1;min-width:0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);font:inherit}
+.gnp-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}.gnp-g h4,.gnp-s h4{margin:6px 0 8px}
+.gnp-r{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.gnp-r span{flex:1}.gnp-r small{color:#8a8398;white-space:nowrap}
+.gnp-s{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.gnp-ch{display:flex;flex-wrap:wrap;gap:6px}.gnp-ch button{border:1px solid var(--line);background:#faf7ff;border-radius:12px;padding:8px 12px;font:700 14px "Manrope",sans-serif;cursor:pointer}.gnp-ch button.on{background:#7b3dff;color:#fff;border-color:#7b3dff}
+.gnp-m{color:#c2185b;font-weight:700}
+@media(max-width:720px){.gnp-g,.gnp-s{grid-template-columns:1fr}.gnp-r{flex-wrap:wrap}.gnp-r span{flex-basis:100%}.gnp-r small{flex:1}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ff2e6e">
 </head>
@@ -3545,6 +3561,90 @@ function shrShow(){var m=document.getElementById('shrm');if(m)m.remove();m=docum
  m.querySelector('#shrx').onclick=function(){m.remove()}}
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}}
 
+/* ---------- Джинн 2.0: контекст портала, разговор голосом, кабинет родителей ---------- */
+var GT={on:0,st:'',miss:0,rec:null,pcm:null},GNP={list:null,load:0,msg:'',v:'',m:''};
+const GN_LIMIT=40;
+function gnCtx(){var L=[];try{var T=tasksAll(),dn=[],lf=[];T.forEach(function(x,i){(S.tasks[today+i]?dn:lf).push(String(x[1]).replace(/«|»/g,'').slice(0,60))});if(T.length)L.push('Дела на сегодня: сделано '+dn.length+' из '+T.length+(lf.length?'; осталось: '+lf.slice(0,3).join('; '):''))}catch(e){}
+ try{L.push('Аплодисментов (звёзд) всего: '+S.stars+', дней подряд: '+streak())}catch(e){}
+ try{var W=(GL.list||[]).slice(0,4).map(function(g){return (g.kind==='movie'?'мультик':'рисунок')+' «'+String(g.title||'без названия').slice(0,30)+'»'});if(W.length)L.push('Последние работы: '+W.join(', '))}catch(e){}
+ try{var G=(S.games||[]).slice(-3).map(function(g){return '«'+String(g.n||'').slice(0,30)+'»'});if(G.length)L.push('Её игры в Студии игродела: '+G.join(', '))}catch(e){}
+ try{var K=window.LZ_KINO||[],lk=Object.keys((S.kino&&S.kino.like)||{}).filter(function(k){return S.kino.like[k]===1}).slice(-3).map(function(id){var v=K.find(function(x){return x[0]===id});return v?'«'+v[1]+'»':''}).filter(Boolean);if(lk.length)L.push('В Кинозале понравилось: '+lk.join(', '))}catch(e){}
+ try{var P=Object.keys((S.trv&&S.trv.p)||{}).length;if(P)L.push('На карте путешествий отмечено мест: '+P)}catch(e){}
+ try{if(typeof view!=='undefined'&&view!=='genie')L.push('Сейчас открыт раздел: '+view)}catch(e){}
+ return L.join('\n')}
+async function genieAsk(q){q=String(q||'').trim().slice(0,400);if(!q||GN.busy)return;if(gToday()>=GN_LIMIT){S.genie.push({who:'a',t:'На сегодня мои волшебные силы закончились! Приходи завтра, а пока порисуй в Студии 🎨',d:today});render();return ''}
+ GN.busy=1;GN.draft='';S.genie.push({who:'q',t:q,d:today});const ans={who:'a',t:'',d:today};S.genie.push(ans);render();
+ const hist=S.genie.filter(x=>x.d===today).slice(-13,-1).map(x=>({role:x.who==='q'?'user':'assistant',content:x.t})).filter(m=>m.content);
+ try{let text='';
+  if(ONLINE){const r=await gs('ask',q,JSON.stringify(hist.slice(0,-1)),gnCtx());text=r&&r.text||'';if(r&&r.need)text='Джинн ещё спит в лампе. Попроси папу разбудить его в кабинете родителей ✨'}
+  else if(GN.cap){const r=await GN.cap([{role:'user',content:GENIE_SYS+'\n\nВопрос Лизы: '+hist.map(m=>(m.role==='user'?'Лиза: ':'Джинн: ')+m.content).join('\n')}],{modelTier:'quick',cache:false});text=r.text}
+  else text='Джинн появляется только в настоящем портале. Скоро он проснётся! ✨';
+  ans.t=text||'Хм, я задумался. Спроси ещё раз?';GN.busy=0;save();addStar(1,'genie');render();if(!GT.on)genieSay(ans.t);return ans.t}
+ catch(e){GN.busy=0;ans.t=e&&e.code==='rate_limited'?'Джинн устал, давай чуть позже?':'Лампа мигнула, и ответ потерялся. Попробуй ещё раз.';save();render();return ans.t}}
+/* сказать и дождаться конца речи */
+const gnSleep=ms=>new Promise(r=>setTimeout(r,ms));
+const gnBusy=()=>{try{return speechSynthesis.speaking||(TA&&!TA.paused&&!TA.ended)}catch(e){return false}};
+function gnSayWait(t){gTalk(t);if(!S.voice.on)return gnSleep(500);try{speak(t,{kind:'genie'})}catch(e){}const q=TQ;
+ const play=(async()=>{await q;await gnSleep(300);while(GT.on&&gnBusy())await gnSleep(250)})();
+ const stop=(async()=>{while(GT.on)await gnSleep(300)})();
+ return Promise.race([play,stop,gnSleep(Math.min(60000,5000+t.length*120))]).then(()=>gnSleep(250))}
+/* распознать одну фразу: встроенное распознавание браузера, иначе запись → сервер */
+function gnListen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;return SR?gnListenSR(SR):gnListenPCM()}
+function gnListenSR(SR){return new Promise(res=>{let fin='',last='',ok=0;try{const r=new SR();GT.rec=r;r.lang='ru-RU';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+ r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++){t+=e.results[i][0].transcript;if(e.results[i].isFinal)fin=t}last=t;gtHint(t||'Слушаю…')};
+ r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){GT.deny=1}};
+ r.onend=()=>{GT.rec=null;if(!ok){ok=1;res((fin||last).trim())}};r.start()}catch(e){res('')}})}
+async function gnListenPCM(){let st=null,ctx=null,pr=null;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){GT.deny=1;return ''}
+ try{ctx=new (window.AudioContext||window.webkitAudioContext)();const src=ctx.createMediaStreamSource(st);pr=ctx.createScriptProcessor(4096,1,1);const buf=[];let spoke=0,quiet=0;const t0=Date.now(),sr=ctx.sampleRate;
+  const txt=await new Promise(res=>{GT.pcm=()=>res(null);pr.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);let s=0;for(let i=0;i<d.length;i++)s+=d[i]*d[i];const rms=Math.sqrt(s/d.length);buf.push(new Float32Array(d));
+    if(rms>0.02){spoke=1;quiet=0}else if(spoke)quiet+=d.length/sr;
+    const el=(Date.now()-t0)/1000;if((spoke&&quiet>1.3)||el>12||(!spoke&&el>7))res(spoke?buf:null)};src.connect(pr);pr.connect(ctx.destination)});
+  pr.disconnect();st.getTracks().forEach(t=>t.stop());ctx.close();GT.pcm=null;if(!txt)return '';
+  const n=txt.reduce((a,b)=>a+b.length,0),all=new Float32Array(n);let o=0;txt.forEach(b=>{all.set(b,o);o+=b.length});
+  const ratio=sr/16000,m=Math.floor(n/ratio),pcm=new Int16Array(m);for(let i=0;i<m;i++){const v=Math.max(-1,Math.min(1,all[Math.floor(i*ratio)]));pcm[i]=v<0?v*0x8000:v*0x7fff}
+  const by=new Uint8Array(pcm.buffer);let bin='';for(let i=0;i<by.length;i+=8192)bin+=String.fromCharCode.apply(null,by.subarray(i,i+8192));
+  gtSet('think','Разбираю, что ты сказала…');const r=await gs('stt',btoa(bin),16000);if(r&&(r.need||r.off))GT.nostt=1;return (r&&r.text||'').trim()}
+ catch(e){try{st&&st.getTracks().forEach(t=>t.stop());ctx&&ctx.close()}catch(_){}return ''}}
+function gtHint(t){const h=document.getElementById('gthint');if(h)h.textContent=t}
+function gtSet(st,h){GT.st=st;const p=document.getElementById('gtalkp');if(p){p.className='gt-p gt-'+st}gtHint(h)}
+async function gtLoop(){if(!ONLINE&&!GN.cap){toast2('Разговор голосом работает в настоящем портале');return}GT.on=1;GT.miss=0;GT.deny=0;GT.nostt=0;render();
+ await gnSayWait(rndOf(['Я слушаю! Говори, когда загорится микрофон.','Давай поболтаем! Спрашивай что хочешь.','Привет-привет! О чём поговорим?']));
+ while(GT.on){gtSet('listen','Слушаю… говори!');const q=await gnListen();if(!GT.on)break;
+  if(GT.deny){GT.on=0;toast2('Разреши микрофон в браузере, и попробуем снова');break}
+  if(GT.nostt){GT.on=0;toast2('Разговор голосом на этом устройстве пока не включён. Попроси папу');break}
+  if(!q){GT.miss++;if(GT.miss>=2){await gnSayWait('Я тут, в лампе. Позови меня, когда захочешь поболтать!');GT.on=0;break}gtSet('speak','');await gnSayWait('Не расслышал. Скажи ещё раз?');continue}
+  GT.miss=0;gtSet('think','Думаю…');const a=await genieAsk(q);if(!GT.on)break;if(!a)break;gtSet('speak','');await gnSayWait(a)}
+ GT.on=0;GT.st='';try{GT.rec&&GT.rec.abort()}catch(e){}if(GT.pcm)GT.pcm();render()}
+function gtStop(){GT.on=0;try{GT.rec&&GT.rec.abort()}catch(e){}if(GT.pcm)GT.pcm();try{ttsStop()}catch(e){}render()}
+function genieView(){const msgs=S.genie.filter(x=>x.d===today);const left=Math.max(0,GN_LIMIT-gToday());
+ return shell(`${topbar()}<div class="genie"><section class="ghero"><div class="glamp">${GENIE_FULL}</div><div><span class="kick">Джинн из лампы</span><h2>Спроси меня о чём угодно</h2><p>Спрашивай что хочешь: почему, как, сколько, что значит. Можно просто поболтать голосом! А с домашкой помогу подсказкой, ведь ты и сама справишься 😉</p><small>Осталось вопросов сегодня: ${left}</small></div></section>
+ ${GT.on?`<div class="gt-p gt-${GT.st||'listen'}" id="gtalkp"><div class="gt-face">${GFACE(64)}</div><div class="gt-w"><b>Разговор с Джинном</b><span id="gthint">${GT.st==='think'?'Думаю…':GT.st==='speak'?'':'Слушаю… говори!'}</span></div><button class="gt-stop" data-gtstop>Хватит</button></div>`:`<button class="gt-go" data-gtgo><span>🎙️</span><b>Поговорить голосом</b><small>Я буду слушать и отвечать вслух</small></button>`}
+ <div class="gchat" id="gchat">${msgs.length?msgs.map((m,i)=>`${m.who==='a'?`<div class="ga">${GFACE(34)}</div>`:''}<div class="gmsg2 ${m.who} ${i===msgs.length-1&&m.who==='a'?'last':''}">${m.t?esc(m.t):'<span class="dots"><i></i><i></i><i></i></span>'}${m.who==='a'&&m.t?`<button class="gs" data-gsay="${i}" aria-label="Послушать">🔊</button>`:''}</div>`).join(''):`<p class="hint" style="text-align:center">Задай первый вопрос, выбери подсказку или поговори со мной голосом</p>`}</div>
+ <div class="gsug">${GENIE_ASK.map(q=>`<button data-gask="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+ <form id="gform" class="gform"><input id="gq" autocomplete="off" maxlength="400" placeholder="Напиши вопрос джинну…" aria-label="Вопрос джинну">${GN.dic&&!GN.sr?`<button type="button" class="gmic ${GN.listening?'on':''}" id="gmic" data-gmic aria-label="Сказать голосом">🎤</button>`:''}<button class="act b" type="submit" ${GN.busy?'disabled':''}>Спросить</button></form>${GN.sr&&!GT.on?`<button type="button" class="gvoice ${GN.listening?'on':''}" data-gmic><span class="gvi">🎤</span><span id="gmhint">${GN.listening?'Слушаю… говори!':'Нажми и спроси голосом'}</span></button>`:''}
+ </div>`,'genie')}
+/* кабинет родителей: что Джинн знает о Лизе */
+function gnPc(){return window.P_PCODE||window.P_CODE}
+function gnLoad(){if(!ONLINE||GNP.load)return;GNP.load=1;gsAs(gnPc(),'genieMemo').then(r=>{GNP.list=r.list||[];GNP.v=r.voice;GNP.m=r.model;GNP.vs=r.voices||[];GNP.key=r.key;GNP.tts=r.tts;GNP.load=0;if(view==='parent')render()}).catch(e=>{GNP.load=0;GNP.list=GNP.list||[];GNP.msg=/Неизвестная функция/.test(e&&e.message||e)?'Нужно установить новый server.js (Джинн 2.0)':'Не получилось загрузить';if(view==='parent')render()})}
+const GN_MODELS=[['claude-opus-5-5','Самый умный (Opus)'],['claude-sonnet-5-5','Умный и быстрый (Sonnet)'],['claude-haiku-5-5','Простой и дешёвый (Haiku)']];
+function gnParent(){if(!ONLINE)return '';if(GNP.list===null&&!GNP.msg)gnLoad();const L=GNP.list||[],par=L.filter(x=>x.who!=='Джинн').slice().reverse(),gen=L.filter(x=>x.who==='Джинн').slice().reverse();
+ const row=x=>`<div class="gnp-r"><span>${esc(x.t)}</span><small>${esc(x.d)}${x.who!=='Джинн'?' · '+esc(x.who):''}</small><button class="chip" data-gnpdel="${x.row}">Убрать</button></div>`;
+ return `<section class="gnp"><div class="gnp-h">${GFACE(44)}<div><h3>Джинн: что он знает о Лизе</h3><p class="pv2-n">Напишите, что сейчас важно: что учите, что любит, что получается и что трудно. Джинн учитывает это в разговоре. Чаты Лизы с подружками он не видит.</p></div></div>${GNP.msg?`<p class="gnp-m">${esc(GNP.msg)}</p>`:''}
+ <form id="gnpform" class="gnp-f"><input id="gnpt" maxlength="300" placeholder="Например: сейчас учим таблицу умножения на 2; обожает котов"><button class="act b" type="submit">Добавить</button></form>
+ <div class="gnp-g"><div><h4>От родителей</h4>${par.length?par.map(row).join(''):'<p class="pv2-n">Пока пусто.</p>'}</div><div><h4>Джинн запомнил сам</h4>${gen.length?gen.slice(0,20).map(row).join(''):'<p class="pv2-n">Пока пусто. Джинн будет записывать сюда интересы и успехи Лизы из разговоров.</p>'}</div></div>
+ ${GNP.m?`<div class="gnp-s"><div><h4>Голос Джинна</h4><div class="gnp-ch">${(GNP.vs||[]).map(v=>`<button class="${v===GNP.v?'on':''}" data-gnpv="${v}">${v===GNP.v?'✓ ':''}${v}</button>`).join('')}</div><p class="pv2-n">Нажмите имя, чтобы послушать и выбрать.${GNP.tts?'':' Озвучка не включена: нет ключа GOOGLE_TTS_KEY.'}</p></div>
+ <div><h4>Ум Джинна</h4><div class="gnp-ch">${GN_MODELS.map(m=>`<button class="${m[0]===GNP.m?'on':''}" data-gnpm="${m[0]}">${m[0]===GNP.m?'✓ ':''}${m[1]}</button>`).join('')}</div>${GNP.key?'':'<p class="gnp-m">Нет ключа ANTHROPIC_API_KEY: Джинн спит.</p>'}</div></div>`:''}</section>`}
+function gnClick(d){
+ if(d.gtgo!==undefined){gtLoop();return true}
+ if(d.gtstop!==undefined){gtStop();return true}
+ if(view!=='parent')return false;
+ if(d.gnpdel){gsAs(gnPc(),'genieNoteDel',+d.gnpdel).then(()=>{GNP.list=(GNP.list||[]).filter(x=>x.row!==+d.gnpdel);render()}).catch(()=>{});return true}
+ if(d.gnpv){const v=d.gnpv;speak('Привет, Лиза! Я Джинн из лампы. Загадаю тебе загадку?',{kind:'g:'+v});gsAs(gnPc(),'genieSet','voice',v).then(()=>{GNP.v=v;try{Object.keys(TTSC).forEach(k=>{if(k.indexOf('genie|')===0)delete TTSC[k]})}catch(e){}render()}).catch(()=>{});return true}
+ if(d.gnpm){const m=d.gnpm;gsAs(gnPc(),'genieSet','model',m).then(()=>{GNP.m=m;render()}).catch(()=>{});return true}
+ return false}
+(function(){var _x=x2Click;x2Click=function(d){return gnClick(d)||_x(d)}})();
+document.addEventListener('submit',function(e){if(e.target&&e.target.id==='gnpform'){e.preventDefault();e.stopImmediatePropagation();const i=document.getElementById('gnpt'),t=(i&&i.value||'').trim();if(!t)return;GNP.msg='Сохраняю…';render();gsAs(gnPc(),'genieNote',t).then(()=>{GNP.msg='';GNP.list=null;gnLoad();render()}).catch(()=>{GNP.msg='Не получилось сохранить';render()})}},true);
+
 const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m===1?a:m>1&&m<5?b:c};
 function streak(){let n=0;const d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(S.days[k]){n++;d.setDate(d.getDate()-1)}else break}return n}
 
@@ -3720,7 +3820,7 @@ function pView(){
  return `<div class="papp"><header class="phead"><div class="logo lgx">${LOGO2}<span>Портал Лизы · родителям</span></div><span class="sp"></span><button class="chip" data-go="pin">Выйти</button></header><main class="main" style="max-width:1200px;margin:0 auto">
  <div class="top"><div class="hello"><h1>Как дела у Лизы</h1><span>${new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}</span></div></div>
  <div class="kpis"><div><span class="lbl">Сегодня</span><b>${S.days[today]||0}</b><small>аплодисментов</small></div><div><span class="lbl">За 7 дней</span><b>${wk}</b><small>аплодисментов</small></div><div><span class="lbl">Стрик</span><b>${streak()}</b><small>${plural(streak(),'день','дня','дней')} подряд</small></div><div><span class="lbl">Программа</span><b>${dn} из ${T5.length}</b><small>заданий сегодня</small></div><div><span class="lbl">English</span><b>${known}</b><small>слов выучено, ${work.length} в работе</small></div></div>
- ${pv2Top()}<div class="pgrid"><div class="card2"><h3>Неделя</h3><div class="weeks sm">${days.map(([n,v])=>`<div><b style="color:var(--ink)">${v||''}</b><i style="height:${v/mx*100}%"></i>${esc(n)}</div>`).join('')}</div></div>
+ ${pv2Top()}${gnParent()}<div class="pgrid"><div class="card2"><h3>Неделя</h3><div class="weeks sm">${days.map(([n,v])=>`<div><b style="color:var(--ink)">${v||''}</b><i style="height:${v/mx*100}%"></i>${esc(n)}</div>`).join('')}</div></div>
  <div class="card2"><h3>Звук «Р»: сколько раз пройдено</h3>${rRows}${(()=>{const hw=Object.entries(S.rst||{}).filter(([k,v])=>v.a>0).sort((a,b)=>b[1].a-a[1].a).slice(0,8);return hw.length?`<h3 style="margin-top:14px">Чаще всего «почти»</h3><div class="chips">${hw.map(([k,v])=>`<span>${hl(k)} <small>${v.a}</small></span>`).join("")}</div>`:""})()}<small class="xpt">Оценки «Чисто» и «Почти» Лиза ставит себе сама.</small></div></div>
  ${foxBlock()}
  <div class="pgrid"><div class="card2"><h3>Программа на сегодня</h3>${T5.map(([s,t,c],i)=>`<div class="pt"><span class="dot" style="background:${c}"></span><span>${esc(t)}<small>${esc(s)}</small></span><em class="${S.tasks[today+i]?'ok':''}">${S.tasks[today+i]?'сделано':'ждёт'}</em>${ONLINE?(T5[i][4]?`<button class="chip" data-pdel="${T5[i][4]}">✕</button>`:''):(i>=BASE_TASKS.length?`<button class="chip" data-pdel="${i-BASE_TASKS.length}">✕</button>`:'')}</div>`).join('')}
@@ -3928,7 +4028,7 @@ S.genie=S.genie||[];
   if(view==='genie')render()},300)})();
 const gToday=()=>S.genie.filter(x=>x.d===today&&x.who==='q').length;
 function genieSay(t){gTalk(t);if(GN.tts){GN.tts.speak(t,{voice:'airy'}).catch(()=>speak(t,{kind:'genie'}))}else speak(t,{kind:'genie'})}
-async function genieAsk(q){q=String(q||'').trim().slice(0,300);if(!q||GN.busy)return;if(gToday()>=25){S.genie.push({who:'a',t:'На сегодня мои волшебные силы закончились! Приходи завтра, а пока порисуй в Студии 🎨',d:today});render();return}
+async function genieAskOld(q){q=String(q||'').trim().slice(0,300);if(!q||GN.busy)return;if(gToday()>=25){S.genie.push({who:'a',t:'На сегодня мои волшебные силы закончились! Приходи завтра, а пока порисуй в Студии 🎨',d:today});render();return}
  GN.busy=1;GN.draft='';S.genie.push({who:'q',t:q,d:today});const ans={who:'a',t:'',d:today};S.genie.push(ans);render();
  const hist=S.genie.filter(x=>x.d===today).slice(-9,-1).map(x=>({role:x.who==='q'?'user':'assistant',content:x.t})).filter(m=>m.content);
  try{let text='';
@@ -3941,7 +4041,7 @@ const LAMP=`<svg viewBox="0 0 220 180" class="lamp"><defs><linearGradient id="lg
  <g class="smoke"><circle cx="150" cy="70" r="26" fill="url(#sm)"/><circle cx="168" cy="44" r="20" fill="url(#sm)"/><circle cx="186" cy="22" r="14" fill="url(#sm)"/></g>
  <g class="spark"><path d="M60 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffd84d"/><path d="M190 80l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ff8fb1"/><path d="M30 90l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#8fa2ff"/></g>
  <ellipse cx="100" cy="160" rx="62" ry="9" fill="rgba(0,0,0,.1)"/><path d="M58 150h84l-8-14H66z" fill="#c98f00"/><path d="M40 112c0-22 26-34 60-34s60 12 60 34c0 18-26 28-60 28s-60-10-60-28z" fill="url(#lg1)"/><path d="M158 108c14-4 22-12 28-26 2 12-6 30-26 36z" fill="url(#lg1)"/><path d="M42 108c-14 0-22-10-22-20 0-8 8-12 14-8-6 2-6 12 8 16z" fill="#e0a800"/><path d="M84 80c0-10 8-16 16-16s16 6 16 16z" fill="#e0a800"/><circle cx="100" cy="62" r="6" fill="#ff2e6e"/><path d="M56 104c14 6 74 6 88 0" stroke="#fff6c7" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/></svg>`;
-function genieView(){const msgs=S.genie.filter(x=>x.d===today);const left=Math.max(0,25-gToday());
+function genieViewOld(){const msgs=S.genie.filter(x=>x.d===today);const left=Math.max(0,25-gToday());
  return shell(`${topbar()}<div class="genie"><section class="ghero"><div class="glamp">${GENIE_FULL}</div><div><span class="kick">Джинн из лампы</span><h2>Спроси меня о чём угодно</h2><p>Спрашивай что хочешь: почему, как, сколько, что значит. Я объясню просто, а с домашкой помогу подсказкой, ведь ты и сама справишься 😉</p><small>Осталось вопросов сегодня: ${left}</small></div></section>
  <div class="gchat" id="gchat">${msgs.length?msgs.map((m,i)=>`${m.who==='a'?`<div class="ga">${GFACE(34)}</div>`:''}<div class="gmsg2 ${m.who} ${i===msgs.length-1&&m.who==='a'?'last':''}">${m.t?esc(m.t):'<span class="dots"><i></i><i></i><i></i></span>'}${m.who==='a'&&m.t?`<button class="gs" data-gsay="${i}" aria-label="Послушать">🔊</button>`:''}</div>`).join(''):`<p class="hint" style="text-align:center">Задай первый вопрос или выбери подсказку</p>`}</div>
  <div class="gsug">${GENIE_ASK.map(q=>`<button data-gask="${esc(q)}">${esc(q)}</button>`).join('')}</div>

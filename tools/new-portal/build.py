@@ -147,4 +147,11 @@ crs=open('circle.css',encoding='utf-8').read()+open('live.css',encoding='utf-8')
 i=s.index('</style>');s=s[:i]+crs+s[i:]
 # альбом в кабинете родителя: заголовок «Фото Лизы»
 s=rep(s,'<span class="kick">Фотоальбом</span><h2>Мои фото и видео</h2>','<span class="kick">Фотоальбом</span><h2>${window.FRM?\'Фото Лизы\':\'Мои фото и видео\'}</h2>${window.FRM?\'<p class="cr-mute">Нажми «+ Фото и видео» — Лиза увидит их в своём альбоме и сможет рисовать на них, делать коллажи и мультики.</p>\':\'\'}')
+# Джинн 2.0: контекст портала, разговор голосом, память в кабинете родителей (genie2.js/css, gt-/gnp-)
+s=rep(s,"async function genieAsk(q){","async function genieAskOld(q){")
+s=rep(s,"function genieView(){","function genieViewOld(){")
+s=rep(s,"const plural=(n,a,b,c)=>",open('genie2.js',encoding='utf-8').read()+"\nconst plural=(n,a,b,c)=>")
+s=rep(s,"${pv2Top()}","${pv2Top()}${gnParent()}")
+g2c=open('genie2.css',encoding='utf-8').read()
+i=s.index('</style>');s=s[:i]+g2c+s[i:]
 open(sys.argv[2],'w',encoding='utf-8').write(s)
